@@ -167,6 +167,7 @@ section{scroll-margin-top:0}
 .mb-chests b{font:800 1.5rem/1 var(--f-display)}
 .mb-how{margin:0;padding:0;list-style:none;display:grid;gap:6px;font-size:.84rem;line-height:1.35;opacity:.92}
 .mb-how b{color:#C9B6EC}
+.mb-c{margin:4px 0 0;font-size:.7rem;line-height:1.35;opacity:.55}
 .mb-found{margin:0;font-size:.82rem;line-height:1.3;opacity:.9;color:#F2EDF7}
 .map-dpad{position:absolute;right:max(16px,env(safe-area-inset-right,0px));bottom:calc(env(safe-area-inset-bottom,0px) + 18px);width:156px;height:156px;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);gap:4px}
 .map-dpad button{border:0;padding:6px;border-radius:12px;background:#3E2216;box-shadow:0 0 0 3px #F2EDF7,0 8px 18px -10px rgba(0,0,0,.6);display:grid;place-items:center;cursor:pointer}
@@ -693,7 +694,7 @@ section{scroll-margin-top:0}
 
 <footer class="foot" data-tone="3">
   <div class="wrap">
-    <div class="foot-row"><span>© 2026 Erwan N'sika</span><a href="#top">Haut de page ↑</a></div>
+    <div class="foot-row"><span>© 2026 Erwan N'sika · Tous droits réservés. Les créations présentées ne peuvent être ni copiées ni réutilisées sans autorisation.</span><a href="#top">Haut de page ↑</a></div>
   </div>
 </footer>
 
@@ -1743,7 +1744,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   mini.setAttribute('role','button'); mini.setAttribute('tabindex','0'); mini.setAttribute('aria-label','Agrandir la mini-map');
   // vue agrandie : carte en grand, coffres ouverts, méthode de déplacement, bouton retour
   var mb=document.createElement('div'); mb.className='map-minibig'; mb.hidden=true; mb.setAttribute('role','dialog'); mb.setAttribute('aria-modal','true'); mb.setAttribute('aria-label','Carte');
-  mb.innerHTML='<div class="mb-in"><div class="mb-map"><button type="button" class="mb-x" aria-label="Fermer la carte" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#3E2216" stroke-width="3.4" stroke-linecap="round"/></svg></button><div class="mb-z"><button type="button" data-z="1.3" aria-label="Zoomer" title="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="#3E2216" stroke-width="3.4" stroke-linecap="round"/></svg></button><button type="button" data-z="0.77" aria-label="Dézoomer" title="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="#3E2216" stroke-width="3.4" stroke-linecap="round"/></svg></button></div></div><div class="mb-info"><div class="mb-chests"><span>Coffres ouverts</span><b></b></div><ul class="mb-how"><li><b>Aller quelque part</b> · clique un endroit, un bâtiment, un coffre ou un arbre, sur la map ou sur la carte ci-dessus : Félix y va.</li><li><b>Marcher</b> · ZQSD, ou maintiens le clic / le doigt sur la map et glisse dans la direction voulue.</li><li><b>Agir</b> · bouton ou Espace près d\'un trou, d\'un coffre, d\'un arbre ou d\'une porte.</li><li><b>Zoomer</b> · molette, pincement à deux doigts, ou les boutons + et − de la carte.</li><li><b>Menu</b> · flèche de droite = inventaire.</li></ul></div></div>';
+  mb.innerHTML='<div class="mb-in"><div class="mb-map"><button type="button" class="mb-x" aria-label="Fermer la carte" title="Fermer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="#3E2216" stroke-width="3.4" stroke-linecap="round"/></svg></button><div class="mb-z"><button type="button" data-z="1.3" aria-label="Zoomer" title="Zoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" fill="none" stroke="#3E2216" stroke-width="3.4" stroke-linecap="round"/></svg></button><button type="button" data-z="0.77" aria-label="Dézoomer" title="Dézoomer"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14" fill="none" stroke="#3E2216" stroke-width="3.4" stroke-linecap="round"/></svg></button></div></div><div class="mb-info"><div class="mb-chests"><span>Coffres ouverts</span><b></b></div><ul class="mb-how"><li><b>Aller quelque part</b> · clique un endroit, un bâtiment, un coffre ou un arbre, sur la map ou sur la carte ci-dessus : Félix y va.</li><li><b>Marcher</b> · ZQSD, ou maintiens le clic / le doigt sur la map et glisse dans la direction voulue.</li><li><b>Agir</b> · bouton ou Espace près d\'un trou, d\'un coffre, d\'un arbre ou d\'une porte.</li><li><b>Zoomer</b> · molette, pincement à deux doigts, ou les boutons + et − de la carte.</li><li><b>Menu</b> · flèche de droite = inventaire.</li></ul><p class="mb-c">© 2026 Erwan N\'sika · Tous droits réservés. Map, personnages et créations : reproduction interdite sans autorisation.</p></div></div>';
   card.parentNode.insertBefore(mb,pad); var mbInfo=mb.querySelector('.mb-info'), mbN=mb.querySelector('.mb-chests b');
   countEl.className='mb-found'; countEl.removeAttribute('hidden'); mbInfo.appendChild(countEl);
   function openBig(){ if(big||acting||!card.hidden||!inv.hidden||roomOpen) return; big=true; fogFlush(); keys={}; joy=null; F.nav=null; mpts={}; mpinch=null; RAD_W=1500/bz; mS=0;
