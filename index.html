@@ -1124,6 +1124,8 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   // la section suivante remonte par-dessus l'accueil (qui reste collé en haut) : Félix tombe quand elle arrive à ses pieds
   var heroEl=document.querySelector('.hero'), nextEl=heroEl&&heroEl.nextElementSibling;
   function panelTop(){ return nextEl?nextEl.getBoundingClientRect().top:1e9; }
+  // retour à l'accueil : sur téléphone, les pieds de Félix sont presque en bas de l'écran, la marge dépassait l'écran et il restait bloqué en bas ; tout en haut de la page, il est forcément chez lui
+  function atHome(g){ return !!g&&(scrollY<=2||panelTop()>Math.min(g.feet+g.U*.45,innerHeight-2)); }
   function resize(){ dpr=Math.min(devicePixelRatio||1,2); W=innerWidth; H=innerHeight; cv.width=Math.round(W*dpr); cv.height=Math.round(H*dpr); ctx.setTransform(dpr,0,0,dpr,0,0); }
   function blocked(){ var ids=['map-scene','cv-scene','ct-scene']; for(var i=0;i<ids.length;i++){ var e=document.getElementById(ids[i]); if(e&&!e.hidden) return true; } var m=document.getElementById('menu'); return !!(m&&m.open); }
   function cornerU(){ var u=window.heroFelix?heroFelix.size():Math.min(H*.235,256)*1.02; return Math.min(u,H*.24,W*.34); }
@@ -1185,7 +1187,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
       else if((!g0||panelTop()<g0.feet)&&scrollY>H*.6&&ok('idle-breathe')&&ok('land')&&ok('fall')&&window.heroFelix){ heroFelix.hide(); U=cornerU(); x=cornerX(); F=floorY(); set('idle'); }
       return; }
     if(st==='drag'){ dragStep(dt); return; }
-    t+=dt; var g=hero(); home=!!g&&panelTop()>g.feet+g.U*.45;
+    t+=dt; var g=hero(); home=atHome(g);
     var Ut=home?g.U:cornerU(), tx=home?g.cx:cornerX();
     if(st==='drop'){ var n=Math.floor(t*20); fi=DROP[Math.min(DROP.length-1,n)];
       if(t>.5){ vy+=1500*dt; y+=vy*dt; vx+=((tx-x)*3-vx*2.4)*dt; x+=vx*dt; U+=(Ut-U)*Math.min(1,dt*1.5); }
