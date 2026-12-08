@@ -1185,8 +1185,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     if(!unf&&vy>0&&rem<U*.6&&fT>.2){ unf=true; uA=fSide*Math.min(fT*17,3+fT*17-3); var tw=Math.PI*2, n=Math.ceil(Math.abs(uA)/tw); if(n*tw-Math.abs(uA)<1.2) n++; uB=fSide*n*tw; }
     if(fv==='boule-zigzag'&&!unf) cx+=Math.sin(fT*9)*U*.14*Math.min(1,fT*4);
     if(!unf){ A=fSide*fT*17*Math.min(1,fT/.12);
-      if(fT<.07){ ctx.save(); ctx.translate(cx,cy); ctx.rotate(A); ctx.translate(-cx,-cy); drawFall(fi,true); ctx.restore(); return; }        // élan
-      if(fT<.17){ q=(fT-.07)/.1; tuckFrame(TUCK[Math.min(3,Math.floor(q*4))],cx,cy,A,1-.12*q,1); if(q>.5) ball(cx,cy,A,(q-.5)*2); return; } // il se groupe
+      if(fT<.1){ q=fT/.1; tuckFrame(TUCK[Math.min(3,Math.floor(q*4))],cx,cy,A,1-.12*q,1); if(q>.5) ball(cx,cy,A,(q-.5)*2); return; } // il se groupe
       if(fv==='boule-trainee') for(var g=3;g>=1;g--) ball(cx,cy-vy*.028*g,A-fSide*g*.6,.18/g);
       ball(cx,cy,A,1); return; }                                                                                                                // boule
     q=Math.max(0,Math.min(1,1-(rem-U*.1)/(U*.5))); A=uA+(uB-uA)*sstep(0,1,q);
@@ -1209,7 +1208,8 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     if(st==='wake'){ A=hd.surprised; felixDrawHD(ctx,'surprised',Math.min(A.frames-1,t*1.2*A.fps),x,F,U); return; }
     A=hd['idle-breathe']; felixDrawHD(ctx,'idle-breathe',Math.floor(t*A.fps)%A.frames,x,F,U); }
   function spring(tx,ty,dt,kk){ vx+=((tx-x)*kk-vx*2*Math.sqrt(kk))*dt; x+=vx*dt; if(ty!=null){ vy+=((ty-y)*kk-vy*2*Math.sqrt(kk))*dt; y+=vy*dt; } }
-  function takeover(g){ x=g.cx; y=g.feet; U=g.U; vx=0; vy=0; heroFelix.hide(); set('drop'); }
+  function takeover(g){ x=g.cx; U=g.U; vx=0; vy=0; heroFelix.hide(); F=g.feet; fi=FL0; y=F-U*1.05+(HD().fall.feet-17)*kF(); set('fall'); }
+  function ballUp(){ fi=FL0; vx=0; y=landTop()+(HD().fall.feet-17)*kF(); set('fall'); }
   function handback(){ heroFelix.show(); set('none'); hit.classList.remove('on'); hit.style.cursor=''; }
   function toAir(){ // fin du saut (atterrissage à l'envers) : il repart en l'air dans la même pose
     fi=POSE; y=landTop()+(HD().fall.feet-17)*kF(); vy=-260; set('fly'); t=(POSE-FL0)/20; }
@@ -1251,10 +1251,9 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
       if(scrolling) still=0; else { still+=dt; if(still>.15){ set('fall'); t=(fi-FL0)/20; } } return; }
     if(st==='fall'){ fi=pp(t); ang*=Math.exp(-7*dt); U+=(Ut-U)*Math.min(1,dt*3); F=floorY();
       fT+=dt; if(fv==='classique'&&t<dt*1.5&&vy<200) vy=200; vy+=GR*dt; y+=vy*dt; vx+=((tx-x)*14-vx*7)*dt; x+=vx*dt;
-      if(scrolling&&dir>0){ set('fly'); t=(fi-FL0)/20; still=0; return; }
       if(catTop()>=landTop()){ vy=0; ang=0; set('land'); li=0; } return; }
     if(st==='land'){ F=floorY(); U+=(Ut-U)*Math.min(1,dt*6); x+=(tx-x)*Math.min(1,dt*8); li=Math.min(HD().land.frames-1,t*36);
-      if(scrolling&&li>3){ if(dir<0&&!home){ tpTop(); return; } set('jump'); t=0; li0=Math.min(li,47); return; }
+      if(scrolling&&li>3){ if(dir<0&&!home){ tpTop(); return; } ballUp(); return; }
       if(t*36>=HD().land.frames){ if(home) handback(); else set('back'); } return; }
     if(st==='jump'){ li=li0-t*52; if(li<=0){ li=0; toAir(); } return; }
     if(st==='sink'){ if(t>=.7){ set('under'); still=0; } return; }
@@ -1262,7 +1261,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     if(st==='emerge'){ if(t>=.7){ set('wake'); t=.7; } return; }
     // au sol, dans le coin
     F=H-Math.max(10,H*.018); x+=(cornerX()-x)*Math.min(1,dt*6); U+=(cornerU()-U)*Math.min(1,dt*4);
-    if(scrolling){ if(dir<0){ tpTop(); return; } set('jump'); li0=47; return; }
+    if(scrolling){ if(dir<0){ tpTop(); return; } ballUp(); return; }
     if(st==='back'&&t>1.4) set('look');
     else if(st==='look'){ var A=HD()['idle-look']; if(t>=A.frames/A.fps) set('idle'); }
     else if(st==='idle'&&t>4) set('sleep');
