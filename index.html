@@ -1147,7 +1147,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   var bitsDt=0;
   // variantes de chute : une différente à chaque fois (classique, salto, vrille, plongeon, toupie)
   // variantes de chute : Félix se met en boule et tourne sur lui-même, puis se déroule juste avant de toucher le sol
-  var GR=2200, HOP=430, fT=0, fDur=1, VARS=['classique','boule','boule-trainee','boule-zigzag'], fv='classique', fvLast='', fTop0=0, fSide=1, pst='none', BALL=24, ballR=null;
+  var GR=2200, HOP=430, fT=0, fDur=1, VARS=['boule','boule-trainee','boule-zigzag'], fv='classique', fvLast='', fTop0=0, fSide=1, pst='none', BALL=24, ballR=null;
   function pickVar(from){ if(from==='drag'){ fv='classique'; } else { var c=VARS.filter(function(v){return v!==fvLast;}); fv=c[Math.floor(Math.random()*c.length)]; fvLast=fv; }
     fTop0=catTop(); fSide=Math.random()<.5?-1:1; fT=0;
     if(fv!=='classique'){ vy=-HOP; var d=Math.max(1,landTop()-fTop0); fDur=(-vy+Math.sqrt(vy*vy+2*GR*d))/GR; } }
@@ -1157,24 +1157,37 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     g.canvas.width=c; g.canvas.height=c; g.drawImage(L.img,sx,sy,c,c,0,0,c,c); var d=g.getImageData(0,0,c,c).data, x0=c,y0=c,x1=0,y1=0;
     for(var yy=0;yy<c;yy+=2) for(var xx=0;xx<c;xx+=2) if(d[(yy*c+xx)*4+3]>40){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<y0)y0=yy; if(yy>y1)y1=yy; }
     return ballR=[sx+x0,sy+y0,x1-x0,y1-y0]; }
-  function ball(cx,cy,r,al){ var L=HD().land, b=ballBox(), D=U*.72, k=D/Math.max(b[2],b[3]), w=b[2]*k, h=b[3]*k;
-    ctx.save(); ctx.globalAlpha=al; ctx.translate(cx,cy); ctx.rotate(r);
-    ctx.fillStyle='rgba(107,63,160,.28)'; ctx.beginPath(); ctx.arc(0,0,D*.56,0,7); ctx.fill();
-    ctx.drawImage(L.img,b[0],b[1],b[2],b[3],-w/2,-h/2,w,h);
-    ctx.lineCap='round'; ctx.lineWidth=Math.max(2,U*.025); ctx.strokeStyle='rgba(242,237,247,.85)';
-    for(var i=0;i<3;i++){ ctx.beginPath(); ctx.arc(0,0,D*(.5+i*.07),i*2.1,i*2.1+1.1); ctx.stroke(); }
+  // boule façon « spin » : disque bien rond, Félix enroulé dedans, reflets et arcs de vitesse
+  function ball(cx,cy,r,al){ var L=HD().land, b=ballBox(), R=U*.34, k=R*2.15/Math.max(b[2],b[3]), w=b[2]*k, h=b[3]*k;
+    ctx.save(); ctx.globalAlpha=al; ctx.translate(cx,cy);
+    var gr=ctx.createRadialGradient(-R*.3,-R*.35,R*.1,0,0,R); gr.addColorStop(0,'#8A5BC4'); gr.addColorStop(.55,'#4B2A78'); gr.addColorStop(1,'#1E1028');
+    ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(0,0,R,0,7); ctx.fill();
+    ctx.save(); ctx.beginPath(); ctx.arc(0,0,R*.96,0,7); ctx.clip(); ctx.rotate(r); ctx.globalAlpha=al*.9; ctx.drawImage(L.img,b[0],b[1],b[2],b[3],-w/2,-h/2,w,h); ctx.restore();
+    ctx.rotate(r); ctx.globalAlpha=al;
+    ctx.fillStyle='rgba(30,16,40,.35)'; for(var j=0;j<3;j++){ ctx.save(); ctx.rotate(j*2.094); ctx.beginPath(); ctx.moveTo(R*.15,-R*.95); ctx.quadraticCurveTo(R*.85,-R*.6,R*.97,R*.05); ctx.quadraticCurveTo(R*.55,-R*.45,R*.15,-R*.95); ctx.fill(); ctx.restore(); }
+    ctx.lineCap='round'; ctx.strokeStyle='rgba(242,237,247,.9)';
+    for(var i=0;i<3;i++){ ctx.lineWidth=Math.max(2,U*(.03-i*.007)); ctx.beginPath(); ctx.arc(0,0,R*(1.08+i*.1),i*2.1,i*2.1+1.3); ctx.stroke(); }
+    ctx.lineWidth=Math.max(1.5,U*.012); ctx.strokeStyle='rgba(20,10,6,.6)'; ctx.beginPath(); ctx.arc(0,0,R,0,7); ctx.stroke();
     ctx.restore(); }
   // phases du salto : élan (bras en l'air, il bascule) → il se groupe → boule qui tourne → il se déroule → bras ouverts, à l'endroit, juste avant le sol
   var TUCK=[21,22,23,24];
   function tuckFrame(i,cx,cy,r,sc,al){ var L=HD().land, c=L.cell, k=kL()*sc;
     ctx.save(); ctx.globalAlpha=al; ctx.translate(cx,cy); ctx.rotate(r); ctx.drawImage(L.img,(i%L.cols)*c,Math.floor(i/L.cols)*c,c,c,-166*k,-170*k,c*k,c*k); ctx.restore(); }
-  function drawVar(){ var p=fProg(), cx=x, cy=catTop()+U*.5, N=fv==='boule'?2:3, A=fSide*Math.PI*2*N*sstep(.03,.86,p);
-    if(fv==='boule-zigzag') cx+=Math.sin(t*9)*U*.14*(1-sstep(.7,.85,p));
-    if(p<.12){ ctx.save(); ctx.translate(cx,cy); ctx.rotate(A); ctx.translate(-cx,-cy); drawFall(fi,true); ctx.restore(); return; }          // élan
-    if(p<.24){ var q=(p-.12)/.12, i=TUCK[Math.min(3,Math.floor(q*4))]; tuckFrame(i,cx,cy,A,1-.12*q,1); if(q>.6) ball(cx,cy,A,(q-.6)/.4*.6); return; } // il se groupe
-    if(p<.72){ if(fv==='boule-trainee') for(var g=3;g>=1;g--) ball(cx,cy-vy*.028*g,A-fSide*g*.6,.18/g); ball(cx,cy,A,1); return; }               // boule
-    if(p<.84){ var q2=(p-.72)/.12, j=TUCK[3-Math.min(3,Math.floor(q2*4))]; tuckFrame(j,cx,cy,A,.88+.12*q2,1); if(q2<.4) ball(cx,cy,A,(.4-q2)/.4*.6); return; } // il se déroule
-    ctx.save(); ctx.translate(cx,cy); ctx.rotate(A); ctx.translate(-cx,-cy); drawFall(fi,true); ctx.restore(); }                               // prêt à atterrir
+  // élan et groupé au départ (au temps), boule jusqu'à près du sol, puis il se déplie selon la hauteur restante et se pose à l'endroit
+  var unf=false, uA=0, uB=0;
+  function drawVar(){ var cx=x, cy=catTop()+U*.5, rem=landTop()-catTop(), A, q;
+    if(fT<dt0()) unf=false;
+    if(!unf&&vy>0&&rem<U*.6&&fT>.2){ unf=true; uA=fSide*Math.min(fT*17,3+fT*17-3); var tw=Math.PI*2, n=Math.ceil(Math.abs(uA)/tw); if(n*tw-Math.abs(uA)<1.2) n++; uB=fSide*n*tw; }
+    if(fv==='boule-zigzag'&&!unf) cx+=Math.sin(fT*9)*U*.14*Math.min(1,fT*4);
+    if(!unf){ A=fSide*fT*17*Math.min(1,fT/.12);
+      if(fT<.07){ ctx.save(); ctx.translate(cx,cy); ctx.rotate(A); ctx.translate(-cx,-cy); drawFall(fi,true); ctx.restore(); return; }        // élan
+      if(fT<.17){ q=(fT-.07)/.1; tuckFrame(TUCK[Math.min(3,Math.floor(q*4))],cx,cy,A,1-.12*q,1); if(q>.5) ball(cx,cy,A,(q-.5)*2); return; } // il se groupe
+      if(fv==='boule-trainee') for(var g=3;g>=1;g--) ball(cx,cy-vy*.028*g,A-fSide*g*.6,.18/g);
+      ball(cx,cy,A,1); return; }                                                                                                                // boule
+    q=Math.max(0,Math.min(1,1-(rem-U*.1)/(U*.5))); A=uA+(uB-uA)*sstep(0,1,q);
+    if(q<.65){ var q2=q/.65; tuckFrame(TUCK[3-Math.min(3,Math.floor(q2*4))],cx,cy,A,.88+.12*q2,1); if(q2<.35) ball(cx,cy,A,1-q2/.35); return; } // il se déplie
+    ctx.save(); ctx.translate(cx,cy); ctx.rotate(A); ctx.translate(-cx,-cy); drawFall(fi,true); ctx.restore(); }                               // bras ouverts, il se pose
+  function dt0(){ return .02; }
   function draw(){ ctx.clearRect(0,0,W,H); if(bits.length) drawBits(bitsDt); if(st==='none') return; var hd=HD(), A;
     if(st==='under') return;
     if(st==='sink'){ drawHole(); var hop=t<.14?-Math.sin(t/.14*Math.PI)*.06:0, d=t<.14?hop:Math.pow(Math.min(1,(t-.14)/.34),2); drawInHole('idle-breathe',0,d); return; }
