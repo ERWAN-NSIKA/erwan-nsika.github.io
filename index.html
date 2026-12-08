@@ -1147,28 +1147,33 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   var bitsDt=0;
   // variantes de chute : une différente à chaque fois (classique, salto, vrille, plongeon, toupie)
   // variantes de chute : Félix se met en boule et tourne sur lui-même, puis se déroule juste avant de toucher le sol
-  var GR=2200, HOP=430, fT=0, fDur=1, VARS=['boule','boule-trainee','boule-zigzag'], fv='classique', fvLast='', fTop0=0, fSide=1, pst='none', BALL=24, ballR=null;
+  var tpIn=false, GR=2200, HOP=430, fT=0, fDur=1, VARS=['boule','boule-trainee','boule-zigzag'], fv='classique', fvLast='', fTop0=0, fSide=1, pst='none', BALL=24, ballR=null;
   function pickVar(from){ if(from==='drag'){ fv='classique'; } else { var c=VARS.filter(function(v){return v!==fvLast;}); fv=c[Math.floor(Math.random()*c.length)]; fvLast=fv; }
-    fTop0=catTop(); fSide=Math.random()<.5?-1:1; fT=0;
-    if(fv!=='classique'){ vy=-HOP; var d=Math.max(1,landTop()-fTop0); fDur=(-vy+Math.sqrt(vy*vy+2*GR*d))/GR; } }
+    fTop0=catTop(); fSide=1; fT=0;
+    if(fv!=='classique'){ vy=tpIn?Math.max(vy,300):-HOP; tpIn=false; var d=Math.max(1,landTop()-fTop0); fDur=(-vy+Math.sqrt(vy*vy+2*GR*d))/GR; } }
   function fProg(){ if(fv!=='classique') return Math.min(1,fT/fDur); var d=landTop()-fTop0; return d<1?1:Math.max(0,Math.min(1,(catTop()-fTop0)/d)); }
   function sstep(a,b,v){ v=Math.max(0,Math.min(1,(v-a)/(b-a))); return v*v*(3-2*v); }
   function ballBox(){ if(ballR) return ballR; var L=HD().land, c=L.cell, sx=(BALL%L.cols)*c, sy=Math.floor(BALL/L.cols)*c, g=document.createElement('canvas').getContext('2d');
     g.canvas.width=c; g.canvas.height=c; g.drawImage(L.img,sx,sy,c,c,0,0,c,c); var d=g.getImageData(0,0,c,c).data, x0=c,y0=c,x1=0,y1=0;
     for(var yy=0;yy<c;yy+=2) for(var xx=0;xx<c;xx+=2) if(d[(yy*c+xx)*4+3]>40){ if(xx<x0)x0=xx; if(xx>x1)x1=xx; if(yy<y0)y0=yy; if(yy>y1)y1=yy; }
     return ballR=[sx+x0,sy+y0,x1-x0,y1-y0]; }
-  // boule façon « spin » : disque bien rond, Félix enroulé dedans, reflets et arcs de vitesse
-  function ball(cx,cy,r,al){ var L=HD().land, b=ballBox(), R=U*.34, k=R*2.15/Math.max(b[2],b[3]), w=b[2]*k, h=b[3]*k;
-    ctx.save(); ctx.globalAlpha=al; ctx.translate(cx,cy);
-    var gr=ctx.createRadialGradient(-R*.3,-R*.35,R*.1,0,0,R); gr.addColorStop(0,'#8A5BC4'); gr.addColorStop(.55,'#4B2A78'); gr.addColorStop(1,'#1E1028');
-    ctx.fillStyle=gr; ctx.beginPath(); ctx.arc(0,0,R,0,7); ctx.fill();
-    ctx.save(); ctx.beginPath(); ctx.arc(0,0,R*.96,0,7); ctx.clip(); ctx.rotate(r); ctx.globalAlpha=al*.9; ctx.drawImage(L.img,b[0],b[1],b[2],b[3],-w/2,-h/2,w,h); ctx.restore();
-    ctx.rotate(r); ctx.globalAlpha=al;
-    ctx.fillStyle='rgba(30,16,40,.35)'; for(var j=0;j<3;j++){ ctx.save(); ctx.rotate(j*2.094); ctx.beginPath(); ctx.moveTo(R*.15,-R*.95); ctx.quadraticCurveTo(R*.85,-R*.6,R*.97,R*.05); ctx.quadraticCurveTo(R*.55,-R*.45,R*.15,-R*.95); ctx.fill(); ctx.restore(); }
-    ctx.lineCap='round'; ctx.strokeStyle='rgba(242,237,247,.9)';
-    for(var i=0;i<3;i++){ ctx.lineWidth=Math.max(2,U*(.03-i*.007)); ctx.beginPath(); ctx.arc(0,0,R*(1.08+i*.1),i*2.1,i*2.1+1.3); ctx.stroke(); }
-    ctx.lineWidth=Math.max(1.5,U*.012); ctx.strokeStyle='rgba(20,10,6,.6)'; ctx.beginPath(); ctx.arc(0,0,R,0,7); ctx.stroke();
-    ctx.restore(); }
+  // boule de Félix en pixel art (dessin original) : fourrure noire, queue enroulée en spirale, sweat violet, baskets orange, oreilles qui dépassent
+  var BSPR=null;
+  function ballSprite(){ if(BSPR) return BSPR; var N=26, c=document.createElement('canvas'); c.width=c.height=N; var g=c.getContext('2d'), m=[], C={k:'#17111A',g:'#3B3046',p:'#5E3696',l:'#8C62C8',y:'#F2A33A',r:'#B8601C',w:'#F7F2FF',e:'#FFD23F',o:'#0B0610'}, cx=13, cy=13.5;
+    for(var j=0;j<N;j++){ m[j]=[]; for(var i=0;i<N;i++){ var dx=i+.5-cx, dy=j+.5-cy, r=Math.hypot(dx,dy), a=Math.atan2(dy,dx), d=(a*180/Math.PI+360)%360, v='';
+      if(r<=9.6){ v='k';
+        if(d>115&&d<205&&r>4.4){ v=r>8.1?'l':'p'; }
+        if(d>55&&d<108&&r>5.8){ v=r>8.4?'r':'y'; }
+        var th=((a+Math.PI*2.5)%(Math.PI*2)), sp=2.2+th/(Math.PI*2)*6.6; if(v==='k'&&Math.abs(r-sp)<.75) v='g';
+        if(d>215&&d<245&&r>6.2&&r<8.4) v='w';
+        if(i>=17&&i<=18&&j>=8&&j<=9) v='e'; }
+      else { var e1=Math.abs(d-283), e2=Math.abs(d-325), e=Math.min(e1,e2); if(e<9&&r<9.6+4.6*(1-e/9)) v=(e<3&&r>11.5)?'g':'k'; }
+      m[j][i]=v; } }
+    for(j=0;j<N;j++) for(i=0;i<N;i++){ var v=m[j][i]; if(!v){ var nb=[[1,0],[-1,0],[0,1],[0,-1]].some(function(q){ var y2=j+q[1], x2=i+q[0]; return y2>=0&&y2<N&&x2>=0&&x2<N&&m[y2][x2]&&m[y2][x2]!=='o'; }); if(nb) v='o'; }
+      if(v&&v!=='o'||v==='o'){ g.fillStyle=C[v]; g.fillRect(i,j,1,1); } }
+    return BSPR=c; }
+  function ball(cx,cy,r,al){ var R=U*.36, sp=ballSprite(), st8=Math.PI/8, rr=Math.round(r/st8)*st8;
+    ctx.save(); ctx.globalAlpha=al; ctx.imageSmoothingEnabled=false; ctx.translate(Math.round(cx),Math.round(cy)); ctx.rotate(rr); ctx.drawImage(sp,-R,-R,R*2,R*2); ctx.restore(); }
   // phases du salto : élan (bras en l'air, il bascule) → il se groupe → boule qui tourne → il se déroule → bras ouverts, à l'endroit, juste avant le sol
   var TUCK=[21,22,23,24];
   function tuckFrame(i,cx,cy,r,sc,al){ var L=HD().land, c=L.cell, k=kL()*sc;
@@ -1215,6 +1220,9 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   function back(p){ p=Math.max(0,Math.min(1,p)); var c=1.9; return 1+(c+1)*Math.pow(p-1,3)+c*Math.pow(p-1,2); }
   function dirt(){ var el=document.elementFromPoint(Math.max(1,Math.min(W-2,x)),Math.max(1,Math.min(H-2,F-4))), col=el?getComputedStyle(el).color:'#2b1810';
     for(var i=0;i<9;i++){ var a=-Math.PI/2+(Math.random()-.5)*2.2; bits.push({x:x+(Math.random()-.5)*U*.4,y:F,vx:Math.cos(a)*(120+Math.random()*180),vy:Math.sin(a)*(260+Math.random()*220),r:U*(.012+Math.random()*.018),l:1,c:col}); } }
+  function tpTop(){ var col='#B89BE6';
+    for(var i=0;i<12;i++){ var a=Math.random()*7; bits.push({x:x+Math.cos(a)*U*.2,y:F-U*.5+Math.sin(a)*U*.3,vx:Math.cos(a)*(160+Math.random()*140),vy:Math.sin(a)*(160+Math.random()*140)-200,r:U*(.012+Math.random()*.016),l:1,c:col}); }
+    var g=hero(); U=home&&g?g.U:cornerU(); x=home&&g?g.cx:cornerX(); F=floorY(); vx=0; vy=320; ang=0; fi=FL0; y=-U*1.2+(HD().fall.feet-17)*kF(); tpIn=true; set('fall'); still=1; }
   function sinkStart(){ F=H-Math.max(10,H*.018); vx=vy=0; ang=0; set('sink'); dirt(); }
   function emergeStart(){ x=cornerX(); U=cornerU(); F=H-Math.max(10,H*.018); set('emerge'); dirt(); }
   function dropFromTop(g){ x=g.cx; U=g.U; F=g.feet; vx=0; vy=350; ang=0; fi=FL0; y=-U*1.3+(HD().fall.feet-17)*kF(); set('fall'); still=1; }
@@ -1239,14 +1247,14 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
       if(n>=DROP.length){ set('fly'); } return; }
     if(st==='fly'){ fi=pp(t); U+=(Ut-U)*Math.min(1,dt*2);
       var ty=home?g.feet-U*1.1:H*.38+U; spring(tx,ty,dt,10);
-      if(scrolling&&dir<0&&!home){ set('fall'); t=(fi-FL0)/20; still=1; return; }
+      if(scrolling&&dir<0&&!home){ tpTop(); return; }
       if(scrolling) still=0; else { still+=dt; if(still>.15){ set('fall'); t=(fi-FL0)/20; } } return; }
     if(st==='fall'){ fi=pp(t); ang*=Math.exp(-7*dt); U+=(Ut-U)*Math.min(1,dt*3); F=floorY();
       fT+=dt; if(fv==='classique'&&t<dt*1.5&&vy<200) vy=200; vy+=GR*dt; y+=vy*dt; vx+=((tx-x)*14-vx*7)*dt; x+=vx*dt;
       if(scrolling&&dir>0){ set('fly'); t=(fi-FL0)/20; still=0; return; }
       if(catTop()>=landTop()){ vy=0; ang=0; set('land'); li=0; } return; }
     if(st==='land'){ F=floorY(); U+=(Ut-U)*Math.min(1,dt*6); x+=(tx-x)*Math.min(1,dt*8); li=Math.min(HD().land.frames-1,t*36);
-      if(scrolling&&li>3){ if(dir<0&&!home){ sinkStart(); return; } set('jump'); t=0; li0=Math.min(li,47); return; }
+      if(scrolling&&li>3){ if(dir<0&&!home){ tpTop(); return; } set('jump'); t=0; li0=Math.min(li,47); return; }
       if(t*36>=HD().land.frames){ if(home) handback(); else set('back'); } return; }
     if(st==='jump'){ li=li0-t*52; if(li<=0){ li=0; toAir(); } return; }
     if(st==='sink'){ if(t>=.7){ set('under'); still=0; } return; }
@@ -1254,7 +1262,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     if(st==='emerge'){ if(t>=.7){ set('wake'); t=.7; } return; }
     // au sol, dans le coin
     F=H-Math.max(10,H*.018); x+=(cornerX()-x)*Math.min(1,dt*6); U+=(cornerU()-U)*Math.min(1,dt*4);
-    if(scrolling){ if(dir<0){ sinkStart(); return; } set('jump'); li0=47; return; }
+    if(scrolling){ if(dir<0){ tpTop(); return; } set('jump'); li0=47; return; }
     if(st==='back'&&t>1.4) set('look');
     else if(st==='look'){ var A=HD()['idle-look']; if(t>=A.frames/A.fps) set('idle'); }
     else if(st==='idle'&&t>4) set('sleep');
