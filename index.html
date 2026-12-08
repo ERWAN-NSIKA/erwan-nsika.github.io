@@ -178,6 +178,18 @@ section{scroll-margin-top:0}
 .map-dpad .d-up{grid-area:1/2}.map-dpad .d-left{grid-area:2/1}.map-dpad .d-right{grid-area:2/3}.map-dpad .d-down{grid-area:3/2}
 .map-dpad .d-mid{grid-area:2/2;margin:12px;border-radius:50%;background:#F2EDF7;box-shadow:inset 0 0 0 3px #3E2216}
 .map-act{right:calc(max(16px,env(safe-area-inset-right,0px)) + 172px)!important}
+.map-tools button.tips-b{height:44px;padding:0 14px;background:#F2EDF7;color:#3E2216;border-radius:12px;font:800 .85rem/1 var(--f-body);box-shadow:0 6px 16px -10px rgba(43,24,16,.7)}
+@media (max-width:560px){.map-tools button.tips-b{width:44px;padding:0;font-size:0}.map-tools button.tips-b::before{content:'?';font:800 1.3rem/1 var(--f-display)}}
+.map-tips{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(43,24,16,.5)}
+.mt-box{width:min(94vw,520px);max-height:calc(100dvh - 32px);overflow:auto;background:#F2EDF7;color:#2B1810;border-radius:18px;padding:22px 22px 18px;box-shadow:0 24px 50px -20px rgba(43,24,16,.8)}
+.mt-box h3{margin:0 0 12px;font:800 1.6rem/1 var(--f-display)}
+.mt-box h4{margin:14px 0 6px;font:800 .8rem/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:#8E6FC4}
+.mt-box ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:.9rem;line-height:1.4}
+.mt-box li b{color:#3E2216}
+.mt-foot{display:flex;gap:10px;align-items:center;margin:16px 0 0;padding:10px 12px;background:#E4DAF2;border-radius:12px;font-size:.86rem;line-height:1.35}
+.mt-cat{flex:none;width:34px;height:34px;padding:5px;background:#fff;border-radius:9px}
+.mt-ok{display:block;margin:16px auto 0;border:0;background:#3E2216;color:#F2EDF7;font:800 .95rem/1 var(--f-body);padding:12px 22px;border-radius:999px;cursor:pointer}
+.mt-ok:focus-visible,.tips-b:focus-visible{outline:3px solid #B89CE4;outline-offset:2px}
 .map-tools button:focus-visible{outline:3px solid #B89CE4;outline-offset:2px}
 .map-toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);background:#3E2216;color:#F2EDF7;padding:10px 16px;font-weight:700;font-size:.9rem;white-space:nowrap;transition:opacity .25s}
 .map-toast.off{opacity:0}
@@ -757,7 +769,21 @@ section{scroll-margin-top:0}
 <section class="map-scene" id="map-scene" role="dialog" aria-modal="true" aria-label="Map de Félix" hidden>
   <canvas id="map-c" aria-label="Félix se déplace sur la map au clavier ou au doigt"></canvas>
   <div class="map-hud"><b id="map-zone">La map de Félix</b><em id="map-count" hidden></em></div>
-  <div class="map-tools"><button id="map-son" class="ico" type="button" aria-pressed="true" aria-label="Couper le son" title="Son"></button><button id="map-dbg" type="button" aria-pressed="false" hidden>Voir les collisions</button><button id="map-close" class="ico" type="button" aria-label="Retour au site" title="Retour au site"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#111" d="M7 4l8.5 9.5Q20 12 24.5 13.5L33 4l1.3 15.5Q35 33 20 35Q5 33 5.7 19.5Z"/></svg></button></div>
+  <div class="map-tools"><button id="map-tips-b" class="tips-b" type="button" aria-haspopup="dialog" aria-label="Astuces" title="Astuces">Astuces</button><button id="map-son" class="ico" type="button" aria-pressed="true" aria-label="Couper le son" title="Son"></button><button id="map-dbg" type="button" aria-pressed="false" hidden>Voir les collisions</button><button id="map-close" class="ico" type="button" aria-label="Retour au site" title="Retour au site"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#111" d="M7 4l8.5 9.5Q20 12 24.5 13.5L33 4l1.3 15.5Q35 33 20 35Q5 33 5.7 19.5Z"/></svg></button></div>
+  <div class="map-tips" id="map-tips" hidden><div class="mt-box" role="dialog" aria-modal="true" aria-labelledby="mt-t">
+    <h3 id="mt-t">Astuces</h3>
+    <section><h4>Se déplacer</h4><ul>
+      <li><b>Un clic suffit</b> · clique sur un bâtiment ou sur une flèche du panneau du carrefour : Félix y va tout seul et entre.</li>
+      <li><b>À la main</b> · ZQSD au clavier, ou maintiens le clic / le doigt sur la map et glisse dans la direction voulue.</li>
+      <li><b>Agir</b> · Espace ou le bouton d'action pour creuser, ouvrir un coffre, secouer un arbre ou entrer.</li>
+      <li><b>La carte</b> · la mini-carte en bas à gauche s'ouvre en grand : clique un lieu pour y aller, zoome à la molette ou en pinçant.</li></ul></section>
+    <section><h4>Les coffres</h4><ul>
+      <li><b>4 coffres par jour</b> · ils sont cachés sur la map et changent chaque jour.</li>
+      <li><b>Des cartes à collectionner</b> · chaque coffre contient une carte illustrée, de Commune à Secrète.</li>
+      <li><b>Ta collection</b> · tes cartes sont rangées dans l'inventaire : clique sur Félix ou sur la flèche de droite.</li>
+      <li><b>Encore plus</b> · les fissures dans le sol et les arbres cachent aussi des surprises.</li></ul></section>
+    <p class="mt-foot"><span class="mt-cat" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#111" d="M7 4l8.5 9.5Q20 12 24.5 13.5L33 4l1.3 15.5Q35 33 20 35Q5 33 5.7 19.5Z"/></svg></span>Le bouton chat, en haut à droite, te ramène au portfolio. Le bouton Astuces rouvre cette fenêtre.</p>
+    <button type="button" class="mt-ok" id="mt-ok">C'est parti</button></div></div>
   <div class="map-toast off" id="map-toast" role="status"></div>
   <button class="map-act" id="map-act" type="button" hidden>Creuser</button>
   <div class="room" id="room" hidden>
@@ -2011,7 +2037,15 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
       setTimeout(function(){ leaf={x:tr.x+treeW(tr)*.1,y:tr.y-th*.55,x1:tr.x+treeW(tr)*.24,y1:tr.y+18,t:0}; },dT*.45);
       setTimeout(function(){ acting=false; leaf=null; showCard('Tombé de l\'arbre',f[1],f[0],f[2]); },dT); }); }
   actB.addEventListener('click',act);
+  // fenêtre Astuces : s'ouvre à la première visite de la map (une fois par visite), et à tout moment avec le bouton en haut à droite
+  var tips=document.getElementById('map-tips'), tipsB=document.getElementById('map-tips-b'), tipsOk=document.getElementById('mt-ok');
+  function openTips(){ tips.hidden=false; keys={}; joy=null; if(F) F.nav=null; tipsOk.focus(); }
+  function closeTips(){ tips.hidden=true; try{ sessionStorage.setItem('felix-tips','1'); }catch(e){} tipsB.focus(); }
+  tipsB.addEventListener('click',function(){ sndInit(); openTips(); }); tipsOk.addEventListener('click',closeTips);
+  tips.addEventListener('click',function(e){ if(e.target===tips) closeTips(); });
+  function autoTips(){ var seen=false; try{ seen=sessionStorage.getItem('felix-tips')==='1'; }catch(e){} if(!seen) setTimeout(function(){ if(on) openTips(); },500); }
   addEventListener('keydown',function(e){ if(!on) return;
+    if(!tips.hidden){ if(e.key==='Escape'||e.key==='Enter'){ e.preventDefault(); closeTips(); } return; }
     if(roomOpen){ if(e.key==='Escape'){ e.preventDefault(); if(!roomLb.hidden) roomLb.hidden=true; else wakeRoomFelix(); }
       else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ var dd=e.key==='ArrowLeft'?-1:1; if(!roomLb.hidden&&roomLb.dk){ e.preventDefault(); roomLb.dk(dd); } else if(roomLb.hidden&&deck){ e.preventDefault(); deck.go(dd); } } return; }
     if(big){ if(e.key==='Escape'){ e.preventDefault(); closeBig(); } else if(e.key==='+'||e.key==='='){ e.preventDefault(); setZoom(bz*1.3); } else if(e.key==='-'||e.key==='_'){ e.preventDefault(); setZoom(bz*.77); } return; }
@@ -2370,7 +2404,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   }
   function loop(t){ var dt=last?Math.min((t-last)/1000,.05):0; last=t; if(roomOpen){ drawRoomFelix(dt); raf=requestAnimationFrame(loop); return; } update(dt); draw(); raf=requestAnimationFrame(loop); }
   window.FelixMap={
-    start:function(){ if(on) return; on=true; loadAnims(); sndInit(); setTimeout(ambUpdate,400); if(lastDoor&&lastDoor.doorAt){ F.x=lastDoor.doorAt[0]; F.y=lastDoor.doorAt[1]+46; lastDoor=null; } props.forEach(function(p){ p.force=0; }); F.alpha=1; F.entering=null; F.auto=null; acting=false; resize(); keys={}; joy=null; F.dir='down'; F.moving=false; F.vx=0; F.vy=0; F.gesture=null; F.loco='idle'; F.pf=0; F.lt=0; F.it=0; idleNext=8; camTo(1); last=0; draw(); raf=requestAnimationFrame(loop); },
+    start:function(){ if(on) return; on=true; autoTips(); loadAnims(); sndInit(); setTimeout(ambUpdate,400); if(lastDoor&&lastDoor.doorAt){ F.x=lastDoor.doorAt[0]; F.y=lastDoor.doorAt[1]+46; lastDoor=null; } props.forEach(function(p){ p.force=0; }); F.alpha=1; F.entering=null; F.auto=null; acting=false; resize(); keys={}; joy=null; F.dir='down'; F.moving=false; F.vx=0; F.vy=0; F.gesture=null; F.loco='idle'; F.pf=0; F.lt=0; F.it=0; idleNext=8; camTo(1); last=0; draw(); raf=requestAnimationFrame(loop); },
     stop:function(){ fogFlush(); closeBig(true); if(roomOpen){ room.hidden=true; roomOpen=null; } on=false; cancelAnimationFrame(raf); raf=0; keys={}; joy=null; card.hidden=true; actB.hidden=true; ambUpdate(); },
     rect:function(){ var x=F.x-cam.x, y=F.y-cam.y; return {left:x-50,top:y-100,width:100,height:104}; }
   };
