@@ -187,7 +187,7 @@ section{scroll-margin-top:0}
 .mt-tab[aria-selected="true"]{background:#B89CE4;color:#2B1810}
 .mt-nav{flex:none;width:36px;border:0;background:none;color:#F2EDF7;font:700 1.6rem/1 var(--f-body);cursor:pointer;opacity:.75}
 .mt-nav:hover{opacity:1}
-.mt-pages{padding:26px 30px 8px;text-align:center;min-height:356px}
+.mt-pages{padding:26px 30px 8px;text-align:center;min-height:448px}
 .mt-page{animation:mtIn .35s ease}
 @keyframes mtIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .mt-art{position:relative;width:150px;height:150px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fff 0,#E4DAF2 60%,#D6C7EE 100%)}
@@ -197,7 +197,11 @@ section{scroll-margin-top:0}
 @keyframes mtPing{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.15)}}
 .mt-page h3{margin:0 0 10px;font:800 1.45rem/1.1 var(--f-display)}
 .mt-page p{margin:0 auto;max-width:36ch;font-size:.98rem;line-height:1.55;color:#4A3328}
-.mt-keys{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;font-size:.82rem;color:#5A3424}
+.mt-page p.mt-joy{display:flex;align-items:center;gap:12px;text-align:left;margin-top:16px;padding:10px 14px;background:#E4DAF2;border-radius:14px;font-size:.88rem;line-height:1.4;max-width:42ch}
+.mt-stick{flex:none;position:relative;width:38px;height:38px;border-radius:50%;border:2px solid rgba(62,34,22,.45);background:rgba(255,255,255,.55)}
+.mt-stick i{position:absolute;left:50%;top:50%;width:16px;height:16px;margin:-8px;border-radius:50%;background:#3E2216;animation:mtStick 2.2s ease-in-out infinite}
+@keyframes mtStick{0%,100%{transform:none}25%{transform:translate(8px,-5px)}50%{transform:translate(-7px,6px)}75%{transform:translate(6px,7px)}}
+.mt-keys{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;font-size:.82rem;color:#5A3424}
 .mt-keys li{display:flex;align-items:center;gap:5px}
 .mt-keys kbd{min-width:26px;padding:5px 7px;border-radius:7px;background:#fff;box-shadow:inset 0 -2px 0 #D6C7EE,0 1px 0 #C9B6EC;font:800 .75rem/1 var(--f-body);color:#3E2216}
 .mt-r{width:12px;height:12px;border-radius:3px;transform:rotate(45deg)}
@@ -206,7 +210,7 @@ section{scroll-margin-top:0}
 .mt-dots{display:flex;gap:8px}.mt-dots i{width:9px;height:9px;border-radius:50%;background:#D6C7EE;transition:width .25s,background .25s}.mt-dots i.on{width:26px;border-radius:9px;background:#3E2216}
 .mt-ok{border:0;background:#3E2216;color:#F2EDF7;font:800 .95rem/1 var(--f-body);padding:13px 26px;border-radius:999px;cursor:pointer}
 .mt-ok:focus-visible,.tips-b:focus-visible,.mt-tab:focus-visible,.mt-nav:focus-visible{outline:3px solid #B89CE4;outline-offset:2px}
-@media (prefers-reduced-motion:reduce){.mt-page,.mt-ping{animation:none}}
+@media (prefers-reduced-motion:reduce){.mt-page,.mt-ping,.mt-stick i{animation:none}}
 .map-tools button:focus-visible{outline:3px solid #B89CE4;outline-offset:2px}
 .map-toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);background:#3E2216;color:#F2EDF7;padding:10px 16px;font-weight:700;font-size:.9rem;white-space:nowrap;transition:opacity .25s}
 .map-toast.off{opacity:0}
@@ -792,8 +796,9 @@ section{scroll-margin-top:0}
       <button type="button" role="tab" class="mt-tab" data-i="0">Se déplacer</button><button type="button" role="tab" class="mt-tab" data-i="1">Les coffres</button><button type="button" role="tab" class="mt-tab" data-i="2">Revenir au site</button>
       <button type="button" class="mt-nav" data-d="1" aria-label="Onglet suivant">›</button></div>
     <div class="mt-pages">
-      <section class="mt-page" role="tabpanel"><div class="mt-art"><img src="img/cat-stand.webp" alt=""><span class="mt-ping"></span></div>
+      <section class="mt-page" role="tabpanel"><div class="mt-art"><img src="img/felix-icone.webp" alt=""><span class="mt-ping"></span></div>
         <h3>Un clic, et Félix y va</h3><p>Clique sur un bâtiment ou sur une flèche du carrefour : Félix trouve le chemin et entre tout seul.</p>
+        <p class="mt-joy"><span class="mt-stick" aria-hidden="true"><i></i></span>Maintiens le clic ou le doigt sur la map : un joystick apparaît, glisse dans la direction voulue.</p>
         <ul class="mt-keys"><li><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> marcher</li><li><kbd>Espace</kbd> agir</li><li><kbd>Carte</kbd> en bas à gauche</li></ul></section>
       <section class="mt-page" role="tabpanel" hidden><div class="mt-art"><img src="img/map/coffre-ferme.webp" alt=""><span class="mt-ping"></span></div>
         <h3>4 coffres cachés chaque jour</h3><p>Chacun cache une carte illustrée à collectionner, de Commune à Secrète. Retrouve-les dans l'inventaire, en cliquant sur Félix.</p>
