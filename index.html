@@ -180,16 +180,33 @@ section{scroll-margin-top:0}
 .map-act{right:calc(max(16px,env(safe-area-inset-right,0px)) + 172px)!important}
 .map-tools button.tips-b{height:44px;padding:0 14px;background:#F2EDF7;color:#3E2216;border-radius:12px;font:800 .85rem/1 var(--f-body);box-shadow:0 6px 16px -10px rgba(43,24,16,.7)}
 @media (max-width:560px){.map-tools button.tips-b{width:44px;padding:0;font-size:0}.map-tools button.tips-b::before{content:'?';font:800 1.3rem/1 var(--f-display)}}
-.map-tips{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:rgba(43,24,16,.5)}
-.mt-box{width:min(94vw,520px);max-height:calc(100dvh - 32px);overflow:auto;background:#F2EDF7;color:#2B1810;border-radius:18px;padding:22px 22px 18px;box-shadow:0 24px 50px -20px rgba(43,24,16,.8)}
-.mt-box h3{margin:0 0 12px;font:800 1.6rem/1 var(--f-display)}
-.mt-box h4{margin:14px 0 6px;font:800 .8rem/1 var(--f-body);text-transform:uppercase;letter-spacing:.08em;color:#8E6FC4}
-.mt-box ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:.9rem;line-height:1.4}
-.mt-box li b{color:#3E2216}
-.mt-foot{display:flex;gap:10px;align-items:center;margin:16px 0 0;padding:10px 12px;background:#E4DAF2;border-radius:12px;font-size:.86rem;line-height:1.35}
-.mt-cat{flex:none;width:34px;height:34px;padding:5px;background:#fff;border-radius:9px}
-.mt-ok{display:block;margin:16px auto 0;border:0;background:#3E2216;color:#F2EDF7;font:800 .95rem/1 var(--f-body);padding:12px 22px;border-radius:999px;cursor:pointer}
-.mt-ok:focus-visible,.tips-b:focus-visible{outline:3px solid #B89CE4;outline-offset:2px}
+.map-tips{position:absolute;inset:0;z-index:30;display:grid;place-items:center;padding:16px;background:radial-gradient(circle at 50% 40%,rgba(43,24,16,.35),rgba(43,24,16,.72))}
+.mt-box{width:min(94vw,560px);max-height:calc(100dvh - 32px);overflow:auto;background:#F2EDF7;color:#2B1810;border-radius:22px;box-shadow:0 30px 60px -24px rgba(20,10,6,.9);display:flex;flex-direction:column}
+.mt-tabs{display:flex;align-items:stretch;background:#3E2216;border-radius:22px 22px 0 0;padding:8px}
+.mt-tab{flex:1;border:0;background:none;color:rgba(242,237,247,.55);font:800 .78rem/1.1 var(--f-body);text-transform:uppercase;letter-spacing:.06em;padding:12px 4px;border-radius:12px;cursor:pointer;transition:background .25s,color .25s}
+.mt-tab[aria-selected="true"]{background:#B89CE4;color:#2B1810}
+.mt-nav{flex:none;width:36px;border:0;background:none;color:#F2EDF7;font:700 1.6rem/1 var(--f-body);cursor:pointer;opacity:.75}
+.mt-nav:hover{opacity:1}
+.mt-pages{padding:26px 30px 8px;text-align:center;min-height:356px}
+.mt-page{animation:mtIn .35s ease}
+@keyframes mtIn{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
+.mt-art{position:relative;width:150px;height:150px;margin:0 auto 18px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle,#fff 0,#E4DAF2 60%,#D6C7EE 100%)}
+.mt-art img{width:74%;height:74%;object-fit:contain;filter:drop-shadow(0 8px 8px rgba(43,24,16,.25))}
+.mt-art-cat svg{width:46%;height:46%}
+.mt-ping{position:absolute;inset:-6px;border-radius:50%;border:2px solid #B89CE4;animation:mtPing 2.4s ease-out infinite}
+@keyframes mtPing{from{opacity:.9;transform:scale(.9)}to{opacity:0;transform:scale(1.15)}}
+.mt-page h3{margin:0 0 10px;font:800 1.45rem/1.1 var(--f-display)}
+.mt-page p{margin:0 auto;max-width:36ch;font-size:.98rem;line-height:1.55;color:#4A3328}
+.mt-keys{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 18px;font-size:.82rem;color:#5A3424}
+.mt-keys li{display:flex;align-items:center;gap:5px}
+.mt-keys kbd{min-width:26px;padding:5px 7px;border-radius:7px;background:#fff;box-shadow:inset 0 -2px 0 #D6C7EE,0 1px 0 #C9B6EC;font:800 .75rem/1 var(--f-body);color:#3E2216}
+.mt-r{width:12px;height:12px;border-radius:3px;transform:rotate(45deg)}
+.mt-r.c1{background:#6E9A4A}.mt-r.c3{background:#8E6FC4}.mt-r.c5{background:#D9B03A}.mt-r.c6{background:#2B1810}
+.mt-foot{display:flex;align-items:center;justify-content:space-between;padding:18px 30px 24px}
+.mt-dots{display:flex;gap:8px}.mt-dots i{width:9px;height:9px;border-radius:50%;background:#D6C7EE;transition:width .25s,background .25s}.mt-dots i.on{width:26px;border-radius:9px;background:#3E2216}
+.mt-ok{border:0;background:#3E2216;color:#F2EDF7;font:800 .95rem/1 var(--f-body);padding:13px 26px;border-radius:999px;cursor:pointer}
+.mt-ok:focus-visible,.tips-b:focus-visible,.mt-tab:focus-visible,.mt-nav:focus-visible{outline:3px solid #B89CE4;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){.mt-page,.mt-ping{animation:none}}
 .map-tools button:focus-visible{outline:3px solid #B89CE4;outline-offset:2px}
 .map-toast{position:absolute;left:50%;bottom:calc(env(safe-area-inset-bottom,0px) + 22px);transform:translateX(-50%);background:#3E2216;color:#F2EDF7;padding:10px 16px;font-weight:700;font-size:.9rem;white-space:nowrap;transition:opacity .25s}
 .map-toast.off{opacity:0}
@@ -770,20 +787,22 @@ section{scroll-margin-top:0}
   <canvas id="map-c" aria-label="Félix se déplace sur la map au clavier ou au doigt"></canvas>
   <div class="map-hud"><b id="map-zone">La map de Félix</b><em id="map-count" hidden></em></div>
   <div class="map-tools"><button id="map-tips-b" class="tips-b" type="button" aria-haspopup="dialog" aria-label="Astuces" title="Astuces">Astuces</button><button id="map-son" class="ico" type="button" aria-pressed="true" aria-label="Couper le son" title="Son"></button><button id="map-dbg" type="button" aria-pressed="false" hidden>Voir les collisions</button><button id="map-close" class="ico" type="button" aria-label="Retour au site" title="Retour au site"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#111" d="M7 4l8.5 9.5Q20 12 24.5 13.5L33 4l1.3 15.5Q35 33 20 35Q5 33 5.7 19.5Z"/></svg></button></div>
-  <div class="map-tips" id="map-tips" hidden><div class="mt-box" role="dialog" aria-modal="true" aria-labelledby="mt-t">
-    <h3 id="mt-t">Astuces</h3>
-    <section><h4>Se déplacer</h4><ul>
-      <li><b>Un clic suffit</b> · clique sur un bâtiment ou sur une flèche du panneau du carrefour : Félix y va tout seul et entre.</li>
-      <li><b>À la main</b> · ZQSD au clavier, ou maintiens le clic / le doigt sur la map et glisse dans la direction voulue.</li>
-      <li><b>Agir</b> · Espace ou le bouton d'action pour creuser, ouvrir un coffre, secouer un arbre ou entrer.</li>
-      <li><b>La carte</b> · la mini-carte en bas à gauche s'ouvre en grand : clique un lieu pour y aller, zoome à la molette ou en pinçant.</li></ul></section>
-    <section><h4>Les coffres</h4><ul>
-      <li><b>4 coffres par jour</b> · ils sont cachés sur la map et changent chaque jour.</li>
-      <li><b>Des cartes à collectionner</b> · chaque coffre contient une carte illustrée, de Commune à Secrète.</li>
-      <li><b>Ta collection</b> · tes cartes sont rangées dans l'inventaire : clique sur Félix ou sur la flèche de droite.</li>
-      <li><b>Encore plus</b> · les fissures dans le sol et les arbres cachent aussi des surprises.</li></ul></section>
-    <p class="mt-foot"><span class="mt-cat" aria-hidden="true"><svg viewBox="0 0 40 40"><path fill="#111" d="M7 4l8.5 9.5Q20 12 24.5 13.5L33 4l1.3 15.5Q35 33 20 35Q5 33 5.7 19.5Z"/></svg></span>Le bouton chat, en haut à droite, te ramène au portfolio. Le bouton Astuces rouvre cette fenêtre.</p>
-    <button type="button" class="mt-ok" id="mt-ok">C'est parti</button></div></div>
+  <div class="map-tips" id="map-tips" hidden><div class="mt-box" role="dialog" aria-modal="true" aria-label="Astuces">
+    <div class="mt-tabs" role="tablist"><button type="button" class="mt-nav" data-d="-1" aria-label="Onglet précédent">‹</button>
+      <button type="button" role="tab" class="mt-tab" data-i="0">Se déplacer</button><button type="button" role="tab" class="mt-tab" data-i="1">Les coffres</button><button type="button" role="tab" class="mt-tab" data-i="2">Revenir au site</button>
+      <button type="button" class="mt-nav" data-d="1" aria-label="Onglet suivant">›</button></div>
+    <div class="mt-pages">
+      <section class="mt-page" role="tabpanel"><div class="mt-art"><img src="img/cat-stand.webp" alt=""><span class="mt-ping"></span></div>
+        <h3>Un clic, et Félix y va</h3><p>Clique sur un bâtiment ou sur une flèche du carrefour : Félix trouve le chemin et entre tout seul.</p>
+        <ul class="mt-keys"><li><kbd>Z</kbd><kbd>Q</kbd><kbd>S</kbd><kbd>D</kbd> marcher</li><li><kbd>Espace</kbd> agir</li><li><kbd>Carte</kbd> en bas à gauche</li></ul></section>
+      <section class="mt-page" role="tabpanel" hidden><div class="mt-art"><img src="img/map/coffre-ferme.webp" alt=""><span class="mt-ping"></span></div>
+        <h3>4 coffres cachés chaque jour</h3><p>Chacun cache une carte illustrée à collectionner, de Commune à Secrète. Retrouve-les dans l'inventaire, en cliquant sur Félix.</p>
+        <ul class="mt-keys"><li><span class="mt-r c1"></span>Commune</li><li><span class="mt-r c3"></span>Rare</li><li><span class="mt-r c5"></span>Légendaire</li><li><span class="mt-r c6"></span>Secrète</li></ul></section>
+      <section class="mt-page" role="tabpanel" hidden><div class="mt-art mt-art-cat"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#111" d="M7 4l8.5 9.5Q20 12 24.5 13.5L33 4l1.3 15.5Q35 33 20 35Q5 33 5.7 19.5Z"/></svg></div>
+        <h3>Le bouton chat</h3><p>En haut à droite, il te ramène au portfolio. Le bouton <b>Astuces</b> rouvre ces onglets quand tu veux.</p></section>
+    </div>
+    <div class="mt-foot"><div class="mt-dots" aria-hidden="true"><i></i><i></i><i></i></div><button type="button" class="mt-ok" id="mt-ok">Suivant</button></div>
+  </div></div>
   <div class="map-toast off" id="map-toast" role="status"></div>
   <button class="map-act" id="map-act" type="button" hidden>Creuser</button>
   <div class="room" id="room" hidden>
@@ -2039,13 +2058,17 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   actB.addEventListener('click',act);
   // fenêtre Astuces : s'ouvre à la première visite de la map (une fois par visite), et à tout moment avec le bouton en haut à droite
   var tips=document.getElementById('map-tips'), tipsB=document.getElementById('map-tips-b'), tipsOk=document.getElementById('mt-ok');
-  function openTips(){ tips.hidden=false; keys={}; joy=null; if(F) F.nav=null; tipsOk.focus(); }
+  var mtTabs=[].slice.call(tips.querySelectorAll('.mt-tab')), mtPages=[].slice.call(tips.querySelectorAll('.mt-page')), mtDots=[].slice.call(tips.querySelectorAll('.mt-dots i')), mtI=0;
+  function tipsTab(i){ mtI=(i+3)%3; mtTabs.forEach(function(t,k){ t.setAttribute('aria-selected',k===mtI); t.tabIndex=k===mtI?0:-1; }); mtPages.forEach(function(p,k){ p.hidden=k!==mtI; }); mtDots.forEach(function(d,k){ d.classList.toggle('on',k===mtI); }); tipsOk.textContent=mtI===2?"C'est parti":'Suivant'; }
+  mtTabs.forEach(function(t,k){ t.addEventListener('click',function(){ tipsTab(k); }); });
+  [].slice.call(tips.querySelectorAll('.mt-nav')).forEach(function(b){ b.addEventListener('click',function(){ tipsTab(mtI+(+b.dataset.d)); }); });
+  function openTips(){ tipsTab(0); tips.hidden=false; keys={}; joy=null; if(F) F.nav=null; tipsOk.focus(); }
   function closeTips(){ tips.hidden=true; try{ sessionStorage.setItem('felix-tips','1'); }catch(e){} tipsB.focus(); }
-  tipsB.addEventListener('click',function(){ sndInit(); openTips(); }); tipsOk.addEventListener('click',closeTips);
+  tipsB.addEventListener('click',function(){ sndInit(); openTips(); }); tipsOk.addEventListener('click',function(){ if(mtI<2) tipsTab(mtI+1); else closeTips(); });
   tips.addEventListener('click',function(e){ if(e.target===tips) closeTips(); });
   function autoTips(){ var seen=false; try{ seen=sessionStorage.getItem('felix-tips')==='1'; }catch(e){} if(!seen) setTimeout(function(){ if(on) openTips(); },500); }
   addEventListener('keydown',function(e){ if(!on) return;
-    if(!tips.hidden){ if(e.key==='Escape'||e.key==='Enter'){ e.preventDefault(); closeTips(); } return; }
+    if(!tips.hidden){ if(e.key==='Escape'){ e.preventDefault(); closeTips(); } else if(e.key==='ArrowRight'||e.key==='ArrowLeft'){ e.preventDefault(); tipsTab(mtI+(e.key==='ArrowRight'?1:-1)); } return; }
     if(roomOpen){ if(e.key==='Escape'){ e.preventDefault(); if(!roomLb.hidden) roomLb.hidden=true; else wakeRoomFelix(); }
       else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ var dd=e.key==='ArrowLeft'?-1:1; if(!roomLb.hidden&&roomLb.dk){ e.preventDefault(); roomLb.dk(dd); } else if(roomLb.hidden&&deck){ e.preventDefault(); deck.go(dd); } } return; }
     if(big){ if(e.key==='Escape'){ e.preventDefault(); closeBig(); } else if(e.key==='+'||e.key==='='){ e.preventDefault(); setZoom(bz*1.3); } else if(e.key==='-'||e.key==='_'){ e.preventDefault(); setZoom(bz*.77); } return; }
