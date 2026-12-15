@@ -522,6 +522,66 @@ section{scroll-margin-top:0}
 @media (max-width:767px){.lw-g{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.lw-n em{display:none}.lw-t{padding:12px}}
 .lw-ch .chv{height:100%}
 .lw-back{position:absolute;left:0;top:0;z-index:3;border:0;border-radius:999px;background:#EFE6D8;color:#2B1810;font:700 .8rem var(--f-body);padding:8px 14px;cursor:pointer}
+/* logos : liste typo + tiroir */
+.lx{position:relative;width:100%;height:100%;overflow:hidden;border-radius:4px}
+.lx-list{list-style:none;margin:0;padding:0 clamp(8px,1.5vw,20px);height:100%;display:flex;flex-direction:column;justify-content:center}
+.lx-list li{border-top:1px solid rgba(239,230,216,.22)}.lx-list li:last-child{border-bottom:1px solid rgba(239,230,216,.22)}
+.lx-r{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:clamp(4px,.8vh,10px) 0;color:#EFE6D8;transition:padding .35s,color .3s}
+.lx-n{font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,min(5.4vw,8vh),5.4rem);letter-spacing:-.05em;line-height:.95;text-transform:uppercase;transition:transform .4s cubic-bezier(.3,.1,.2,1)}
+.lx-t{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.5}
+.lx-r:hover .lx-n,.lx-r:focus-visible .lx-n{transform:translateX(14px);color:#B89CE4}
+.lx-prev{position:absolute;left:0;top:0;width:clamp(150px,17vw,250px);aspect-ratio:4/3;pointer-events:none;opacity:0;scale:.6;transition:opacity .25s,scale .35s cubic-bezier(.3,1.4,.5,1);z-index:4;background:#EFE6D8;padding:6px;box-shadow:0 20px 40px -14px rgba(0,0,0,.7);rotate:-3deg}
+.lx-prev img{width:100%;height:100%;object-fit:cover;display:block}
+.lx.pv-on .lx-prev{opacity:1;scale:1}
+.lx-dr,.lx-pj{position:absolute;inset:0;z-index:6;background:#2A170F;display:grid;grid-template-rows:auto 1fr;transition:transform .8s cubic-bezier(.7,0,.2,1);box-shadow:-30px 0 50px -20px rgba(0,0,0,.6)}
+.lx-dr{transform:translateX(104%)}.lx[data-dr="1"] .lx-dr{transform:none}
+.lx-dr::before{content:"";position:absolute;left:-16px;top:50%;width:16px;height:90px;margin-top:-45px;border-radius:10px 0 0 10px;background:#2A170F}
+.lx-pj{z-index:7;background:#1E1A17;transform:translateY(104%)}.lx:not([data-pj="-1"]) .lx-pj{transform:none}
+.lx-dh{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:14px 16px;font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#EFE6D8}
+.lx-x,.lx-back{border:0;border-radius:999px;background:#EFE6D8;color:#2B1810;font:700 .78rem var(--f-body);padding:8px 14px;cursor:pointer}
+.lx-cards{display:flex;gap:clamp(12px,1.6vw,22px);overflow-x:auto;scroll-snap-type:x mandatory;padding:4px 18px 22px;align-items:center}
+.lx-c{all:unset;box-sizing:border-box;flex:0 0 clamp(170px,19vw,250px);aspect-ratio:3/4.2;scroll-snap-align:center;cursor:pointer;background:#EFE6D8;border-radius:14px;display:grid;grid-template-rows:1fr auto auto;padding:16px;color:#1B140F;perspective:600px;opacity:0;transform:translateX(60px) rotate(4deg);transition:opacity .5s,transform .6s cubic-bezier(.3,1.2,.5,1),box-shadow .3s}
+.lx[data-dr="1"] .lx-c{opacity:1;transform:none;transition-delay:calc(.35s + var(--i)*70ms)}
+.lx-c:hover{box-shadow:0 22px 36px -20px #000;transform:translateY(-6px)!important}
+.lx-c.on{outline:3px solid #B89CE4;outline-offset:3px}
+.lx-spin{display:grid;place-items:center;min-height:0}
+.lx-spin img{max-width:72%;max-height:80%;width:auto;height:auto;animation:lxSpin 5s linear infinite;animation-delay:calc(var(--i)*-.8s)}
+@keyframes lxSpin{to{transform:rotateY(360deg)}}
+.lx-cn{font:800 1.3rem/1 var(--f-display);letter-spacing:-.03em;margin-top:10px}
+.lx-ct{font-size:.7rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;opacity:.55;margin-top:4px}
+.lx-strip{display:flex;gap:16px;overflow-x:auto;padding:4px 18px 22px;align-items:stretch;scroll-snap-type:x proximity}
+.lx-im{all:unset;flex:none;height:100%;cursor:zoom-in;scroll-snap-align:start;opacity:0;transform:translateY(30px);animation:lxUp .7s cubic-bezier(.3,1.2,.5,1) forwards;animation-delay:calc(.45s + var(--i)*90ms)}
+.lx-im img{height:100%;width:auto;display:block;border-radius:8px;box-shadow:0 20px 34px -18px #000}
+@keyframes lxUp{to{opacity:1;transform:none}}
+/* Fentimans : table */
+.tbl{position:absolute;inset:0;z-index:8;pointer-events:none}
+.tbl-x{position:absolute;right:16px;top:14px;z-index:2;pointer-events:auto;border:0;border-radius:999px;background:#2B1810;color:#EFE6D8;font:700 .8rem var(--f-body);padding:9px 16px;cursor:pointer;opacity:0;transition:opacity .4s .6s}
+.tbl.on .tbl-x{opacity:1}
+.tb-i{all:unset;position:absolute;cursor:zoom-in;pointer-events:auto;transition:transform .9s cubic-bezier(.25,1.15,.4,1),opacity .4s,filter .3s}
+.tb-i img{display:block;width:100%;height:auto;filter:drop-shadow(0 14px 16px rgba(40,20,10,.45))}
+.tb-i.rond img{border-radius:50%}
+.tb-i:hover{z-index:3;filter:brightness(1.05)}.tb-i:hover img{filter:drop-shadow(0 24px 22px rgba(40,20,10,.5))}
+.rc-in.spread .rc-txt>*:not(.drg){opacity:.12;transition:opacity .5s}
+.rc-in.spread .fs{opacity:.15;transition:opacity .5s}
+/* magazine en grand */
+.rc-in{transition:grid-template-columns .9s cubic-bezier(.6,0,.2,1)}
+.rc-in.rc-flip{grid-template-columns:minmax(0,1.54fr) minmax(0,.46fr)}
+.rc-in.wide{grid-template-columns:0fr 1fr!important}
+.rc-in.rc-flip.spread{grid-template-columns:minmax(0,.14fr) minmax(0,1.86fr)!important}
+.rc-in.spread .fs-ui,.rc-in.spread .fs-s figcaption{opacity:0}
+.rc-in.rc-flip.wide{grid-template-columns:1fr 0fr!important}
+.rc-in.wide .rc-txt{padding:0;overflow:hidden;opacity:0}
+.rc-in.wide .jn{--pw:clamp(160px,min(36vw,70vh),640px)}
+.jn{position:relative;transition:transform .7s}
+.jn-x{position:absolute;right:-6px;top:-34px;border:0;border-radius:999px;background:#EFE6D8;color:#2B1810;font:700 .78rem var(--f-body);padding:7px 14px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .4s}
+.rc-in.wide .jn-x{opacity:1;pointer-events:auto}
+.jn-para{position:absolute;left:100%;top:50%;width:min(260px,24vw);transform:translate(20px,-50%);opacity:0;pointer-events:none;transition:opacity .5s,transform .6s;color:#EFE6D8}
+.jn-para span{display:block;font-size:.7rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6;margin-bottom:8px}
+.jn-para p{margin:0;font-size:.86rem;line-height:1.45;opacity:.85}
+.jn.para .jn-para{opacity:1;transform:translate(0,-50%)}
+.jn.para{transform:translateX(-14%)}
+.rc-in.wide .jn{--pw2:0}
+.rc-in.wide .rc-tools,.rc-in.wide .drg{display:none}
 /* planche Fentimans */
 .fpl{position:fixed;inset:0;z-index:2000;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:clamp(16px,3vw,40px);background:#1F1A2E;color:#EFE6D8;overflow:auto}
 .fpl-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin-bottom:20px}
@@ -880,15 +940,20 @@ img.sk-in{animation:sk-in .45s ease-out}
     addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true}); addEventListener('resize',upd); upd();
     function big(srcs,alts){ var d=document.createElement('dialog'); d.className='rv-big'; srcs.forEach(function(s,i){ var im=new Image(); im.src=s; im.alt=alts[i]||''; if(srcs.length>1) im.style.setProperty('--mw',(92/srcs.length)+'vw'); d.appendChild(im); }); document.body.appendChild(d); d.addEventListener('click',function(){ d.close(); }); d.addEventListener('close',function(){ d.remove(); }); d.showModal(); }
     function swipe(el,fn){ var sx=null; el.addEventListener('pointerdown',function(e){ sx=e.clientX; }); el.addEventListener('pointerup',function(e){ if(sx===null) return; var d=e.clientX-sx; sx=null; if(Math.abs(d)>45) fn(d<0?1:-1); }); }
-    // chartes
-    var ch=document.querySelector('.chv'), chs=[].slice.call(ch.querySelectorAll('.chv-s')), chb=[].slice.call(document.querySelectorAll('.chv-b')), ci=0;
-    function chGo(n){ ci=Math.max(0,Math.min(chs.length-1,n)); chs.forEach(function(s,i){ var o=i-ci; s.style.setProperty('--o',o); s.style.setProperty('--sc',o?.82:1); s.style.setProperty('--op',Math.abs(o)>1?0:o?.35:1); }); ch.querySelector('.chv-n').textContent=(ci+1)+' / '+chs.length; chb.forEach(function(b,i){ b.setAttribute('aria-current',i===ci); }); var nv=ch.querySelectorAll('.nv'); nv[0].disabled=ci===0; nv[1].disabled=ci===chs.length-1; }
-    ch.querySelectorAll('.nv').forEach(function(b){ b.addEventListener('click',function(){ chGo(ci+(+b.dataset.d)); }); });
-    var lw=document.querySelector('.lw'); function showCh(n){ lw.dataset.v='ch'; chGo(n); }
-    lw.querySelectorAll('.lw-t').forEach(function(t){ t.addEventListener('click',function(){ showCh(+t.dataset.i); }); });
-    lw.querySelector('.lw-back').addEventListener('click',function(){ lw.dataset.v='wall'; });
-    chb.forEach(function(b){ b.addEventListener('click',function(){ showCh(+b.dataset.i); }); }); swipe(ch.querySelector('.chv-t'),function(d){ chGo(ci+d); });
-    ch.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') chGo(ci+1); if(e.key==='ArrowLeft') chGo(ci-1); }); chGo(0);
+    // logos : liste typo -> tiroir de cartes -> projet
+    var lx=document.querySelector('.lx'), pv=lx.querySelector('.lx-prev'), pvi=pv.querySelector('img'), G=lx.dataset.g.split(';').map(function(x){ return x.split('|'); });
+    lx.querySelectorAll('.lx-r').forEach(function(r){
+      r.addEventListener('pointerenter',function(){ pvi.src=r.dataset.prev; lx.classList.add('pv-on'); });
+      r.addEventListener('pointerleave',function(){ lx.classList.remove('pv-on'); });
+      r.addEventListener('click',function(){ lxOpen(+r.dataset.p); }); });
+    lx.addEventListener('pointermove',function(e){ var b=lx.getBoundingClientRect(); pv.style.transform='translate('+(e.clientX-b.left+18)+'px,'+(e.clientY-b.top-60)+'px)'; });
+    function lxOpen(k){ lx.classList.remove('pv-on'); lx.dataset.dr='1'; var c=lx.querySelectorAll('.lx-c')[k]; if(k!=null&&c){ lx.querySelectorAll('.lx-c').forEach(function(x){ x.classList.toggle('on',x===c); }); setTimeout(function(){ c.scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'}); },450); } }
+    function lxProj(k){ var g=G[k], st=lx.querySelector('.lx-strip'); lx.querySelector('.lx-pn').textContent=g[0]; st.innerHTML=''; st.scrollLeft=0;
+      g.slice(1).forEach(function(src,i){ var b=document.createElement('button'); b.type='button'; b.className='lx-im'+(i===0?' lx-pl':''); b.style.setProperty('--i',i); var im=new Image(); im.src=src; im.alt=g[0]+(i===0?' : planche de charte':' : visuel du projet'); im.loading='lazy'; b.appendChild(im); b.addEventListener('click',function(){ big([src],[im.alt]); }); st.appendChild(b); });
+      lx.dataset.pj=k; }
+    lx.querySelectorAll('.lx-c').forEach(function(c){ c.addEventListener('click',function(){ lxProj(+c.dataset.p); }); });
+    lx.querySelector('.lx-x').addEventListener('click',function(){ lx.dataset.dr='0'; });
+    lx.querySelector('.lx-back').addEventListener('click',function(){ lx.dataset.pj='-1'; });
     // journal
     var jn=document.querySelector('.jn'), jh=jn.querySelector('.hint');
     function jT(){ var o=jn.dataset.open==='1'?'0':'1'; jn.dataset.open=o; jh.textContent=o==='1'?'Cliquer pour replier':'Cliquer pour déplier'; }
@@ -904,15 +969,31 @@ img.sk-in{animation:sk-in .45s ease-out}
     fnv.forEach(function(b){ b.addEventListener('click',function(){ fGo(fi+(+b.dataset.d)); }); }); swipe(fs.querySelector('.fs-t'),function(d){ fGo(fi+d); });
     fs.addEventListener('keydown',function(e){ if(e.key==='ArrowRight') fGo(fi+1); if(e.key==='ArrowLeft') fGo(fi-1); }); fGo(0);
     // ce que montre « agrandir » pour chaque carte
-    var acts=[function(){ if(lw.dataset.v==='wall'){ showCh(0); return; } var s=chs[ci]; big([s.src],[s.alt]); },
-      function(){ var ims=jn.querySelectorAll('.jn-p>img'); big([ims[0].src,ims[1].src],[ims[0].alt,ims[1].alt]); },
+    // Fentimans : les éléments se répandent sur la carte, comme sur une table
+    var fcard=fs.closest('.rc-in'), tbl=null;
+    function scatter(){ if(tbl){ gather(); return; } fcard.classList.add('spread'); setTimeout(scatter2,950); }
+    function scatter2(){ var R0=fcard.getBoundingClientRect(), V=fs.getBoundingClientRect(), T=fcard.querySelector('.rc-txt').getBoundingClientRect();
+      tbl=document.createElement('div'); tbl.className='tbl'; var x=document.createElement('button'); x.type='button'; x.className='tbl-x'; x.textContent='Ranger'; x.addEventListener('click',gather); tbl.appendChild(x);
+      var W=T.width, H=R0.height, X0=T.left-R0.left, n=fss.length, cols=4, rows=2, cx=V.left-R0.left+V.width/2, cy=V.top-R0.top+V.height/2;
+      fss.forEach(function(f,i){ var im=f.querySelector('img'), b=document.createElement('button'); b.type='button'; b.className='tb-i'+(/capsule/.test(im.src)?' rond':''); b.setAttribute('aria-label',f.querySelector('figcaption').textContent+' : agrandir');
+        var I=new Image(); I.src=im.src; I.alt=im.alt; b.appendChild(I); var w=/collerette/.test(im.src)?H*.085:(/capsule/.test(im.src)?Math.min(W*.11,H*.26):Math.min(W*.17,H*.3)); b.style.width=w+'px';
+        var c=i%cols, r=Math.floor(i/cols), tx=X0+W*(.06+c*.235)+ (Math.random()-.5)*W*.05, ty=H*(.06+r*.47)+(Math.random()-.5)*H*.05, rot=(Math.random()-.5)*34;
+        b.style.left='0px'; b.style.top='0px'; b.style.transform='translate('+(cx-w/2)+'px,'+(cy-w/2)+'px) rotate(0deg) scale(.4)'; b.style.opacity='0';
+        b.dataset.t='translate('+tx+'px,'+ty+'px) rotate('+rot+'deg)'; b.style.transitionDelay=(i*60)+'ms';
+        b.addEventListener('click',function(){ big([im.src],[im.alt]); }); tbl.appendChild(b); });
+      fcard.appendChild(tbl); requestAnimationFrame(function(){ requestAnimationFrame(function(){ tbl.querySelectorAll('.tb-i').forEach(function(b){ b.style.transform=b.dataset.t; b.style.opacity='1'; }); tbl.classList.add('on'); }); }); }
+    function gather(){ if(!tbl) return; var t=tbl; tbl=null; var R0=fcard.getBoundingClientRect(), V=fs.getBoundingClientRect(), cx=V.left-R0.left+V.width/2, cy=V.top-R0.top+V.height/2;
+      t.querySelectorAll('.tb-i').forEach(function(b,i){ b.style.transitionDelay=(i*40)+'ms'; b.style.transform='translate('+(cx-b.offsetWidth/2)+'px,'+(cy-b.offsetHeight/2)+'px) scale(.3)'; b.style.opacity='0'; }); t.classList.remove('on'); fcard.classList.remove('spread'); setTimeout(function(){ t.remove(); },900); }
+    // magazine : le journal s'ouvre en grand dans la page
+    var jcard=jn.closest('.rc-in'), jx=document.createElement('button'); jx.type='button'; jx.className='jn-x'; jx.textContent='Réduire'; jn.appendChild(jx);
+    var jp=document.createElement('aside'); jp.className='jn-para'; jp.innerHTML='<span>Dazed Wall Paper · GTA VI</span><p>Une affiche-journal en diptyque : la une et son visuel, collés en damier sur le mur. Titres en Anton et Archivo Black, texte en Source Serif, aplats rose et jaune.</p>'; jn.appendChild(jp);
+    function jBig(on){ jcard.classList.toggle('wide',on); jn.dataset.open='1'; jn.classList.remove('para'); jh.textContent=on?'Cliquer pour lire':'Cliquer pour replier'; }
+    jx.addEventListener('click',function(e){ e.stopPropagation(); jBig(false); });
+    jn.querySelector('.jn-st').addEventListener('click',function(e){ if(jcard.classList.contains('wide')){ e.stopImmediatePropagation(); jn.classList.toggle('para'); } },true);
+    var acts=[function(){ lxOpen(null); },
+      function(){ jBig(!jcard.classList.contains('wide')); },
       function(){ var srcs=[],alts=[]; if(bp>0){ var b=lfs[bp-1].querySelector('.bk-b'); srcs.push(b.src); alts.push(b.alt); } if(bp<lfs.length){ var f=lfs[bp].querySelector('.bk-f'); srcs.push(f.src); alts.push(f.alt); } big(srcs,alts); },
-      function(){ var d=document.createElement('dialog'); d.className='fpl'; d.innerHTML='<div class="fpl-h"><span>Fentimans · éléments graphiques</span><button type="button" class="fpl-x">Fermer</button></div><div class="fpl-g"></div><div class="fpl-z" hidden></div>';
-        var g=d.querySelector('.fpl-g'), z=d.querySelector('.fpl-z');
-        fss.forEach(function(f,i){ var im=f.querySelector('img'), b=document.createElement('button'); b.type='button'; b.className='fpl-i'+(/capsule/.test(im.src)?' rond':''); b.style.setProperty('--i',i); b.innerHTML='<img alt=""><span></span>'; b.querySelector('img').src=im.src; b.querySelector('img').alt=im.alt; b.querySelector('span').textContent=f.querySelector('figcaption').textContent; g.appendChild(b);
-          b.addEventListener('click',function(){ z.innerHTML=''; var I=new Image(); I.src=im.src; I.alt=im.alt; if(/capsule/.test(im.src)) I.className='rond'; z.appendChild(I); z.hidden=false; }); });
-        z.addEventListener('click',function(){ z.hidden=true; }); d.querySelector('.fpl-x').addEventListener('click',function(){ d.close(); });
-        d.addEventListener('close',function(){ d.remove(); }); document.body.appendChild(d); d.showModal(); }];
+      function(){ scatter(); }];
     // bouton à tirer
     document.querySelectorAll('.rc .drg').forEach(function(d,k){ var kn=d.querySelector('.drg-k'), st=null, max=0;
       function set(x){ d.style.setProperty('--x',x+'px'); d.style.setProperty('--p',max?x/max:0); }
@@ -1047,7 +1128,7 @@ img.sk-in{animation:sk-in .45s ease-out}
   <section id="projets" aria-labelledby="projets-title">
     <div class="p-intro" data-tone="1">
       <div class="wrap sec-title">
-        <div class="sx" aria-hidden="true"><span class="sx-n">01</span><span class="sx-l">Projets</span><i>+</i></div><h2 class="display" id="projets-title"><span class="fit">Projets</span></h2>
+        <h2 class="display" id="projets-title"><span class="fit">Projets</span></h2>
         <p class="muted">Identité, illustration et packaging, réalisés à MJM Graphic Design.</p>
       </div>
     </div>
@@ -1055,7 +1136,7 @@ img.sk-in{animation:sk-in .45s ease-out}
     <article class="card k0" aria-labelledby="p-cc">
       <div class="wrap">
         <div class="c-text">
-          <span class="c-k">Identité · Espace</span><h3 id="p-cc"><button type="button" class="acc-t" aria-expanded="false">Class'croûte<i class="acc-i" aria-hidden="true"></i></button></h3>
+          <h3 id="p-cc"><button type="button" class="acc-t" aria-expanded="false">Class'croûte<i class="acc-i" aria-hidden="true"></i></button></h3>
           <span class="c-meta">Hackathon MJM, 2026</span>
           <p>Refonte de l'identité d'une enseigne de restauration rapide : menus, espaces, fresque murale sur le handicap, pop-up store et feed Instagram.</p>
         </div>
@@ -1070,7 +1151,7 @@ img.sk-in{animation:sk-in .45s ease-out}
     <article class="card k1" aria-labelledby="p-au">
       <div class="wrap">
         <div class="c-text">
-          <span class="c-k">Identité · Édition</span><h3 id="p-au"><button type="button" class="acc-t" aria-expanded="false">Aurore<i class="acc-i" aria-hidden="true"></i></button></h3>
+          <h3 id="p-au"><button type="button" class="acc-t" aria-expanded="false">Aurore<i class="acc-i" aria-hidden="true"></i></button></h3>
           <span class="c-meta">Avec Elodie Ichiza-Imaho</span>
           <p>Identité d'une gourde en verre recyclé issu de la mer, du logo jusqu'au dépliant.</p>
         </div>
@@ -1091,7 +1172,7 @@ img.sk-in{animation:sk-in .45s ease-out}
     <article class="card k3" aria-labelledby="p-ab">
       <div class="wrap">
         <div class="c-text">
-          <span class="c-k">Typographie · Illustration</span><h3 id="p-ab"><button type="button" class="acc-t" aria-expanded="false">Alphabet Keith Haring<i class="acc-i" aria-hidden="true"></i></button></h3>
+          <h3 id="p-ab"><button type="button" class="acc-t" aria-expanded="false">Alphabet Keith Haring<i class="acc-i" aria-hidden="true"></i></button></h3>
           <span class="c-meta">Illustrator, A3</span>
           <p>Alphabet typographique illustré dans le style de Keith Haring.</p>
         </div>
@@ -1106,24 +1187,29 @@ img.sk-in{animation:sk-in .45s ease-out}
   <section id="recents" aria-labelledby="recents-title">
     <div class="r-head" data-tone="1">
       <div class="wrap sec-title">
-        <div class="sx" aria-hidden="true"><span class="sx-n">02</span><span class="sx-l">Récents</span><i>+</i></div><h2 class="display" id="recents-title"><span class="fit">Récents</span></h2>
+        <h2 class="display" id="recents-title"><span class="fit">Récents</span></h2>
         <p class="muted">Les derniers projets de deuxième année, par catégorie.</p>
       </div>
     </div>
     <div class="r-body" data-tone="1"><ol class="rc-list wrap"><li class="rc" style="--k:0"><div class="rc-in">
-          <div class="rc-txt"><span class="rc-k">01 · Logos & chartes</span><h3>Logos</h3><p>Clique sur un logo pour ouvrir sa planche de charte.</p><div class="chv-list"><button type="button" class="chv-b" data-i="0">Umami <em>Logotype</em></button><button type="button" class="chv-b" data-i="1">Umami <em>Monogramme</em></button><button type="button" class="chv-b" data-i="2">Aurore <em>Logotype</em></button><button type="button" class="chv-b" data-i="3">Fentimans <em>Refonte</em></button><button type="button" class="chv-b" data-i="4">Sakura <em>Refonte</em></button><button type="button" class="chv-b" data-i="5">Erwan N’sika <em>Rebranding</em></button></div><span class="rc-tools">Illustrator · Photoshop</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour les planches</span><span class="drg-k" aria-hidden="true">→</span></div></div>
-          <div class="rc-vis"><div class="lw" data-v="wall"><div class="lw-g"><button type="button" class="lw-t lw-wide" data-i="5" style="--i:0"><span class="lw-logos"><img src="img/recents/logos/erwan.png" alt="Logo Erwan N’sika"></span><span class="lw-n">Erwan N’sika <em>Rebranding</em></span></button><button type="button" class="lw-t" data-i="1" style="--i:1"><span class="lw-logos"><img src="img/recents/logos/umami-mono.png" alt="Logo Umami"></span><span class="lw-n">Umami <em>Hanko</em></span></button><button type="button" class="lw-t" data-i="2" style="--i:2"><span class="lw-logos"><img src="img/recents/logos/aurore.png" alt="Logo Aurore"></span><span class="lw-n">Aurore <em>Logotype</em></span></button><button type="button" class="lw-t" data-i="3" style="--i:3"><span class="lw-logos"><img src="img/recents/logos/fentimans.png" alt="Logo Fentimans"></span><span class="lw-n">Fentimans <em>Refonte</em></span></button><button type="button" class="lw-t" data-i="4" style="--i:4"><span class="lw-logos"><img src="img/recents/logos/sakura.png" alt="Logo Sakura"></span><span class="lw-n">Sakura <em>Refonte premium</em></span></button></div><div class="lw-ch"><div class="chv" tabindex="0" aria-roledescription="carrousel" aria-label="Chartes graphiques"><div class="chv-t"><img class="chv-s" src="img/recents/chartes/umami-logo.webp" alt="Charte graphique Umami, Logotype" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/umami-mono.webp" alt="Charte graphique Umami, Monogramme" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/aurore.webp" alt="Charte graphique Aurore, Logotype" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/fentimans.webp" alt="Charte graphique Fentimans, Refonte" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/sakura.webp" alt="Charte graphique Sakura, Refonte premium" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/erwan.webp" alt="Charte graphique Erwan N’sika, Rebranding" loading="lazy" draggable="false"></div><div class="chv-ui"><button type="button" class="nv" data-d="-1" aria-label="Charte précédente">‹</button><span class="chv-n">1 / 6</span><button type="button" class="nv" data-d="1" aria-label="Charte suivante">›</button></div></div><button type="button" class="lw-back">← Tous les logos</button></div></div></div></div></li><li class="rc" style="--k:1"><div class="rc-in rc-flip">
-          <div class="rc-txt"><span class="rc-k">02 · Affiche</span><h3>Magazine mural</h3><p>Affiche-journal pour Dazed Wall Paper : la une sur GTA VI et son visuel, imprimés comme un vrai journal plié. Clique pour le déplier.</p><span class="rc-tools">InDesign · Photoshop</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour agrandir</span><span class="drg-k" aria-hidden="true">→</span></div></div>
+          <div class="rc-txt"><h3>Logos</h3><p>Survole un nom pour l’aperçu, clique pour ouvrir le tiroir.</p><span class="rc-tools">Illustrator · Photoshop</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour tout voir</span><span class="drg-k" aria-hidden="true">→</span></div></div>
+          <div class="rc-vis"><div class="lx" data-dr="0" data-pj="-1" data-g="Umami|img/recents/pj/ch-umami-logo.webp|img/recents/pj/ch-umami-mono.webp|img/recents/pj/um-noren.webp|img/recents/pj/um-chawan.webp|img/recents/pj/um-coffret.webp|img/recents/pj/um-gastro.webp|img/recents/pj/um-bistrot.webp|img/recents/pj/um-streetfood.webp;Sakura|img/recents/pj/ch-sakura.webp|img/recents/pj/sk-coffret.webp|img/recents/pj/sk-coffret2.webp|img/recents/pj/sk-recherches.webp;Fentimans|img/recents/pj/ch-fentimans.webp|img/recents/fenti/rose-face.webp|img/recents/fenti/victorian-face.webp|img/recents/fenti/rose-dos.webp;Aurore|img/recents/pj/ch-aurore.webp|img/aurore-depliant-hd.jpg|img/aurore-vitrine.jpg;Roini|img/recents/pj/ch-roini.webp|img/recents/pj/ro-cartes.webp|img/recents/pj/ro-couleurs.webp|img/recents/pj/ro-logo.webp;Ounity|img/recents/pj/ch-ounity.webp|img/recents/pj/ou-logo.webp|img/recents/pj/ou-insta.webp">
+            <ul class="lx-list"><li><button type="button" class="lx-r" data-p="0" data-prev="img/recents/pj/um-noren.webp"><span class="lx-n">Umami</span><span class="lx-t">Identité de restaurant</span></button></li><li><button type="button" class="lx-r" data-p="1" data-prev="img/recents/pj/sk-coffret.webp"><span class="lx-n">Sakura</span><span class="lx-t">Refonte de logo</span></button></li><li><button type="button" class="lx-r" data-p="2" data-prev="img/recents/fenti/rose-face.webp"><span class="lx-n">Fentimans</span><span class="lx-t">Refonte packaging</span></button></li><li><button type="button" class="lx-r" data-p="3" data-prev="img/aurore-vitrine.jpg"><span class="lx-n">Aurore</span><span class="lx-t">Identité · dépliant</span></button></li><li><button type="button" class="lx-r" data-p="4" data-prev="img/recents/pj/ro-cartes.webp"><span class="lx-n">Roini</span><span class="lx-t">Personal branding</span></button></li><li><button type="button" class="lx-r" data-p="5" data-prev="img/recents/pj/ou-insta.webp"><span class="lx-n">Ounity</span><span class="lx-t">Personal branding</span></button></li></ul>
+            <div class="lx-prev" aria-hidden="true"><img alt=""></div>
+            <div class="lx-dr"><div class="lx-dh"><span>Tous les logos</span><button type="button" class="lx-x" aria-label="Refermer le tiroir">Refermer</button></div><div class="lx-cards"><button type="button" class="lx-c" data-p="0" style="--i:0"><span class="lx-spin"><img src="img/recents/logos/umami-mono.png" alt="" draggable="false"></span><span class="lx-cn">Umami</span><span class="lx-ct">Identité de restaurant</span></button><button type="button" class="lx-c" data-p="1" style="--i:1"><span class="lx-spin"><img src="img/recents/logos/sakura.png" alt="" draggable="false"></span><span class="lx-cn">Sakura</span><span class="lx-ct">Refonte de logo</span></button><button type="button" class="lx-c" data-p="2" style="--i:2"><span class="lx-spin"><img src="img/recents/logos/fentimans.png" alt="" draggable="false"></span><span class="lx-cn">Fentimans</span><span class="lx-ct">Refonte packaging</span></button><button type="button" class="lx-c" data-p="3" style="--i:3"><span class="lx-spin"><img src="img/recents/logos/aurore.png" alt="" draggable="false"></span><span class="lx-cn">Aurore</span><span class="lx-ct">Identité · dépliant</span></button><button type="button" class="lx-c" data-p="4" style="--i:4"><span class="lx-spin"><img src="img/recents/logos/erwan.png" alt="" draggable="false"></span><span class="lx-cn">Roini</span><span class="lx-ct">Personal branding</span></button><button type="button" class="lx-c" data-p="5" style="--i:5"><span class="lx-spin"><img src="img/recents/logos/ounity.png" alt="" draggable="false"></span><span class="lx-cn">Ounity</span><span class="lx-ct">Personal branding</span></button></div></div>
+            <div class="lx-pj"><div class="lx-dh"><button type="button" class="lx-back">← Logos</button><span class="lx-pn"></span></div><div class="lx-strip"></div></div>
+          </div></div></div></li><li class="rc" style="--k:1"><div class="rc-in rc-flip">
+          <div class="rc-txt"><h3>Magazine mural</h3><p>Affiche-journal pour Dazed Wall Paper : la une sur GTA VI et son visuel, imprimés comme un vrai journal plié. Clique pour le déplier.</p><span class="rc-tools">InDesign · Photoshop</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour agrandir</span><span class="drg-k" aria-hidden="true">→</span></div></div>
           <div class="rc-vis"><div class="jn" data-open="0"><div class="jn-st"><div class="jn-p jn-1"><img src="img/recents/journal-1.webp" alt="Une du journal Dazed Wall Paper sur GTA VI" draggable="false"><i></i></div><div class="jn-p jn-2"><span class="jn-back"><i></i></span><img src="img/recents/journal-2.webp" alt="Visuel GTA VI, page de droite" draggable="false"><i></i></div></div><button type="button" class="hint">Cliquer pour déplier</button></div></div></div></li><li class="rc" style="--k:2"><div class="rc-in">
-          <div class="rc-txt"><span class="rc-k">03 · Édition</span><h3>Mémoire noir</h3><p>Livret A6 de 28 pages : 24 photographies en quatre temps, de l’album de famille à ce qui reste. Clique pour l’ouvrir et tourner les pages.</p><span class="rc-tools">InDesign</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour agrandir</span><span class="drg-k" aria-hidden="true">→</span></div></div>
+          <div class="rc-txt"><h3>Mémoire noir</h3><p>Livret A6 de 28 pages : 24 photographies en quatre temps, de l’album de famille à ce qui reste. Clique pour l’ouvrir et tourner les pages.</p><span class="rc-tools">InDesign</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour agrandir</span><span class="drg-k" aria-hidden="true">→</span></div></div>
           <div class="rc-vis"><div class="bk" data-p="0"><div class="bk-st"><div class="bk-lf" style="--i:0"><img class="bk-f" src="img/recents/livret/1.webp" alt="Page 1" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/2.webp" alt="Page 2" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:1"><img class="bk-f" src="img/recents/livret/3.webp" alt="Page 3" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/4.webp" alt="Page 4" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:2"><img class="bk-f" src="img/recents/livret/5.webp" alt="Page 5" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/6.webp" alt="Page 6" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:3"><img class="bk-f" src="img/recents/livret/7.webp" alt="Page 7" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/8.webp" alt="Page 8" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:4"><img class="bk-f" src="img/recents/livret/9.webp" alt="Page 9" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/10.webp" alt="Page 10" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:5"><img class="bk-f" src="img/recents/livret/11.webp" alt="Page 11" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/12.webp" alt="Page 12" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:6"><img class="bk-f" src="img/recents/livret/13.webp" alt="Page 13" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/14.webp" alt="Page 14" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:7"><img class="bk-f" src="img/recents/livret/15.webp" alt="Page 15" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/16.webp" alt="Page 16" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:8"><img class="bk-f" src="img/recents/livret/17.webp" alt="Page 17" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/18.webp" alt="Page 18" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:9"><img class="bk-f" src="img/recents/livret/19.webp" alt="Page 19" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/20.webp" alt="Page 20" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:10"><img class="bk-f" src="img/recents/livret/21.webp" alt="Page 21" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/22.webp" alt="Page 22" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:11"><img class="bk-f" src="img/recents/livret/23.webp" alt="Page 23" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/24.webp" alt="Page 24" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:12"><img class="bk-f" src="img/recents/livret/25.webp" alt="Page 25" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/26.webp" alt="Page 26" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:13"><img class="bk-f" src="img/recents/livret/27.webp" alt="Page 27" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/28.webp" alt="Page 28" loading="lazy" draggable="false"></div></div><div class="bk-ui"><button type="button" class="nv" data-d="-1" aria-label="Page précédente">‹</button><span class="bk-n">Couverture</span><button type="button" class="nv" data-d="1" aria-label="Page suivante">›</button></div></div></div></div></li><li class="rc" style="--k:3"><div class="rc-in rc-flip">
-          <div class="rc-txt"><span class="rc-k">04 · Packaging</span><h3>Fentimans</h3><p>Refonte des étiquettes Rose Lemonade et Victorian Lemonade, format 75 cl : face, contre-étiquette, collerette et capsule.</p><span class="rc-tools">Illustrator</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour tout voir</span><span class="drg-k" aria-hidden="true">→</span></div></div>
+          <div class="rc-txt"><h3>Fentimans</h3><p>Refonte des étiquettes Rose Lemonade et Victorian Lemonade, format 75 cl : face, contre-étiquette, collerette et capsule.</p><span class="rc-tools">Illustrator</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour tout voir</span><span class="drg-k" aria-hidden="true">→</span></div></div>
           <div class="rc-vis"><div class="fs" tabindex="0" aria-roledescription="carrousel" aria-label="Éléments Fentimans"><div class="fs-t"><figure class="fs-s"><img src="img/recents/fenti/rose-face.webp" alt="Étiquette de face Rose Lemonade" loading="lazy" draggable="false"><figcaption>Étiquette de face · Rose Lemonade</figcaption></figure><figure class="fs-s"><img src="img/recents/fenti/rose-dos.webp" alt="Contre-étiquette Rose Lemonade" loading="lazy" draggable="false"><figcaption>Contre-étiquette · Rose Lemonade</figcaption></figure><figure class="fs-s"><img src="img/recents/fenti/rose-collerette.webp" alt="Collerette Rose Lemonade" loading="lazy" draggable="false"><figcaption>Collerette · Rose Lemonade</figcaption></figure><figure class="fs-s"><img src="img/recents/fenti/rose-capsule.webp" alt="Capsule Ø 31 Rose Lemonade" loading="lazy" draggable="false"><figcaption>Capsule Ø 31 · Rose Lemonade</figcaption></figure><figure class="fs-s"><img src="img/recents/fenti/victorian-face.webp" alt="Étiquette de face Victorian Lemonade" loading="lazy" draggable="false"><figcaption>Étiquette de face · Victorian Lemonade</figcaption></figure><figure class="fs-s"><img src="img/recents/fenti/victorian-dos.webp" alt="Contre-étiquette Victorian Lemonade" loading="lazy" draggable="false"><figcaption>Contre-étiquette · Victorian Lemonade</figcaption></figure><figure class="fs-s"><img src="img/recents/fenti/victorian-collerette.webp" alt="Collerette Victorian Lemonade" loading="lazy" draggable="false"><figcaption>Collerette · Victorian Lemonade</figcaption></figure><figure class="fs-s"><img src="img/recents/fenti/victorian-capsule.webp" alt="Capsule Ø 31 Victorian Lemonade" loading="lazy" draggable="false"><figcaption>Capsule Ø 31 · Victorian Lemonade</figcaption></figure></div><div class="fs-ui"><button type="button" class="nv" data-d="-1" aria-label="Élément précédent">‹</button><span class="fs-n">1 / 8</span><button type="button" class="nv" data-d="1" aria-label="Élément suivant">›</button></div></div></div></div></li></ol></div>
   </section>
   <section id="affiches" aria-labelledby="affiches-title">
     <div class="a-head" data-tone="1">
       <div class="wrap sec-title">
-        <div class="sx" aria-hidden="true"><span class="sx-n">03</span><span class="sx-l">Affiches</span><i>+</i></div><h2 class="display" id="affiches-title"><span class="fit">Affiches</span></h2>
+        <h2 class="display" id="affiches-title"><span class="fit">Affiches</span></h2>
         <p class="muted">Série minimaliste, affiche de concert et illustration satirique.</p>
       </div>
     </div>
@@ -1141,7 +1227,7 @@ img.sk-in{animation:sk-in .45s ease-out}
   <section class="about" id="apropos" data-tone="2" aria-labelledby="apropos-title">
     <div class="wrap">
       <div class="sec-title">
-        <div class="sx" aria-hidden="true"><span class="sx-n">04</span><span class="sx-l">À propos</span><i>+</i></div><h2 class="display" id="apropos-title"><span class="fit">À propos</span></h2>
+        <h2 class="display" id="apropos-title"><span class="fit">À propos</span></h2>
       </div>
       <p class="about-lead">Designer graphique en formation à Paris, je travaille <em>l'illustration</em>, le print, l'édition et le motion.</p>
       <dl class="facts">
@@ -1154,7 +1240,7 @@ img.sk-in{animation:sk-in .45s ease-out}
 
   <section class="contact" id="contact" data-tone="3" aria-labelledby="contact-title">
     <div class="wrap">
-      <div class="sx" aria-hidden="true"><span class="sx-n">05</span><span class="sx-l">Contact</span><i>+</i></div><h2 class="display" id="contact-title"><span class="fit">Un projet ?</span><em class="fit">Écris-moi</em></h2>
+      <h2 class="display" id="contact-title"><span class="fit">Un projet ?</span><em class="fit">Écris-moi</em></h2>
       <div class="socials">
         <a class="soc" href="mailto:nsikaerwan6@gmail.com" aria-label="M'écrire un mail à nsikaerwan6@gmail.com"><span class="soc-av"><img src="img/felix-tete.webp" alt="" width="192" height="192"><span class="soc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round" d="M3 6h18v12H3z M3 7l9 6 9-6"/></svg></span></span><span class="soc-t"><small>E-mail</small><b id="mail">nsikaerwan6@gmail.com</b></span><span class="soc-go" aria-hidden="true">↗</span></a>
         <a class="soc" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener" aria-label="Ouvrir mon Instagram @erwan.sketch"><span class="soc-av"><img src="img/felix-tete.webp" alt="" width="192" height="192"><span class="soc-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2.4"/><circle cx="17.4" cy="6.6" r="1.5" fill="currentColor"/></svg></span></span><span class="soc-t"><small>Instagram</small><b>@erwan.sketch</b></span><span class="soc-go" aria-hidden="true">↗</span></a>
