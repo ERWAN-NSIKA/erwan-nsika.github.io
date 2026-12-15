@@ -621,6 +621,26 @@ section{scroll-margin-top:0}
   }
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,.top,body::before{transition:none}}
+/* skeleton : reflet lilas tant qu'un visuel n'est pas chargé */
+img.sk{background:linear-gradient(100deg,var(--t2) 38%,color-mix(in srgb,var(--t2) 55%,#fff) 50%,var(--t2) 62%) 0 0/300% 100%;animation:sk 1.4s linear infinite;color:transparent}
+img.sk-in{animation:sk-in .45s ease-out}
+@keyframes sk{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes sk-in{from{opacity:0}to{opacity:1}}
+/* chargement de la map : des pas de chat apparaissent un à un */
+.map-load{position:absolute;inset:0;z-index:40;display:grid;place-items:center;align-content:center;gap:18px;background:#2B1810;color:#F2EDF7;transition:opacity .5s,visibility .5s}
+.map-load.out{opacity:0;visibility:hidden}
+.ml-paws{display:flex;gap:clamp(8px,2.4vw,20px);align-items:center}
+.ml-paws svg{width:clamp(24px,5vw,38px);height:auto;fill:#B89CE4;opacity:.14;transform:scale(.7) rotate(90deg);transition:opacity .3s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.ml-paws svg:nth-child(odd){margin-top:-22px}.ml-paws svg:nth-child(even){margin-top:22px}
+.ml-paws svg.on{opacity:1;transform:scale(1) rotate(90deg)}
+.ml-t{margin:0;font-weight:700;font-size:.95rem;letter-spacing:.02em;opacity:.85}
+/* archives : la suite des cartes se charge toute seule */
+.dk-more{position:absolute;left:50%;bottom:-6px;transform:translate(-50%,100%);display:flex;gap:6px;opacity:0;transition:opacity .25s;pointer-events:none}
+.dk-more.on{opacity:1}
+.dk-more i{width:8px;height:8px;border-radius:50%;background:#F2EDF7;animation:dk-dot 1s ease-in-out infinite}
+.dk-more i:nth-child(2){animation-delay:.15s}.dk-more i:nth-child(3){animation-delay:.3s}
+@keyframes dk-dot{50%{transform:translateY(-6px);opacity:.4}}
+@media (prefers-reduced-motion:reduce){img.sk{animation:none}img.sk-in{animation:none}.dk-more i{animation:none}}
 /* pré-loader : le logo se remplit au centre à chaque ouverture */
 .pl{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--t1);transition:opacity .5s ease,visibility .5s}
 .pl.out{opacity:0;visibility:hidden}
@@ -642,6 +662,14 @@ section{scroll-margin-top:0}
     setTimeout(function(){ pl.classList.add('out'); document.documentElement.style.overflow=''; setTimeout(function(){ pl.remove(); },600); },Math.max(350,1100-(Date.now()-t0))); }
   if(document.readyState==='complete') end(); else addEventListener('load',end);
   setTimeout(end,7000); })();</script>
+<script>(function(){ /* skeleton : tout visuel pas encore chargé reçoit le reflet lilas */
+  function sk(im){ if(im.dataset.sk||im.closest('.pl,.map-scene canvas')) return; im.dataset.sk=1; if(im.complete&&im.naturalWidth) return; im.classList.add('sk');
+    function done(){ im.classList.remove('sk'); im.classList.add('sk-in'); setTimeout(function(){ im.classList.remove('sk-in'); },500); }
+    im.addEventListener('load',done,{once:true}); im.addEventListener('error',function(){ im.classList.remove('sk'); },{once:true}); }
+  function scan(root){ if(root.tagName==='IMG') sk(root); else if(root.querySelectorAll) [].forEach.call(root.querySelectorAll('img'),sk); }
+  document.addEventListener('DOMContentLoaded',function(){ scan(document.body);
+    new MutationObserver(function(ms){ ms.forEach(function(m){ [].forEach.call(m.addedNodes,function(n){ if(n.nodeType===1) scan(n); }); if(m.type==='attributes'&&m.target.tagName==='IMG'){ delete m.target.dataset.sk; sk(m.target); } }); }).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['src']}); });
+})();</script>
 <header class="top">
   <div class="wrap">
     <nav class="pills" aria-label="Sections"><a href="#projets">Projets</a><a href="#affiches">Affiches</a><a href="#apropos">À propos</a></nav>
@@ -861,6 +889,7 @@ section{scroll-margin-top:0}
 </section>
 <section class="map-scene" id="map-scene" role="dialog" aria-modal="true" aria-label="Map de Félix" hidden>
   <canvas id="map-c" aria-label="Félix se déplace sur la map au clavier ou au doigt"></canvas>
+  <div class="map-load" id="map-load" role="status" aria-live="polite" hidden><div class="ml-paws"><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="3.6" ry="4.6"/><ellipse cx="16" cy="10" rx="3.6" ry="4.8"/><ellipse cx="24" cy="10" rx="3.6" ry="4.8"/><ellipse cx="31" cy="16" rx="3.6" ry="4.6"/></svg><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="3.6" ry="4.6"/><ellipse cx="16" cy="10" rx="3.6" ry="4.8"/><ellipse cx="24" cy="10" rx="3.6" ry="4.8"/><ellipse cx="31" cy="16" rx="3.6" ry="4.6"/></svg><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="3.6" ry="4.6"/><ellipse cx="16" cy="10" rx="3.6" ry="4.8"/><ellipse cx="24" cy="10" rx="3.6" ry="4.8"/><ellipse cx="31" cy="16" rx="3.6" ry="4.6"/></svg><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="3.6" ry="4.6"/><ellipse cx="16" cy="10" rx="3.6" ry="4.8"/><ellipse cx="24" cy="10" rx="3.6" ry="4.8"/><ellipse cx="31" cy="16" rx="3.6" ry="4.6"/></svg><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="3.6" ry="4.6"/><ellipse cx="16" cy="10" rx="3.6" ry="4.8"/><ellipse cx="24" cy="10" rx="3.6" ry="4.8"/><ellipse cx="31" cy="16" rx="3.6" ry="4.6"/></svg><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="3.6" ry="4.6"/><ellipse cx="16" cy="10" rx="3.6" ry="4.8"/><ellipse cx="24" cy="10" rx="3.6" ry="4.8"/><ellipse cx="31" cy="16" rx="3.6" ry="4.6"/></svg><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="3.6" ry="4.6"/><ellipse cx="16" cy="10" rx="3.6" ry="4.8"/><ellipse cx="24" cy="10" rx="3.6" ry="4.8"/><ellipse cx="31" cy="16" rx="3.6" ry="4.6"/></svg><svg viewBox="0 0 40 40" aria-hidden="true"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><ellipse cx="9" cy="16" rx="3.6" ry="4.6"/><ellipse cx="16" cy="10" rx="3.6" ry="4.8"/><ellipse cx="24" cy="10" rx="3.6" ry="4.8"/><ellipse cx="31" cy="16" rx="3.6" ry="4.6"/></svg></div><p class="ml-t">Félix arrive… <span id="ml-p">0</span> %</p></div>
   <div class="map-hud"><b id="map-zone">La map de Félix</b><em id="map-count" hidden></em></div>
   <div class="map-tools"><button id="map-tips-b" class="tips-b" type="button" aria-haspopup="dialog" aria-label="Astuces" title="Astuces">Astuces</button><button id="map-son" class="ico" type="button" aria-pressed="true" aria-label="Couper le son" title="Son"></button><button id="map-dbg" type="button" aria-pressed="false" hidden>Voir les collisions</button><button id="map-close" class="ico" type="button" aria-label="Retour au site" title="Retour au site"><svg viewBox="0 0 40 40" aria-hidden="true"><path fill="#111" d="M7 4l8.5 9.5Q20 12 24.5 13.5L33 4l1.3 15.5Q35 33 20 35Q5 33 5.7 19.5Z"/></svg></button></div>
   <div class="map-tips" id="map-tips" hidden><div class="mt-box" role="dialog" aria-modal="true" aria-label="Astuces">
@@ -1631,6 +1660,15 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   var FELIX_ANIMS={celebrate:{frames:64,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,64],outro:[64,64]},dig:{frames:65,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,65],outro:[65,65]},"idle-breathe":{frames:29,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,29],outro:[29,29]},"idle-groom":{frames:68,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,68],outro:[68,68]},"idle-look":{frames:66,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,66],outro:[66,66]},"idle-sleepy":{frames:61,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,61],outro:[61,61]},"idle-stretch":{frames:80,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,80],outro:[80,80]},"idle-tail":{frames:61,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,61],outro:[61,61]},"open-gift":{frames:40,cols:16,fps:20,cell:192,feet:191,intro:[0,0],loop:[0,40],outro:[40,40]},"run-down":{frames:117,cols:16,fps:20,lfps:40,cell:192,feet:184,intro:[0,11],loop:[89,117],outro:[25,89]},"run-downright":{frames:109,cols:16,fps:20,lfps:40,cell:192,feet:184,intro:[0,20],loop:[83,109],outro:[33,83]},"run-right":{frames:124,cols:16,fps:20,lfps:40,cell:192,feet:184,intro:[0,21],loop:[72,124],outro:[47,72]},"run-up":{frames:98,cols:16,fps:20,lfps:40,cell:192,feet:184,intro:[0,11],loop:[72,98],outro:[24,72]},"run-upright":{frames:102,cols:16,fps:20,lfps:40,cell:192,feet:184,intro:[0,28],loop:[72,102],outro:[43,72]},"shake-tree":{frames:73,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,73],outro:[73,73]},surprised:{frames:49,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,49],outro:[49,49]},throw:{frames:75,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,75],outro:[75,75]},"walk-down":{frames:168,cols:16,fps:20,lfps:40,cell:192,feet:184,intro:[0,22],loop:[94,168],outro:[59,94]},"walk-downright":{frames:118,cols:16,fps:20,lfps:40,cell:192,feet:184,intro:[0,11],loop:[78,118],outro:[31,78]},"walk-right":{frames:161,cols:16,fps:20,lfps:40,cell:192,feet:184,intro:[0,22],loop:[73,161],outro:[66,73]},"walk-up":{frames:150,cols:16,fps:20,lfps:40,cell:192,feet:184,intro:[0,24],loop:[72,150],outro:[63,72]},"skate-right":{frames:72,cols:16,fps:25,lfps:25,cell:184,u:163.4,feet:178,intro:[0,0],loop:[0,72],outro:[72,72]},"skate-downright":{frames:96,cols:16,fps:25,lfps:25,cell:184,u:163.4,feet:178,intro:[0,0],loop:[0,96],outro:[96,96]},"skate-down":{frames:88,cols:16,fps:25,lfps:25,cell:184,u:163.4,feet:178,intro:[0,0],loop:[0,88],outro:[88,88]},"skate-up":{frames:52,cols:16,fps:25,lfps:25,cell:184,u:163.4,feet:178,intro:[0,0],loop:[0,52],outro:[52,52]},"skate-upright":{frames:90,cols:16,fps:25,lfps:25,cell:184,u:163.4,feet:178,intro:[0,0],loop:[0,90],outro:[90,90]},"walk-upright":{frames:116,cols:16,fps:20,lfps:40,cell:192,feet:184,intro:[0,19],loop:[76,116],outro:[39,76]},wave:{frames:65,cols:16,fps:20,cell:192,feet:184,intro:[0,0],loop:[0,65],outro:[65,65]}};
   // les planches (11 Mo) ne se chargent qu'à la première ouverture de la map ; la marche et l'attente d'abord
   var ANIM={}, animsLoaded=false; Object.keys(FELIX_ANIMS).forEach(function(k){ ANIM[k]=FELIX_ANIMS[k]; });
+  // chargement de la map : 8 pas de chat s'allument au fil des planches et décors chargés
+  var mlDone=false;
+  function mapLoad(){ var el=document.getElementById('map-load'); if(!el||mlDone) return; var paws=el.querySelectorAll('svg'), pc=document.getElementById('ml-p'), t0=Date.now(), shown=0;
+    function prog(){ var ks=Object.keys(ANIM), n=ks.length+1, ok=ks.filter(function(k){ return ANIM[k].ready; }).length+((sol.complete&&sol.naturalWidth)?1:0); return ok/n; }
+    var p0=prog(); if(p0>=1){ mlDone=true; return; } el.hidden=false; el.classList.remove('out');
+    (function tick(){ var p=prog(), sh=Math.max(shown,Math.min(p,(Date.now()-t0)/600)); shown=sh; pc.textContent=Math.round(sh*100);
+      [].forEach.call(paws,function(s,i){ s.classList.toggle('on',sh>=(i+1)/paws.length-.001); });
+      if(sh>=1||Date.now()-t0>15000){ mlDone=true; [].forEach.call(paws,function(s){ s.classList.add('on'); }); pc.textContent='100'; setTimeout(function(){ el.classList.add('out'); setTimeout(function(){ el.hidden=true; },550); },350); return; }
+      requestAnimationFrame(tick); })(); }
   function loadAnims(){ if(animsLoaded) return; animsLoaded=true; Object.keys(ANIM).sort(function(x,y){ return (/^(walk|idle-breathe)/.test(y)?1:0)-(/^(walk|idle-breathe)/.test(x)?1:0); }).forEach(function(k){ var a=ANIM[k], im=new Image(); a.img=im;
       // les cases vides de la planche sont noires : on les efface, sinon elles bavent en liseré noir autour de Félix une fois l'image réduite
       im.onload=function(){ try{ var c=document.createElement('canvas'); c.width=im.naturalWidth; c.height=im.naturalHeight; var g=c.getContext('2d'); g.drawImage(im,0,0);
@@ -2114,28 +2152,35 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     show(); }
   // cartes qu'on fait glisser, comme l'onglet « Archive » du dashboard : la carte du dessus part sur le côté, la suivante remonte
   var deck=null;
-  function buildDeck(R){ var list=ANCIENS.filter(function(a){ return a[0]===R.deck; }), cur=0;
-    roomWall.innerHTML='<div class="dk"><button type="button" class="dk-nav" data-d="-1" aria-label="Carte précédente">‹</button><div class="dk-stage"></div><button type="button" class="dk-nav" data-d="1" aria-label="Carte suivante">›</button><p class="dk-pos" aria-live="polite"></p></div>';
+  function buildDeck(R){ var list=ANCIENS.filter(function(a){ return a[0]===R.deck; }), cur=0, BATCH=4, busy=false;
+    roomWall.innerHTML='<div class="dk"><button type="button" class="dk-nav" data-d="-1" aria-label="Carte précédente">‹</button><div class="dk-stage"></div><button type="button" class="dk-nav" data-d="1" aria-label="Carte suivante">›</button><p class="dk-pos" aria-live="polite"></p></div>'; roomWall.querySelector('.dk-stage').insertAdjacentHTML('beforeend','<div class="dk-more" aria-hidden="true"><i></i><i></i><i></i></div>');
     var stage=roomWall.querySelector('.dk-stage'), pos=roomWall.querySelector('.dk-pos'), navs=roomWall.querySelectorAll('.dk-nav');
-    var cards=list.map(function(P,i){ var c=document.createElement('div'); c.className='dk-c'; c.tabIndex=-1; c.setAttribute('role','group'); c.setAttribute('aria-label',P[1]);
+    function mk(P,i){ var c=document.createElement('div'); c.className='dk-c'; c.tabIndex=-1; c.setAttribute('role','group'); c.setAttribute('aria-label',P[1]);
       c.innerHTML='<div class="dk-img"><img alt="" draggable="false"></div><div class="dk-tx"><div class="dk-top"><i></i><span></span></div><b></b><p></p></div>';
       var im=c.querySelector('img'); im.src='img/anciens/'+P[4][0][0]; im.alt=P[1]; if(i>2) im.loading='lazy';
       c.querySelector('.dk-top i').textContent=P[2]; c.querySelector('.dk-top span').textContent=P[4].length>1?P[4].length+' visuels':'1 visuel';
-      c.querySelector('b').textContent=P[1]; c.querySelector('p').textContent=P[3]; stage.appendChild(c); return c; });
+      c.querySelector('b').textContent=P[1]; c.querySelector('p').textContent=P[3]; stage.insertBefore(c,more); return c; }
+    var more=stage.querySelector('.dk-more'), cards=list.slice(0,BATCH).map(mk);
+    // chargement automatique : à deux cartes de la fin, la suite arrive (on attend vraiment que sa première image soit prête)
+    function moreCards(){ if(busy||cards.length>=list.length||cur<cards.length-2) return; busy=true; more.classList.add('on');
+      var nx=list.slice(cards.length,cards.length+BATCH).map(function(P,j){ return mk(P,cards.length+j); }), im=nx[0].querySelector('img'); im.loading='eager';
+      nx.forEach(function(c){ c.style.opacity=0; c.style.visibility='hidden'; });
+      var fin=function(){ if(!busy) return; busy=false; cards=cards.concat(nx); more.classList.remove('on'); lay(0); };
+      (im.decode?im.decode():Promise.resolve()).then(fin,fin); setTimeout(fin,4000); }
     function lay(dx){ cards.forEach(function(c,i){ var o=i-cur, t, op=1;
         if(o<0){ t='translateX(-125%) rotate(-12deg)'; op=0; }
         else if(o===0) t='translateX('+(dx||0)+'px) rotate('+((dx||0)/22).toFixed(2)+'deg)';
         else { var k=Math.min(o,3); t='translateY('+(-k*14)+'px) scale('+(1-k*.045)+') rotate('+(o%2?1.8:-1.6)*Math.min(1,k)+'deg)'; if(o>3) op=0; }
         c.style.transform=t; c.style.opacity=op; c.style.zIndex=100-Math.abs(o); c.classList.toggle('cur',o===0); c.style.visibility=(o<-1||o>4)?'hidden':''; });
-      pos.textContent=(cur+1)+' / '+list.length+' · '+list[cur][1]; navs[0].disabled=cur===0; navs[1].disabled=cur===list.length-1; }
-    function go(d){ var n=Math.max(0,Math.min(list.length-1,cur+d)); if(n===cur){ lay(0); return; } cur=n; lay(0); sfx('interface',{i:2,vol:.3}); }
+      pos.textContent=(cur+1)+' / '+list.length+' · '+list[cur][1]; navs[0].disabled=cur===0; navs[1].disabled=cur===list.length-1; moreCards(); }
+    function go(d){ var n=Math.max(0,Math.min(cards.length-1,cur+d)); if(n===cur){ lay(0); return; } cur=n; lay(0); sfx('interface',{i:2,vol:.3}); }
     navs.forEach(function(b){ b.addEventListener('click',function(){ go(+b.getAttribute('data-d')); }); });
     var drag=null;
     stage.addEventListener('pointerdown',function(e){ var c=cards[cur]; if(!c.contains(e.target)) return; drag={id:e.pointerId,x0:e.clientX,dx:0}; c.classList.add('drag'); stage.setPointerCapture(e.pointerId); });
     stage.addEventListener('pointermove',function(e){ if(!drag||e.pointerId!==drag.id) return; drag.dx=e.clientX-drag.x0; lay(drag.dx); });
     function up(e){ if(!drag||e.pointerId!==drag.id) return; var dx=drag.dx; drag=null; cards[cur].classList.remove('drag');
       if(Math.abs(dx)<6){ lay(0); lbGallery(list[cur],0); return; }
-      if(dx<-70&&cur<list.length-1) go(1); else if(dx>70&&cur>0) go(-1); else lay(0); }
+      if(dx<-70&&cur<cards.length-1) go(1); else if(dx>70&&cur>0) go(-1); else lay(0); }
     stage.addEventListener('pointerup',up); stage.addEventListener('pointercancel',function(e){ if(drag&&e.pointerId===drag.id){ drag=null; cards[cur].classList.remove('drag'); lay(0); } });
     stage.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); lbGallery(list[cur],0); } });
     stage.tabIndex=0; stage.setAttribute('aria-label','Projets : Entrée pour ouvrir, flèches pour changer de carte');
@@ -2649,7 +2694,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   }
   function loop(t){ var dt=last?Math.min((t-last)/1000,.05):0; last=t; if(roomOpen){ drawRoomFelix(dt); raf=requestAnimationFrame(loop); return; } update(dt); draw(); raf=requestAnimationFrame(loop); }
   window.FelixMap={
-    start:function(){ if(on) return; on=true; autoTips(); loadAnims(); sndInit(); setTimeout(ambUpdate,400); if(lastDoor&&lastDoor.doorAt){ F.x=lastDoor.doorAt[0]; F.y=lastDoor.doorAt[1]+46; lastDoor=null; } props.forEach(function(p){ p.force=0; }); F.alpha=1; F.entering=null; F.auto=null; acting=false; resize(); keys={}; joy=null; F.dir='down'; F.skate=false; F.skSw=null; F.moving=false; F.vx=0; F.vy=0; F.gesture=null; F.loco='idle'; F.pf=0; F.lt=0; F.it=0; idleNext=8; camTo(1); last=0; draw(); raf=requestAnimationFrame(loop); },
+    start:function(){ if(on) return; on=true; autoTips(); loadAnims(); mapLoad(); sndInit(); setTimeout(ambUpdate,400); if(lastDoor&&lastDoor.doorAt){ F.x=lastDoor.doorAt[0]; F.y=lastDoor.doorAt[1]+46; lastDoor=null; } props.forEach(function(p){ p.force=0; }); F.alpha=1; F.entering=null; F.auto=null; acting=false; resize(); keys={}; joy=null; F.dir='down'; F.skate=false; F.skSw=null; F.moving=false; F.vx=0; F.vy=0; F.gesture=null; F.loco='idle'; F.pf=0; F.lt=0; F.it=0; idleNext=8; camTo(1); last=0; draw(); raf=requestAnimationFrame(loop); },
     stop:function(){ fogFlush(); closeBig(true); if(roomOpen){ room.hidden=true; roomOpen=null; } on=false; cancelAnimationFrame(raf); raf=0; keys={}; joy=null; card.hidden=true; actB.hidden=true; ambUpdate(); },
     rect:function(){ var x=F.x-cam.x, y=F.y-cam.y; return {left:x-50,top:y-100,width:100,height:104}; }
   };
