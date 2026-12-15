@@ -663,13 +663,23 @@ section{scroll-margin-top:0}
 .bk-close{position:absolute;right:20px;top:18px;border:0;border-radius:999px;background:#EFE6D8;color:#2B1810;font:700 .9rem var(--f-body);padding:10px 18px;cursor:pointer}
 /* création de contenu */
 .crea{background:var(--bg);padding:clamp(70px,12vh,150px) 0}
-.crea .wrap{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:clamp(20px,4vw,64px)}
-.crea-n{display:flex;align-items:flex-start;font:800 clamp(6rem,17vw,15rem)/.8 var(--f-display);letter-spacing:-.06em;color:var(--cf,#2B1810)}
+.crea .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(24px,5vw,80px)}
+.crea-ch{list-style:none;margin:0 0 22px;padding:0;display:grid;gap:10px}
+.crea-ch li{display:grid;gap:2px;padding-left:14px;border-left:3px solid #B89CE4}
+.crea-ch b{font:800 1rem var(--f-display);letter-spacing:-.01em}
+.crea-ch span{font-size:.85rem;opacity:.7}
+.crea-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;border-radius:10px;overflow:hidden;box-shadow:0 30px 50px -30px rgba(0,0,0,.5)}
+.cg-i{display:block;aspect-ratio:4/5;overflow:hidden;opacity:0;transform:translateY(24px);transition:opacity .6s,transform .7s cubic-bezier(.3,1.2,.5,1);transition-delay:calc(var(--i)*70ms)}
+.crea.in .cg-i{opacity:1;transform:none}
+.cg-i img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.cg-i:hover img{transform:scale(1.06)}
+.crea-n{display:flex;align-items:flex-start;font:800 clamp(5rem,12vw,11rem)/.8 var(--f-display);letter-spacing:-.06em;color:var(--cf,#2B1810)}
 .crea-plus{font-size:.45em;margin-top:.1em;color:#7A4FB8}
-.crea-t h2{margin:0 0 14px;font:800 clamp(1.6rem,3vw,2.8rem)/1 var(--f-display);letter-spacing:-.035em;text-transform:uppercase}
-.crea-t p{margin:0 0 20px;max-width:46ch;font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.45;opacity:.85}
+.crea-l h2{margin:0 0 14px;font:800 clamp(1.6rem,3vw,2.8rem)/1 var(--f-display);letter-spacing:-.035em;text-transform:uppercase}
+.crea-l p{margin:0 0 20px;max-width:46ch;font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.45;opacity:.85}
 .crea-go{display:inline-block;border-radius:999px;background:#3E2216;color:#EFE6D8;font-weight:700;padding:11px 20px;text-decoration:none}
 @media (max-width:767px){.crea .wrap{grid-template-columns:1fr}}
+.crea-l .crea-n{margin-bottom:6px}
 .rc-in.wide .hint{text-transform:none;letter-spacing:0;font-size:.82rem;font-weight:500;opacity:.7;max-width:60ch;text-align:center}
 .rc-in.wide .hint b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
 /* détail Fentimans */
@@ -685,8 +695,39 @@ section{scroll-margin-top:0}
 .fz aside h4{margin:8px 0 12px;font:800 clamp(1.8rem,3vw,2.8rem)/.95 var(--f-display);letter-spacing:-.04em}
 .fz aside p{margin:0;font-size:1rem;line-height:1.5;opacity:.88;max-width:40ch}
 @media (max-width:767px){.fz-in,.fz-in.cmp{grid-template-columns:1fr}.fz figure img{max-height:40vh}}
+/* affiches : collées puis décollées au scroll */
+.pfx-wrap{position:relative;height:calc(var(--n) * 100vh + 60vh);background:radial-gradient(ellipse 50% 60% at 30% 40%,rgba(255,240,220,.12),transparent 70%),#211612;color:#EFE6D8}
+.pfx{position:sticky;top:0;height:100vh;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);align-items:center;overflow:hidden;user-select:none;-webkit-user-select:none}
+.pfx-wall{position:relative;height:100%;perspective:1600px}
+.pfx .pf-f{all:unset;position:absolute;left:50%;top:50%;height:min(78vh,760px);aspect-ratio:var(--ar,.68);cursor:zoom-in;transform-origin:0 0;will-change:transform,opacity;opacity:0}
+.pfx .pf-fl{display:block;height:100%;animation:none!important;padding:0!important;background:none!important;box-shadow:0 30px 50px -24px rgba(0,0,0,.75)!important;position:relative;overflow:hidden}
+.pfx .pf-fl::after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,rgba(255,255,255,var(--gl,0)) 0%,transparent 40%);pointer-events:none}
+.pfx .pf-fl img{width:100%;height:100%;object-fit:cover;display:block}
+.pfx-cap{display:grid;gap:8px;padding:0 clamp(20px,5vw,80px) 0 0;max-width:460px}
+.pfx-cap .pf-k{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#B89CE4}
+.pfx-cap .pf-t{margin:0;font:800 clamp(2rem,4vw,3.6rem)/.92 var(--f-display);letter-spacing:-.045em}
+.pfx-cap .pf-d{margin:0;font-size:.95rem;line-height:1.45;opacity:.8}
+.pfx-n{font-weight:700;font-size:.8rem;opacity:.5;margin-top:6px}
+.pfx-tip{font-size:.7rem;opacity:.35;letter-spacing:.04em}
+.pfx-cap>*{transition:opacity .35s,transform .35s}
+.pfx-cap.sw>*{opacity:0;transform:translateY(8px)}
+.pfx-thumbs{position:absolute;left:50%;bottom:22px;transform:translate(-50%,20px);display:flex;gap:8px;padding:8px;border-radius:12px;background:rgba(20,12,9,.7);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s}
+.pfx.list .pfx-thumbs{opacity:1;pointer-events:auto;transform:translate(-50%,0)}
+.pfx-thumbs button{all:unset;cursor:pointer;width:42px;aspect-ratio:.7;border-radius:3px;overflow:hidden;opacity:.5;outline:2px solid transparent;outline-offset:2px}
+.pfx-thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.pfx-thumbs button[aria-current="true"]{opacity:1;outline-color:#B89CE4}
+@media (max-width:767px){.pfx{grid-template-columns:1fr;grid-template-rows:1fr auto}.pfx .pf-f{height:56vh}.pfx-cap{padding:0 22px 90px}.pfx-cap .pf-t{font-size:1.8rem}}
 /* jeu de cartes : dos à mon logo, tirage */
-.lg-sec{position:relative;z-index:2;background:var(--bg)}
+.lg-sec{position:relative;z-index:2;background:#3E2216;color:#EFE6D8;min-height:100vh}
+.lg-sec .r-head,.lg-sec .r-head *{color:#EFE6D8}
+.lg-sec .lg-body,.lg-sec .r-head{background:transparent!important}
+.lg-sec .lg-body>.wrap{max-width:none;width:100%;padding:0}
+.lg-sec .lx{background:transparent!important;border-radius:0!important;min-height:calc(100vh - 140px)!important;height:auto!important;overflow:visible!important}
+.lx-ctl .lx-flip{display:grid;place-items:center;width:46px;height:46px;padding:0;opacity:.9}
+.lx-ctl .lx-flip[aria-pressed="true"]{background:#EFE6D8;color:#3E2216}
+.lx-fc{animation:fcIn .8s cubic-bezier(.3,1.3,.5,1) both,lxBob 2.8s ease-in-out infinite!important;animation-delay:calc(var(--i)*90ms),calc(var(--i)*-.47s)!important}
+@keyframes lxBob{0%,100%{translate:0 0;rotate:-1.2deg}50%{translate:0 -12px;rotate:1.2deg}}
+@media (prefers-reduced-motion:reduce){.lx-fc{animation:fcIn .8s both!important}}
 .lx-back-f{background:repeating-linear-gradient(45deg,#B89CE4 0 6px,#A88AD8 6px 12px)!important}
 .lx-bl{display:block;width:46%;aspect-ratio:337/512;background:#2B1810;-webkit-mask:url(img/recents/logos/erwan.png) center/contain no-repeat;mask:url(img/recents/logos/erwan.png) center/contain no-repeat}
 .lx.flipall .lx-fi{transform:rotateY(180deg)}
@@ -1051,7 +1092,7 @@ img.sk-in{animation:sk-in .45s ease-out}
 <script>(function(){ /* Class'croûte : cartes qui se rassemblent ; affiches : galerie */
   document.addEventListener('DOMContentLoaded',function(){
     var ab=document.querySelector('.au-big'); if(ab){ var io2=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) ab.classList.add('in'); }); },{threshold:.2}); io2.observe(ab); }
-    var cn=document.querySelector('.crea-num'); if(cn){ var done=false, io=new IntersectionObserver(function(es){ if(es[0].isIntersecting&&!done){ done=true; var t0=performance.now(), to=+cn.dataset.to; (function f(t){ var p=Math.min(1,(t-t0)/1600), e=1-Math.pow(1-p,3); cn.textContent=Math.round(to*e); if(p<1) requestAnimationFrame(f); })(t0); } },{threshold:.4}); io.observe(cn); }
+    var cn=document.querySelector('.crea-num'); if(cn){ var done=false, io=new IntersectionObserver(function(es){ if(es[0].isIntersecting&&!done){ done=true; document.querySelector('.crea').classList.add('in'); var t0=performance.now(), to=+cn.dataset.to; (function f(t){ var p=Math.min(1,(t-t0)/1600), e=1-Math.pow(1-p,3); cn.textContent=Math.round(to*e); if(p<1) requestAnimationFrame(f); })(t0); } },{threshold:.4}); io.observe(cn); }
     var g=document.querySelector('.shots.cc.gath'); if(g){ var sh=[].slice.call(g.querySelectorAll('.shot')), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
       var TO=[[0,-2,-1.5,42],[-33,-27,-6,25],[33,-28,5,23],[-34,25,4,25],[34,25,-5,21],[15,35,3,12],[-9,37,-2,19],[1,-38,-3,10]];
       sh.forEach(function(el,i){ var t=TO[i%TO.length]; el.style.left='calc(50% + '+t[0]+'%)'; el.style.top='calc(50% + '+t[1]+'%)'; el.style.setProperty('width',t[3]+'%','important'); el.style.setProperty('max-width','none','important'); el.dataset.r=t[2]; el.style.zIndex=i===0?8:i+1;
@@ -1070,6 +1111,31 @@ img.sk-in{animation:sk-in .45s ease-out}
       new MutationObserver(sync).observe(pf.querySelector('.pf-stage'),{attributes:true,subtree:true,attributeFilter:['aria-current']}); sync();
       var st=pf.querySelector('.pf-stage'); st.addEventListener('pointermove',function(e){ var f=pf.querySelector('.pf-f[aria-current="true"] .pf-fl'); if(!f) return; var r=f.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; f.style.setProperty('--tx',(x*16)+'deg'); f.style.setProperty('--ty',(-y*12)+'deg'); });
       st.addEventListener('pointerleave',function(){ var f=pf.querySelector('.pf-f[aria-current="true"] .pf-fl'); if(f){ f.style.setProperty('--tx','0deg'); f.style.setProperty('--ty','0deg'); } }); }
+  });
+})();</script>
+<script>(function(){ /* affiches collées puis décollées au scroll */
+  document.addEventListener('DOMContentLoaded',function(){
+    var w=document.querySelector('.pfx-wrap'); if(!w) return; var st=w.querySelector('.pfx'), fs=[].slice.call(w.querySelectorAll('.pf-f')), N=fs.length, cap=w.querySelector('.pfx-cap'), th=[].slice.call(w.querySelectorAll('.pfx-thumbs button')), cur=-1, rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    fs.forEach(function(f,i){ var im=f.querySelector('img'); function ar(){ if(im.naturalWidth) f.style.setProperty('--ar',(im.naturalWidth/im.naturalHeight).toFixed(3)); } if(im.complete) ar(); else im.addEventListener('load',ar); f.dataset.rz=((i%2?1:-1)*(1+Math.random()*2)).toFixed(2); });
+    function cl(x){ return Math.max(0,Math.min(1,x)); }
+    function setCap(i){ if(i===cur) return; cur=i; var f=fs[i]; cap.classList.add('sw'); setTimeout(function(){ cap.querySelector('.pf-k').textContent=f.dataset.k; cap.querySelector('.pf-t').textContent=f.dataset.t; cap.querySelector('.pf-d').textContent=f.dataset.d; cap.querySelector('.pfx-n').textContent=(i+1)+' / '+N; cap.classList.remove('sw'); },180); th.forEach(function(b,k){ b.setAttribute('aria-current',k===i); }); }
+    function upd(){ var r=w.getBoundingClientRect(), span=r.height-innerHeight; if(span<=0) return; var p=cl(-r.top/span)*N; var act=Math.min(N-1,Math.floor(p));
+      fs.forEach(function(f,i){ var t=p-i, rz=+f.dataset.rz, tr, op, gl=0;
+        if(t<0){ var a=cl((t+.35)/.35); op=a; var s=1.35-.35*a; tr='translate(-50%,-50%) scale('+s+') rotate('+(rz-10*(1-a))+'deg)'; f.style.transformOrigin='50% 50%'; }
+        else if(t<.72 || i===N-1){ op=1; tr='translate(-50%,-50%) rotate('+rz+'deg)'; f.style.transformOrigin='50% 50%'; }
+        else { var b=cl((t-.72)/.28), e=b*b; op=1-cl((b-.55)/.45); gl=.35*b; f.style.transformOrigin='100% 0%'; tr='translate(-50%,-50%) translate('+(e*30)+'vw,'+(-e*50)+'vh) rotate('+(rz+e*28)+'deg) rotateX('+(e*25)+'deg) rotateY('+(-e*55)+'deg)'; }
+        if(rm){ tr='translate(-50%,-50%)'; op=i===act?1:0; }
+        f.style.transform=tr; f.style.opacity=op; f.style.zIndex=i===act?20:(t>0?10-i:i); f.querySelector('.pf-fl').style.setProperty('--gl',gl); f.tabIndex=i===act?0:-1; });
+      setCap(act); }
+    var tk=false; addEventListener('scroll',function(){ if(!tk){ tk=true; requestAnimationFrame(function(){ tk=false; upd(); }); } },{passive:true}); addEventListener('resize',upd); upd();
+    fs.forEach(function(f){ f.addEventListener('click',function(){ if(held) return; var d=document.createElement('dialog'); d.className='rv-big'; var im=new Image(); im.src=f.querySelector('img').src; im.alt=f.querySelector('img').alt; d.appendChild(im); document.body.appendChild(d); d.addEventListener('click',function(){ d.close(); }); d.addEventListener('close',function(){ d.remove(); }); d.showModal(); }); });
+    function goTo(i){ var top=w.getBoundingClientRect().top+scrollY, span=w.offsetHeight-innerHeight; scrollTo({top:top+span*((i+.35)/N),behavior:'smooth'}); }
+    th.forEach(function(b){ b.addEventListener('click',function(){ goTo(+b.dataset.i); }); });
+    var hold=null, held=false, hide=null;
+    st.addEventListener('pointerdown',function(e){ if(e.target.closest('.pfx-thumbs')) return; held=false; hold=setTimeout(function(){ held=true; st.classList.add('list'); clearTimeout(hide); hide=setTimeout(function(){ st.classList.remove('list'); },5000); },480); });
+    ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ st.addEventListener(ev,function(){ clearTimeout(hold); setTimeout(function(){ held=false; },60); }); });
+    st.addEventListener('contextmenu',function(e){ if(st.classList.contains('list')) e.preventDefault(); });
+    addEventListener('keydown',function(e){ var r=w.getBoundingClientRect(); if(r.top>0||r.bottom<innerHeight) return; if(e.key==='ArrowRight'&&cur<N-1){ e.preventDefault(); goTo(cur+1); } if(e.key==='ArrowLeft'&&cur>0){ e.preventDefault(); goTo(cur-1); } });
   });
 })();</script>
 <script>(function(){ /* récents : arrivée en pivot + composants */
@@ -1102,9 +1168,9 @@ img.sk-in{animation:sk-in .45s ease-out}
     // ordre au hasard, retourner, tirer une carte
     var spinsBox=lx.querySelector('.lx-spins'), fcs=[].slice.call(spinsBox.querySelectorAll('.lx-fc'));
     fcs.sort(function(){ return Math.random()-.5; }).forEach(function(c,i){ c.style.setProperty('--i',i); spinsBox.appendChild(c); });
-    lx.querySelector('.lx-flip').addEventListener('click',function(){ var on=lx.classList.toggle('flipall'); this.textContent=on?'Cacher les cartes':'Retourner les cartes'; });
+    lx.querySelector('.lx-flip').addEventListener('click',function(){ var on=lx.classList.toggle('flipall'); this.setAttribute('aria-pressed',on); });
     var drawing=false;
-    lx.querySelector('.lx-draw').addEventListener('click',function(){ if(drawing) return; drawing=true; lx.classList.remove('flipall'); lx.querySelector('.lx-flip').textContent='Retourner les cartes';
+    lx.querySelector('.lx-draw').addEventListener('click',function(){ if(drawing) return; drawing=true; lx.classList.remove('flipall'); lx.querySelector('.lx-flip').setAttribute('aria-pressed',false);
       var cs=[].slice.call(spinsBox.querySelectorAll('.lx-fc')), ov=document.createElement('div'); ov.className='dk-ov'; document.body.appendChild(ov);
       var W=Math.min(innerWidth*.22,230), H=W*1.4, cx=innerWidth/2-W/2, cy=innerHeight/2-H/2, cl=[];
       cs.forEach(function(c,i){ var r=c.getBoundingClientRect(), d=document.createElement('div'); d.className='dk-c'; d.style.width=W+'px'; d.style.height=H+'px'; d.innerHTML=c.querySelector('.lx-fi').outerHTML; d.dataset.p=c.dataset.p;
@@ -1319,12 +1385,7 @@ img.sk-in{animation:sk-in .45s ease-out}
 
 
   <section id="projets" aria-labelledby="projets-title">
-    <div class="p-intro" data-tone="1">
-      <div class="wrap sec-title">
-        <h2 class="display" id="projets-title"><span class="fit">Projets</span></h2>
-        <p class="muted">Identité, illustration et packaging, réalisés à MJM Graphic Design.</p>
-      </div>
-    </div>
+
 
     
 
@@ -1335,7 +1396,7 @@ img.sk-in{animation:sk-in .45s ease-out}
       </div>
     </div>
     <div class="lg-body" data-tone="1"><div class="wrap"><div class="lx" data-tx='[["Identité de restaurant · DG2", "Un nom, <b>trois restaurants</b> japonais imaginaires.", "Street food, bistrot, gastronomique : chaque adresse a son logo. Pour le gastro, une cuisine des montagnes, signée d’un <b>seul geste de pinceau</b> et d’un hanko."], ["Refonte de logo · DG2", "Rendre <b>premium</b> la marque des feutres Pigma Micron.", "La fleur de cerisier de l’ancien logo est réduite à <b>ses étamines</b>, avec une goutte d’encre en haut. Le tout testé jusqu’aux coffrets d’encre et de stylos."], ["Packaging · DG2", "Rafraîchir les étiquettes d’une <b>limonade anglaise</b>.", "Le chien de Fentimans passe dans un <b>médaillon gravé</b>, une couleur par parfum : rose pour Rose Lemonade, jaune et bleu pour Victorian Lemonade."], ["Identité · DG1, avec Elodie Ichiza-Imaho", "Une gourde en verre <b>née de la mer</b>.", "Verre de silice marine, plastique repêché : on a créé la marque, du logo en vague jusqu’au <b>dépliant</b> et à l’affiche en vitrine."], ["Personal branding", "<b>Roi</b> + <b>nini</b>, le dodo en japonais.", "Mon nom d’artiste : un roi endormi. Le logo contracte « R1 » et mes initiales, peint comme une <b>calligraphie</b> dans un cadre inspiré du kanji du soleil."], ["Personal branding · DG1", "<b>Uni</b>, mon surnom, + <b>unity</b>.", "Mon premier personal branding : un cerveau en orbite traversé d’une épée. Comprendre, rassembler, <b>défendre ses idées</b>."]]' data-dr="0" data-pj="-1" data-g="Umami|img/recents/pj/ch-umami-logo.webp|img/recents/pj/ch-umami-mono.webp|img/recents/pj/um-noren.webp|img/recents/pj/um-chawan.webp|img/recents/pj/um-coffret.webp|img/recents/pj/um-gastro.webp|img/recents/pj/um-bistrot.webp|img/recents/pj/um-streetfood.webp;Sakura|img/recents/pj/ch-sakura.webp|img/recents/pj/sk-coffret.webp|img/recents/pj/sk-coffret2.webp|img/recents/pj/sk-recherches.webp;Fentimans|img/recents/pj/ch-fentimans.webp|img/recents/fenti/rose-face.webp|img/recents/fenti/victorian-face.webp|img/recents/fenti/rose-dos.webp;Aurore|img/recents/pj/ch-aurore.webp|img/aurore-depliant-hd.jpg|img/aurore-vitrine.jpg;Roini|img/recents/pj/ch-roini.webp|img/recents/pj/ro-cartes.webp|img/recents/pj/ro-couleurs.webp|img/recents/pj/ro-logo.webp;Ounity|img/recents/pj/ch-ounity.webp|img/recents/pj/ou-logo.webp|img/recents/pj/ou-insta.webp">
-            <div class="lx-spins"><button type="button" class="lx-fc" data-p="0" style="--i:0" aria-label="Retourner la carte Umami"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/umami-mono.png" alt="" draggable="false"><i>Umami</i></span></span></button><button type="button" class="lx-fc" data-p="1" style="--i:1" aria-label="Retourner la carte Sakura"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/sakura.png" alt="" draggable="false"><i>Sakura</i></span></span></button><button type="button" class="lx-fc" data-p="2" style="--i:2" aria-label="Retourner la carte Fentimans"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/fentimans.png" alt="" draggable="false"><i>Fentimans</i></span></span></button><button type="button" class="lx-fc" data-p="3" style="--i:3" aria-label="Retourner la carte Aurore"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/aurore.png" alt="" draggable="false"><i>Aurore</i></span></span></button><button type="button" class="lx-fc" data-p="4" style="--i:4" aria-label="Retourner la carte Roini"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/erwan.png" alt="" draggable="false"><i>Roini</i></span></span></button><button type="button" class="lx-fc" data-p="5" style="--i:5" aria-label="Retourner la carte Ounity"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/ounity.png" alt="" draggable="false"><i>Ounity</i></span></span></button></div><div class="lx-ctl"><button type="button" class="lx-flip">Retourner les cartes</button><button type="button" class="lx-draw">Tirer une carte au hasard</button></div><ul class="lx-list"><li><button type="button" class="lx-r" data-p="0" data-prev="img/recents/pj/um-noren.webp"><span class="lx-n">Umami</span><span class="lx-t">Identité de restaurant</span></button></li><li><button type="button" class="lx-r" data-p="1" data-prev="img/recents/pj/sk-coffret.webp"><span class="lx-n">Sakura</span><span class="lx-t">Refonte de logo</span></button></li><li><button type="button" class="lx-r" data-p="2" data-prev="img/recents/fenti/rose-face.webp"><span class="lx-n">Fentimans</span><span class="lx-t">Refonte packaging</span></button></li><li><button type="button" class="lx-r" data-p="3" data-prev="img/aurore-vitrine.jpg"><span class="lx-n">Aurore</span><span class="lx-t">Identité · dépliant</span></button></li><li><button type="button" class="lx-r" data-p="4" data-prev="img/recents/pj/ro-cartes.webp"><span class="lx-n">Roini</span><span class="lx-t">Personal branding</span></button></li><li><button type="button" class="lx-r" data-p="5" data-prev="img/recents/pj/ou-insta.webp"><span class="lx-n">Ounity</span><span class="lx-t">Personal branding</span></button></li></ul>
+            <div class="lx-spins"><button type="button" class="lx-fc" data-p="0" style="--i:0" aria-label="Retourner la carte Umami"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/umami-mono.png" alt="" draggable="false"><i>Umami</i></span></span></button><button type="button" class="lx-fc" data-p="1" style="--i:1" aria-label="Retourner la carte Sakura"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/sakura.png" alt="" draggable="false"><i>Sakura</i></span></span></button><button type="button" class="lx-fc" data-p="2" style="--i:2" aria-label="Retourner la carte Fentimans"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/fentimans.png" alt="" draggable="false"><i>Fentimans</i></span></span></button><button type="button" class="lx-fc" data-p="3" style="--i:3" aria-label="Retourner la carte Aurore"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/aurore.png" alt="" draggable="false"><i>Aurore</i></span></span></button><button type="button" class="lx-fc" data-p="4" style="--i:4" aria-label="Retourner la carte Roini"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/erwan.png" alt="" draggable="false"><i>Roini</i></span></span></button><button type="button" class="lx-fc" data-p="5" style="--i:5" aria-label="Retourner la carte Ounity"><span class="lx-fi"><span class="lx-back-f"><i class="lx-bl" aria-hidden="true"></i></span><span class="lx-front"><img src="img/recents/logos/ounity.png" alt="" draggable="false"><i>Ounity</i></span></span></button></div><div class="lx-ctl"><button type="button" class="lx-flip" aria-label="Retourner les cartes" title="Retourner les cartes"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="6" width="10" height="13" rx="2"/><path d="M3 11a9 9 0 0 1 15-6.7L20 6"/><path d="M20 2v4h-4"/><path d="M21 13a9 9 0 0 1-15 6.7L4 18"/><path d="M4 22v-4h4"/></svg></button><button type="button" class="lx-draw">Tirer une carte au hasard</button></div><ul class="lx-list"><li><button type="button" class="lx-r" data-p="0" data-prev="img/recents/pj/um-noren.webp"><span class="lx-n">Umami</span><span class="lx-t">Identité de restaurant</span></button></li><li><button type="button" class="lx-r" data-p="1" data-prev="img/recents/pj/sk-coffret.webp"><span class="lx-n">Sakura</span><span class="lx-t">Refonte de logo</span></button></li><li><button type="button" class="lx-r" data-p="2" data-prev="img/recents/fenti/rose-face.webp"><span class="lx-n">Fentimans</span><span class="lx-t">Refonte packaging</span></button></li><li><button type="button" class="lx-r" data-p="3" data-prev="img/aurore-vitrine.jpg"><span class="lx-n">Aurore</span><span class="lx-t">Identité · dépliant</span></button></li><li><button type="button" class="lx-r" data-p="4" data-prev="img/recents/pj/ro-cartes.webp"><span class="lx-n">Roini</span><span class="lx-t">Personal branding</span></button></li><li><button type="button" class="lx-r" data-p="5" data-prev="img/recents/pj/ou-insta.webp"><span class="lx-n">Ounity</span><span class="lx-t">Personal branding</span></button></li></ul>
             <div class="lx-prev" aria-hidden="true"><img alt=""></div>
             
             <div class="lx-pj"><div class="lx-dh"><button type="button" class="lx-back">← Logos</button><span class="lx-pn"></span></div><div class="lx-strip" tabindex="0" aria-label="Pages du projet : molette, glisser ou flèches pour avancer"></div><div class="lx-nav"><button type="button" class="nv" data-d="-1" aria-label="Page précédente">‹</button><span class="lx-cnt">1 / 1</span><button type="button" class="nv" data-d="1" aria-label="Page suivante">›</button></div></div>
@@ -1412,14 +1473,30 @@ img.sk-in{animation:sk-in .45s ease-out}
         <p class="muted">Série minimaliste, affiche de concert et illustration satirique.</p>
       </div>
     </div>
-    <div class="posters pf-wrap" data-tone="1">
-      <div class="wrap">
-        <div class="pf" tabindex="0" aria-roledescription="carrousel" aria-label="Affiches : flèches pour passer de l'une à l'autre, Entrée pour agrandir">
-          <div class="pf-stage"><button type="button" class="pf-f" style="--i:0" data-t="It" data-k="Affiches minimalistes" data-d="Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3." data-lb2="6" aria-label="It"><span class="pf-fl"><img src="img/affiches/it.webp" alt="Affiche It" loading="lazy" draggable="false"></span></button><button type="button" class="pf-f" style="--i:1" data-t="Saw" data-k="Affiches minimalistes" data-d="Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3." data-lb2="6" aria-label="Saw"><span class="pf-fl"><img src="img/affiches/saw.webp" alt="Affiche Saw" loading="lazy" draggable="false"></span></button><button type="button" class="pf-f" style="--i:2" data-t="Black Phone" data-k="Affiches minimalistes" data-d="Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3." data-lb2="6" aria-label="Black Phone"><span class="pf-fl"><img src="img/affiches/black.webp" alt="Affiche Black Phone" loading="lazy" draggable="false"></span></button><button type="button" class="pf-f" style="--i:3" data-t="Rema World Tour" data-k="Affiche de concert" data-d="Affiche de concert en typographie seule. Photoshop, A3." data-lb2="7" aria-label="Rema World Tour"><span class="pf-fl"><img src="img/affiches/rema.webp" alt="Affiche Rema World Tour" loading="lazy" draggable="false"></span></button><button type="button" class="pf-f" style="--i:4" data-t="Trendification des causes" data-k="Illustration satirique" data-d="Illustration satirique sur la hiérarchie des causes sur les réseaux sociaux. Sketchbook et Photoshop, A4." data-lb2="8" aria-label="Trendification des causes"><span class="pf-fl"><img src="img/affiches/trend.webp" alt="Affiche Trendification des causes" loading="lazy" draggable="false"></span></button></div>
-          <div class="pf-cap" aria-live="polite"><span class="pf-k"></span><h3 class="pf-t"></h3><p class="pf-d"></p></div>
-          <div class="pf-ui"><button type="button" class="pf-nav" data-d="-1" aria-label="Affiche précédente">‹</button><span class="pf-n"></span><button type="button" class="pf-nav" data-d="1" aria-label="Affiche suivante">›</button></div>
-        </div>
+    <div class="pfx-wrap" data-tone="1" style="--n:5">
+      <div class="pfx" aria-label="Affiches : fais défiler pour les voir une à une, reste appuyé pour la liste">
+        <div class="pfx-wall"><button type="button" class="pf-f" style="--i:0" data-t="It" data-k="Affiches minimalistes" data-d="Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3." data-lb2="6" aria-label="It"><span class="pf-fl"><img src="img/affiches/it.webp" alt="Affiche It" draggable="false"></span></button><button type="button" class="pf-f" style="--i:1" data-t="Saw" data-k="Affiches minimalistes" data-d="Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3." data-lb2="6" aria-label="Saw"><span class="pf-fl"><img src="img/affiches/saw.webp" alt="Affiche Saw" draggable="false"></span></button><button type="button" class="pf-f" style="--i:2" data-t="Black Phone" data-k="Affiches minimalistes" data-d="Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3." data-lb2="6" aria-label="Black Phone"><span class="pf-fl"><img src="img/affiches/black.webp" alt="Affiche Black Phone" draggable="false"></span></button><button type="button" class="pf-f" style="--i:3" data-t="Rema World Tour" data-k="Affiche de concert" data-d="Affiche de concert en typographie seule. Photoshop, A3." data-lb2="7" aria-label="Rema World Tour"><span class="pf-fl"><img src="img/affiches/rema.webp" alt="Affiche Rema World Tour" draggable="false"></span></button><button type="button" class="pf-f" style="--i:4" data-t="Trendification des causes" data-k="Illustration satirique" data-d="Illustration satirique sur la hiérarchie des causes sur les réseaux sociaux. Sketchbook et Photoshop, A4." data-lb2="8" aria-label="Trendification des causes"><span class="pf-fl"><img src="img/affiches/trend.webp" alt="Affiche Trendification des causes" draggable="false"></span></button></div>
+        <div class="pfx-cap" aria-live="polite"><span class="pf-k"></span><h3 class="pf-t"></h3><p class="pf-d"></p><span class="pfx-n"></span><small class="pfx-tip">Reste appuyé pour voir la liste</small></div>
+        <div class="pfx-thumbs"><button type="button" data-i="0" aria-label="Aller à l’affiche It"><img src="img/affiches/it.webp" alt=""></button><button type="button" data-i="1" aria-label="Aller à l’affiche Saw"><img src="img/affiches/saw.webp" alt=""></button><button type="button" data-i="2" aria-label="Aller à l’affiche Black Phone"><img src="img/affiches/black.webp" alt=""></button><button type="button" data-i="3" aria-label="Aller à l’affiche Rema World Tour"><img src="img/affiches/rema.webp" alt=""></button><button type="button" data-i="4" aria-label="Aller à l’affiche Trendification des causes"><img src="img/affiches/trend.webp" alt=""></button></div>
       </div>
+    </div>
+  </section>
+
+  <section class="crea" id="creation" data-tone="1" aria-labelledby="crea-title">
+    <div class="wrap">
+      <div class="crea-l">
+        <div class="crea-n" aria-hidden="true"><span class="crea-plus">+</span><span class="crea-num" data-to="350">0</span></div>
+        <h2 id="crea-title">vidéos publiées en ligne</h2>
+        <p>À côté du design, je suis monteur et scénariste vidéo. J’écris, je filme, je monte, sur Instagram, TikTok et YouTube Shorts, et je pense chaque vidéo comme une affiche qui doit arrêter le scroll.</p>
+        <ul class="crea-ch">
+          <li><b>@erwan.sketch</b><span>Dessin, carrousels design et vie en école d’art</span></li>
+          <li><b>Clips GTA VI</b><span>Reels déclinés en Shorts et TikTok</span></li>
+          <li><b>Soleda</b><span>Un personnage créé par IA, présenté comme tel, en vlogs et photos</span></li>
+          <li><b>Psychologie</b><span>Une nouvelle chaîne en préparation</span></li>
+        </ul>
+        <a class="crea-go" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener">Voir sur Instagram ↗</a>
+      </div>
+      <div class="crea-grid" aria-label="Aperçu de mes carrousels Instagram"><a class="cg-i" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener" style="--i:0" aria-label="Carrousel 1 sur Instagram"><img src="img/grid/0.webp" alt="" loading="lazy"></a><a class="cg-i" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener" style="--i:1" aria-label="Carrousel 2 sur Instagram"><img src="img/grid/1.webp" alt="" loading="lazy"></a><a class="cg-i" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener" style="--i:2" aria-label="Carrousel 3 sur Instagram"><img src="img/grid/2.webp" alt="" loading="lazy"></a><a class="cg-i" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener" style="--i:3" aria-label="Carrousel 4 sur Instagram"><img src="img/grid/3.webp" alt="" loading="lazy"></a><a class="cg-i" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener" style="--i:4" aria-label="Carrousel 5 sur Instagram"><img src="img/grid/4.webp" alt="" loading="lazy"></a><a class="cg-i" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener" style="--i:5" aria-label="Carrousel 6 sur Instagram"><img src="img/grid/5.webp" alt="" loading="lazy"></a><a class="cg-i" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener" style="--i:6" aria-label="Carrousel 7 sur Instagram"><img src="img/grid/6.webp" alt="" loading="lazy"></a><a class="cg-i" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener" style="--i:7" aria-label="Carrousel 8 sur Instagram"><img src="img/grid/7.webp" alt="" loading="lazy"></a><a class="cg-i" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener" style="--i:8" aria-label="Carrousel 9 sur Instagram"><img src="img/grid/8.webp" alt="" loading="lazy"></a></div>
     </div>
   </section>
 
@@ -1437,16 +1514,7 @@ img.sk-in{animation:sk-in .45s ease-out}
     </div>
   </section>
 
-  <section class="crea" id="creation" data-tone="1" aria-labelledby="crea-title">
-    <div class="wrap">
-      <div class="crea-n" aria-hidden="true"><span class="crea-plus">+</span><span class="crea-num" data-to="350">0</span></div>
-      <div class="crea-t">
-        <h2 id="crea-title">vidéos publiées en ligne</h2>
-        <p>À côté du design, je crée du contenu : reels, TikTok, YouTube Shorts. J’écris, je filme, je monte, et je pense chaque vidéo comme une affiche qui doit arrêter le scroll.</p>
-        <a class="crea-go" href="https://www.instagram.com/erwan.sketch/" target="_blank" rel="noopener">Voir sur Instagram ↗</a>
-      </div>
-    </div>
-  </section>
+  
 
   <section class="contact" id="contact" data-tone="3" aria-labelledby="contact-title">
     <div class="wrap">
