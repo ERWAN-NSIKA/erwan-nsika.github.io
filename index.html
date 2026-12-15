@@ -399,6 +399,21 @@ section{scroll-margin-top:0}
 .c-text h3{margin:0;font-family:var(--f-display);font-weight:700;font-size:clamp(1.9rem,3.4vw,3.4rem);letter-spacing:-.03em;line-height:1}
 .c-text p{margin:0;max-width:52ch;font-size:.9rem;opacity:.78}
 .c-meta{opacity:.7;font-size:.8rem;font-weight:600}
+/* projets en accordéon : les visuels se déplient quand le projet arrive à l'écran en descendant */
+.card{position:relative!important;min-height:0!important;animation:none!important;transform:none!important;filter:none!important}
+.card .wrap{padding-block:clamp(40px,6vw,80px)}
+.card+.card{border-top:1px solid color-mix(in srgb,var(--cf) 18%,transparent)}
+.acc-t{all:unset;cursor:pointer;display:inline-flex;align-items:center;gap:.4em}
+.acc-i{position:relative;width:.55em;height:.55em;flex:none}
+.acc-i::before,.acc-i::after{content:"";position:absolute;left:0;right:0;top:50%;height:.09em;margin-top:-.045em;background:currentColor;border-radius:9px;transition:transform .5s}
+.acc-i::after{transform:rotate(90deg)}
+.card.open .acc-i::after{transform:rotate(0)}
+.acc{display:grid;grid-template-rows:0fr;transition:grid-template-rows .9s cubic-bezier(.2,.8,.2,1)}
+.card.open .acc{grid-template-rows:1fr}
+.acc-in{overflow:hidden;min-height:0;opacity:0;transform:translateY(-14px);transition:opacity .6s .15s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.card.open .acc-in{opacity:1;transform:none}
+.acc-in>.shots{padding-top:clamp(16px,2.4vw,28px)}
+@media (prefers-reduced-motion:reduce){.acc,.acc-in,.acc-i::after{transition:none}}
 .shots{display:grid;gap:clamp(8px,1vw,14px);min-height:0}
 .shot{position:relative;margin:0;overflow:hidden;background:color-mix(in srgb,var(--cf) 8%,var(--cb));max-width:100%;cursor:zoom-in}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
@@ -667,6 +682,14 @@ img.sk-in{animation:sk-in .45s ease-out}
     setTimeout(function(){ pl.classList.add('out'); document.documentElement.style.overflow=''; setTimeout(function(){ pl.remove(); },600); },Math.max(350,1100-(Date.now()-t0))); }
   if(document.readyState==='complete') end(); else addEventListener('load',end);
   setTimeout(end,7000); })();</script>
+<script>(function(){ /* accordéon des projets : ouvert en descendant, refermé quand on remonte au-dessus */
+  document.addEventListener('DOMContentLoaded',function(){ var cards=[].slice.call(document.querySelectorAll('#projets .card'));
+    function set(c,o){ c.classList.toggle('open',o); var b=c.querySelector('.acc-t'); if(b) b.setAttribute('aria-expanded',o); }
+    cards.forEach(function(c){ var b=c.querySelector('.acc-t'); if(b) b.addEventListener('click',function(){ set(c,!c.classList.contains('open')); }); });
+    if(!('IntersectionObserver' in window)){ cards.forEach(function(c){ set(c,true); }); return; }
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) set(e.target,true); else if(e.boundingClientRect.top>0) set(e.target,false); }); },{rootMargin:'0px 0px -30% 0px'});
+    cards.forEach(function(c){ io.observe(c); }); });
+})();</script>
 <script>(function(){ /* curseur en point : seulement avec une vraie souris */
   if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
   var d=document.createElement('div'); d.className='cur-dot'; d.setAttribute('aria-hidden','true');
@@ -743,42 +766,42 @@ img.sk-in{animation:sk-in .45s ease-out}
     <article class="card k0" aria-labelledby="p-cc">
       <div class="wrap">
         <div class="c-text">
-          <h3 id="p-cc">Class'croûte</h3>
+          <h3 id="p-cc"><button type="button" class="acc-t" aria-expanded="false">Class'croûte<i class="acc-i" aria-hidden="true"></i></button></h3>
           <span class="c-meta">Hackathon MJM, 2026</span>
           <p>Refonte de l'identité d'une enseigne de restauration rapide : menus, espaces, fresque murale sur le handicap, pop-up store et feed Instagram.</p>
         </div>
-        <div class="shots cc">
+        <div class="acc"><div class="acc-in"><div class="shots cc">
           <figure class="shot"><img src="img/cc-fresque.jpg" width="2481" height="1208" alt="Fresque murale Class'croûte sur le handicap" loading="lazy"><button data-lb="0" aria-label="Agrandir la fresque murale"></button></figure>
           <figure class="shot"><img src="img/cc-comptoir.jpg" width="1042" height="530" alt="Comptoir et menus Class'croûte" loading="lazy"><button data-lb="1" aria-label="Agrandir le comptoir et les menus"></button></figure>
           <figure class="shot"><img src="img/cc-espace.jpg" width="1067" height="772" alt="Espace de vente Class'croûte" loading="lazy"><button data-lb="2" aria-label="Agrandir l'espace de vente"></button></figure>
-        </div>
+        </div></div></div>
       </div>
     </article>
 
     <article class="card k1" aria-labelledby="p-au">
       <div class="wrap">
         <div class="c-text">
-          <h3 id="p-au">Aurore</h3>
+          <h3 id="p-au"><button type="button" class="acc-t" aria-expanded="false">Aurore<i class="acc-i" aria-hidden="true"></i></button></h3>
           <span class="c-meta">Avec Elodie Ichiza-Imaho</span>
           <p>Identité d'une gourde en verre recyclé issu de la mer, du logo jusqu'au dépliant.</p>
         </div>
-        <div class="shots au">
+        <div class="acc"><div class="acc-in"><div class="shots au">
           <figure class="shot leaf"><img src="img/aurore-depliant-hd.jpg" alt="Dépliant Aurore, recto et verso" width="1450" height="941" loading="lazy"><button data-lb="3" aria-label="Agrandir le dépliant Aurore"></button></figure>
           <figure class="shot"><img src="img/aurore-vitrine.jpg" width="1600" height="1200" alt="Affiche Aurore en vitrine d'abribus" loading="lazy"><button data-lb="4" aria-label="Agrandir l'affiche Aurore"></button></figure>
-        </div>
+        </div></div></div>
       </div>
     </article>
 
     <article class="card k3" aria-labelledby="p-ab">
       <div class="wrap">
         <div class="c-text">
-          <h3 id="p-ab">Alphabet Keith Haring</h3>
+          <h3 id="p-ab"><button type="button" class="acc-t" aria-expanded="false">Alphabet Keith Haring<i class="acc-i" aria-hidden="true"></i></button></h3>
           <span class="c-meta">Illustrator, A3</span>
           <p>Alphabet typographique illustré dans le style de Keith Haring.</p>
         </div>
-        <div class="shots ab">
+        <div class="acc"><div class="acc-in"><div class="shots ab">
           <figure class="shot ab-pair" data-full="img/alphabet-hd.webp" data-alt="Alphabet illustré de A à Z et chiffres, inspiré de Keith Haring"><img src="img/alpha-hd-top.webp" alt="Lettres A à R de l'alphabet illustré" width="1800" height="944" loading="lazy"><img src="img/alpha-hd-bot.webp" alt="Lettres S à Z et chiffres de l'alphabet illustré" width="1800" height="958" loading="lazy"><button data-lb="5" aria-label="Voir l'alphabet en entier"></button></figure>
-        </div>
+        </div></div></div>
       </div>
     </article>
   </section>
