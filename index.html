@@ -590,6 +590,50 @@ section{scroll-margin-top:0}
 .jn.para{transform:translateX(-14%)}
 .rc-in.wide .jn{--pw2:0}
 .rc-in.wide .rc-tools,.rc-in.wide .drg{display:none}
+/* Class'croûte : cartes qui se rassemblent au scroll */
+.shots.cc.gath{display:block!important;position:relative;height:min(74vh,640px);grid-column:1/-1}
+.gath .shot{position:absolute!important;left:50%;top:50%;margin:0;background:#F3EBDD;padding:clamp(6px,.8vw,12px) clamp(6px,.8vw,12px) clamp(26px,3vw,40px);box-shadow:0 30px 50px -26px rgba(0,0,0,.75);border-radius:3px;will-change:transform;transition:box-shadow .3s}
+.gath .shot img{display:block;width:100%;height:auto;border-radius:1px}
+.gath .shot figcaption{position:absolute;left:0;right:0;bottom:clamp(6px,.9vw,12px);text-align:center;font:700 .72rem var(--f-body);letter-spacing:.1em;text-transform:uppercase;color:#2B1810;opacity:.7}
+.gath .shot:nth-child(1){width:min(58%,760px);z-index:3}
+.gath .shot:nth-child(2){width:min(38%,470px);z-index:2}
+.gath .shot:nth-child(3){width:min(36%,450px);z-index:1}
+.gath .shot{animation:none!important}
+.gath .shot:hover{z-index:5;box-shadow:0 40px 60px -24px rgba(0,0,0,.85)}
+@media (max-width:767px){.shots.cc.gath{height:62vh}.gath .shot:nth-child(1){width:86%}.gath .shot:nth-child(2),.gath .shot:nth-child(3){width:62%}}
+/* affiches : galerie */
+.pf-wrap{background:radial-gradient(ellipse 60% 55% at 50% 0%,rgba(255,240,220,.22),transparent 70%),#211612!important;color:#EFE6D8}
+.pf-wrap .pf-stage{height:min(82vh,820px);perspective:1800px}
+.pf-wrap .pf-f{height:90%}
+.pf-wrap .pf-f[aria-current="true"]::before{content:"";position:absolute;left:50%;top:-14%;width:140%;height:128%;transform:translateX(-50%);background:radial-gradient(ellipse 50% 46% at 50% 40%,rgba(255,236,200,.28),transparent 70%);pointer-events:none;z-index:-1}
+.pf-wrap .pf-f[aria-current="true"] .pf-fl{animation:none;transform:rotateX(var(--ty,0deg)) rotateY(var(--tx,0deg));transition:transform .25s}
+.pf-wrap .pf-fl{transform-style:preserve-3d}
+.pf-wrap .pf-cap .pf-k{color:#B89CE4;opacity:1}
+.pf-thumbs{display:flex;justify-content:center;gap:clamp(8px,1.2vw,16px);flex-wrap:wrap}
+.pf-thumbs button{all:unset;cursor:pointer;width:clamp(44px,5vw,70px);aspect-ratio:.7;border-radius:3px;overflow:hidden;opacity:.45;outline:2px solid transparent;outline-offset:3px;transition:opacity .3s,outline-color .3s,transform .3s}
+.pf-thumbs button img{width:100%;height:100%;object-fit:cover;display:block}
+.pf-thumbs button:hover{opacity:.8;transform:translateY(-3px)}
+.pf-thumbs button[aria-current="true"]{opacity:1;outline-color:#B89CE4}
+.pf-wrap .pf-nav{color:#EFE6D8}
+/* cartes logo face cachée */
+.lx-spins{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(8px,1.4vw,20px);padding:0 clamp(12px,2vw,28px) clamp(16px,3vh,30px);perspective:1000px}
+.lx-fc{all:unset;cursor:pointer;aspect-ratio:5/7;max-height:min(26vh,230px);justify-self:center;width:100%;animation:fcIn .8s cubic-bezier(.3,1.3,.5,1) both;animation-delay:calc(var(--i)*90ms)}
+.lx-fi{position:relative;display:block;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.3,1.3,.5,1)}
+.lx-fc:hover .lx-fi,.lx-fc:focus-visible .lx-fi{transform:rotateY(180deg) translateY(-6px)}
+.lx-back-f,.lx-front{position:absolute;inset:0;border-radius:10px;backface-visibility:hidden;-webkit-backface-visibility:hidden;display:grid;place-items:center;box-shadow:0 18px 30px -18px #000}
+.lx-back-f{background:repeating-linear-gradient(45deg,#B89CE4 0 6px,#A88AD8 6px 12px);border:5px solid #EFE6D8;align-content:center;gap:4px;color:#2B1810}
+.lx-back-f b{font:800 clamp(.9rem,1.6vw,1.4rem)/1 var(--f-display);letter-spacing:.12em;background:#EFE6D8;padding:6px 10px;border-radius:4px}
+.lx-back-f em{font-style:normal;font-weight:700;font-size:.7rem;opacity:.7}
+.lx-front{background:#EFE6D8;transform:rotateY(180deg);grid-template-rows:1fr auto;padding:12%}
+.lx-front img{width:100%;height:100%;object-fit:contain;min-height:0}
+.lx-front i{font:800 .8rem/1 var(--f-display);font-style:normal;color:#1B140F;margin-top:8px}
+@keyframes fcIn{from{opacity:0;transform:translateY(30px) rotate(-6deg)}}
+@media (max-width:767px){.lx-spins{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* aurore : vitrine en grand */
+.shots.au .au-big{grid-column:1/-1;max-width:none;width:100%}
+.shots.au .au-big img{width:100%;height:auto}
+/* magazine : s'ouvre et se referme au scroll */
+.rc-in.wide .jn-x{display:none}
 /* planche Fentimans */
 .fpl{position:fixed;inset:0;z-index:2000;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:clamp(16px,3vw,40px);background:#1F1A2E;color:#EFE6D8;overflow:auto}
 .fpl-h{display:flex;justify-content:space-between;align-items:center;font-weight:700;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem;margin-bottom:20px}
@@ -861,7 +905,7 @@ section{scroll-margin-top:0}
 .ff-hit.on{pointer-events:auto}
 /* Oiseaux qui suivent la souris et s'envolent au clic */
 /* curseur : un point qui s'inverse selon le fond pour rester toujours visible */
-@media (hover:hover) and (pointer:fine){html.dot-on,html.dot-on *{cursor:none!important}}
+
 .cur-dot{position:fixed;left:0;top:0;z-index:2147483647;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:#fff;mix-blend-mode:difference;pointer-events:none;opacity:0;transition:opacity .2s,width .2s,height .2s,margin .2s}
 .cur-dot.on{opacity:1}
 .cur-dot.hov{width:30px;height:30px;margin:-15px 0 0 -15px}
@@ -934,6 +978,25 @@ img.sk-in{animation:sk-in .45s ease-out}
     setTimeout(function(){ pl.classList.add('out'); document.documentElement.style.overflow=''; setTimeout(function(){ pl.remove(); },600); },Math.max(350,1100-(Date.now()-t0))); }
   if(document.readyState==='complete') end(); else addEventListener('load',end);
   setTimeout(end,7000); })();</script>
+<script>(function(){ /* Class'croûte : cartes qui se rassemblent ; affiches : galerie */
+  document.addEventListener('DOMContentLoaded',function(){
+    var g=document.querySelector('.shots.cc.gath'); if(g){ var sh=[].slice.call(g.querySelectorAll('.shot')), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var FROM=[[-70,-60,-28,.55],[80,-40,24,.5],[10,90,-18,.5]], TO=[[0,-4,-1.5,1],[-50,18,-7,1],[46,22,6,1]];
+      function upd(){ var r=g.getBoundingClientRect(), vh=innerHeight, p=rm?1:Math.max(0,Math.min(1,(vh-r.top)/(vh*.85))), e=1-Math.pow(1-p,3);
+        if(r.height===0) return;
+        sh.forEach(function(s,i){ var a=FROM[i], b=TO[i], x=a[0]+(b[0]-a[0])*e, y=a[1]+(b[1]-a[1])*e, ro=a[2]+(b[2]-a[2])*e, sc=a[3]+(b[3]-a[3])*e;
+          s.style.transform='translate(-50%,-50%) translate('+x+'%,'+y+'%) rotate('+ro+'deg) scale('+sc+')'; s.style.opacity=Math.min(1,.15+e*1.2); }); }
+      var tk=false; addEventListener('scroll',function(){ if(!tk){ tk=true; requestAnimationFrame(function(){ tk=false; upd(); }); } },{passive:true}); addEventListener('resize',upd);
+      g.closest('.card').addEventListener('transitionend',upd); setInterval(upd,800); upd(); }
+    var pf=document.querySelector('.pf'); if(pf){ var fs=[].slice.call(pf.querySelectorAll('.pf-f')), th=document.createElement('div'); th.className='pf-thumbs';
+      fs.forEach(function(f,i){ var b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label','Voir '+f.dataset.t); var im=new Image(); im.src=f.querySelector('img').src; im.alt=''; b.appendChild(im); b.addEventListener('click',function(){ var n=pf.querySelector('.pf-nav[data-d="1"]'), cur=fs.findIndex(function(x){ return x.getAttribute('aria-current')==='true'; }); var d=i-cur, btn=pf.querySelector('.pf-nav[data-d="'+(d>0?1:-1)+'"]'); for(var k=0;k<Math.abs(d);k++) btn.click(); }); th.appendChild(b); });
+      pf.appendChild(th);
+      function sync(){ fs.forEach(function(f,i){ th.children[i].setAttribute('aria-current',f.getAttribute('aria-current')==='true'); }); }
+      new MutationObserver(sync).observe(pf.querySelector('.pf-stage'),{attributes:true,subtree:true,attributeFilter:['aria-current']}); sync();
+      var st=pf.querySelector('.pf-stage'); st.addEventListener('pointermove',function(e){ var f=pf.querySelector('.pf-f[aria-current="true"] .pf-fl'); if(!f) return; var r=f.getBoundingClientRect(), x=(e.clientX-r.left)/r.width-.5, y=(e.clientY-r.top)/r.height-.5; f.style.setProperty('--tx',(x*16)+'deg'); f.style.setProperty('--ty',(-y*12)+'deg'); });
+      st.addEventListener('pointerleave',function(){ var f=pf.querySelector('.pf-f[aria-current="true"] .pf-fl'); if(f){ f.style.setProperty('--tx','0deg'); f.style.setProperty('--ty','0deg'); } }); }
+  });
+})();</script>
 <script>(function(){ /* récents : arrivée en pivot + composants */
   document.addEventListener('DOMContentLoaded',function(){
     var cs=[].slice.call(document.querySelectorAll('.rc')); if(!cs.length) return;
@@ -946,6 +1009,12 @@ img.sk-in{animation:sk-in .45s ease-out}
         inn.style.transform=(e<1?'translateY('+((1-e)*12)+'vh) rotate('+((1-e)*(i%2?20:-20))+'deg) ':'')+(q>0?'scale('+(1-q*.06)+')':'');
         inn.style.opacity=q>.98?0:1; }); }
     addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true}); addEventListener('resize',upd); upd();
+    var magLi=document.querySelector('.jn')&&document.querySelector('.jn').closest('.rc'), magState=-1;
+    function magUpd(){ if(!magLi||typeof jBig!=='function') return; var nx=magLi.nextElementSibling, top=parseFloat(getComputedStyle(magLi).top)||76, r=magLi.getBoundingClientRect(), H=r.height;
+      if(!nx) return; var nr=nx.getBoundingClientRect(), gap=nr.top-r.bottom, t=1-(nr.top-top)/(H+Math.max(gap,0)+1);
+      var st=(r.top>top+4)?0:(t<.12?0:(t<.7?1:2)); if(st===magState) return; magState=st;
+      if(st===1){ jBig(true); } else { jBig(false); jn.dataset.open=st===0?'0':'0'; jn.classList.remove('para'); } }
+    addEventListener('scroll',function(){ requestAnimationFrame(magUpd); },{passive:true});
     function big(srcs,alts){ var d=document.createElement('dialog'); d.className='rv-big'; srcs.forEach(function(s,i){ var im=new Image(); im.src=s; im.alt=alts[i]||''; if(srcs.length>1) im.style.setProperty('--mw',(92/srcs.length)+'vw'); d.appendChild(im); }); document.body.appendChild(d); d.addEventListener('click',function(){ d.close(); }); d.addEventListener('close',function(){ d.remove(); }); d.showModal(); }
     function swipe(el,fn){ var sx=null; el.addEventListener('pointerdown',function(e){ sx=e.clientX; }); el.addEventListener('pointerup',function(e){ if(sx===null) return; var d=e.clientX-sx; sx=null; if(Math.abs(d)>45) fn(d<0?1:-1); }); }
     // logos : liste typo -> tiroir de cartes -> projet
@@ -954,7 +1023,7 @@ img.sk-in{animation:sk-in .45s ease-out}
       r.addEventListener('pointerenter',function(){ pvi.src=r.dataset.prev; lx.classList.add('pv-on'); });
       r.addEventListener('pointerleave',function(){ lx.classList.remove('pv-on'); });
       r.addEventListener('click',function(){ lxProj(+r.dataset.p); }); });
-    lx.querySelectorAll('.lx-sp').forEach(function(c){ c.addEventListener('click',function(){ lxProj(+c.dataset.p); }); });
+    lx.querySelectorAll('.lx-fc').forEach(function(c){ c.addEventListener('click',function(){ lxProj(+c.dataset.p); }); });
     lx.addEventListener('pointermove',function(e){ var b=lx.getBoundingClientRect(); pv.style.transform='translate('+(e.clientX-b.left+18)+'px,'+(e.clientY-b.top-60)+'px)'; });
     function lxProj(k){ var g=G[k], st=lx.querySelector('.lx-strip'); lx.querySelector('.lx-pn').textContent=g[0]; st.innerHTML=''; st.scrollLeft=0;
       g.slice(1).forEach(function(src,i){ var b=document.createElement('button'); b.type='button'; b.className='lx-im'+(i===0?' lx-pl':''); b.style.setProperty('--i',i); var im=new Image(); im.src=src; im.alt=g[0]+(i===0?' : planche de charte':' : visuel du projet'); im.loading='lazy'; b.appendChild(im); b.addEventListener('click',function(){ big([src],[im.alt]); }); st.appendChild(b); });
@@ -996,7 +1065,7 @@ img.sk-in{animation:sk-in .45s ease-out}
     function jBig(on){ jcard.classList.toggle('wide',on); jn.dataset.open='1'; jn.classList.remove('para'); jh.textContent=on?'Cliquer pour lire':'Cliquer pour replier'; }
     jx.addEventListener('click',function(e){ e.stopPropagation(); jBig(false); });
     jn.querySelector('.jn-st').addEventListener('click',function(e){ if(jcard.classList.contains('wide')){ e.stopImmediatePropagation(); jn.classList.toggle('para'); } },true);
-    var acts=[function(){ jBig(!jcard.classList.contains('wide')); },
+    var acts=[
       function(){ var srcs=[],alts=[]; if(bp>0){ var b=lfs[bp-1].querySelector('.bk-b'); srcs.push(b.src); alts.push(b.alt); } if(bp<lfs.length){ var f=lfs[bp].querySelector('.bk-f'); srcs.push(f.src); alts.push(f.alt); } big(srcs,alts); },
       function(){ scatter(); }];
     // bouton à tirer
@@ -1065,16 +1134,7 @@ img.sk-in{animation:sk-in .45s ease-out}
     var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) set(e.target,true); else if(e.boundingClientRect.top>0) set(e.target,false); }); },{rootMargin:'0px 0px -30% 0px'});
     cards.forEach(function(c){ io.observe(c); }); });
 })();</script>
-<script>(function(){ /* curseur en point : seulement avec une vraie souris */
-  if(!matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  var d=document.createElement('div'); d.className='cur-dot'; d.setAttribute('aria-hidden','true');
-  var SEL='a,button,[role=button],[role=tab],label,summary,select,input,textarea,.shot,.felix,.dk-c,.inv-c,.room-wall>button,canvas';
-  document.addEventListener('DOMContentLoaded',function(){ document.body.appendChild(d); document.documentElement.classList.add('dot-on'); });
-  addEventListener('pointermove',function(e){ if(e.pointerType!=='mouse') return; d.style.transform='translate('+e.clientX+'px,'+e.clientY+'px)'; d.classList.add('on');
-    var t=e.target, h=t&&t.closest&&t.closest(SEL); d.classList.toggle('hov',!!h&&(h.tagName!=='CANVAS'||h.style.cursor==='pointer')); },{passive:true});
-  addEventListener('pointerdown',function(){ d.classList.add('down'); }); addEventListener('pointerup',function(){ d.classList.remove('down'); });
-  document.addEventListener('mouseleave',function(){ d.classList.remove('on'); }); addEventListener('blur',function(){ d.classList.remove('on'); });
-})();</script>
+
 <script>(function(){ /* skeleton : tout visuel pas encore chargé reçoit le reflet lilas */
   function sk(im){ if(im.dataset.sk||im.closest('.pl,.map-scene canvas')) return; im.dataset.sk=1; if(im.complete&&im.naturalWidth) return; im.classList.add('sk');
     function done(){ im.classList.remove('sk'); im.classList.add('sk-in'); setTimeout(function(){ im.classList.remove('sk-in'); },500); }
@@ -1145,10 +1205,10 @@ img.sk-in{animation:sk-in .45s ease-out}
           <span class="c-meta">Hackathon MJM, 2026</span>
           <p>Refonte de l'identité d'une enseigne de restauration rapide : menus, espaces, fresque murale sur le handicap, pop-up store et feed Instagram.</p>
         </div>
-        <div class="acc"><div class="acc-in"><div class="shots cc">
-          <figure class="shot"><img src="img/cc-fresque.jpg" width="2481" height="1208" alt="Fresque murale Class'croûte sur le handicap" loading="lazy"><button data-lb="0" aria-label="Agrandir la fresque murale"></button></figure>
-          <figure class="shot"><img src="img/cc-comptoir.jpg" width="1042" height="530" alt="Comptoir et menus Class'croûte" loading="lazy"><button data-lb="1" aria-label="Agrandir le comptoir et les menus"></button></figure>
-          <figure class="shot"><img src="img/cc-espace.jpg" width="1067" height="772" alt="Espace de vente Class'croûte" loading="lazy"><button data-lb="2" aria-label="Agrandir l'espace de vente"></button></figure>
+        <div class="acc"><div class="acc-in"><div class="shots cc gath">
+          <figure class="shot"><img src="img/cc-fresque.jpg" width="2481" height="1208" alt="Fresque murale Class'croûte sur le handicap" loading="lazy"><button data-lb="0" aria-label="Agrandir la fresque murale"></button><figcaption>Fresque murale</figcaption></figure>
+          <figure class="shot"><img src="img/cc-comptoir.jpg" width="1042" height="530" alt="Comptoir et menus Class'croûte" loading="lazy"><button data-lb="1" aria-label="Agrandir le comptoir et les menus"></button><figcaption>Comptoir et menus</figcaption></figure>
+          <figure class="shot"><img src="img/cc-espace.jpg" width="1067" height="772" alt="Espace de vente Class'croûte" loading="lazy"><button data-lb="2" aria-label="Agrandir l'espace de vente"></button><figcaption>Espace de vente</figcaption></figure>
         </div></div></div>
       </div>
     </article>
@@ -1169,7 +1229,7 @@ img.sk-in{animation:sk-in .45s ease-out}
             </div></div>
             <button type="button" class="lf-btn" aria-expanded="false"><span class="lf-dot"></span><span class="lf-lab">Cliquer</span></button>
           </div>
-          <figure class="shot"><img src="img/aurore-vitrine.jpg" width="1600" height="1200" alt="Affiche Aurore en vitrine d'abribus" loading="lazy"><button data-lb="4" aria-label="Agrandir l'affiche Aurore"></button></figure>
+          <figure class="shot au-big"><img src="img/aurore-vitrine.jpg" width="1600" height="1200" alt="Affiche Aurore en vitrine d'abribus" loading="lazy"><button data-lb="4" aria-label="Agrandir l'affiche Aurore"></button></figure>
         </div></div></div>
       </div>
     </article>
@@ -1196,21 +1256,15 @@ img.sk-in{animation:sk-in .45s ease-out}
       </div>
     </div>
     <div class="lg-body" data-tone="1"><div class="wrap"><div class="lx" data-dr="0" data-pj="-1" data-g="Umami|img/recents/pj/ch-umami-logo.webp|img/recents/pj/ch-umami-mono.webp|img/recents/pj/um-noren.webp|img/recents/pj/um-chawan.webp|img/recents/pj/um-coffret.webp|img/recents/pj/um-gastro.webp|img/recents/pj/um-bistrot.webp|img/recents/pj/um-streetfood.webp;Sakura|img/recents/pj/ch-sakura.webp|img/recents/pj/sk-coffret.webp|img/recents/pj/sk-coffret2.webp|img/recents/pj/sk-recherches.webp;Fentimans|img/recents/pj/ch-fentimans.webp|img/recents/fenti/rose-face.webp|img/recents/fenti/victorian-face.webp|img/recents/fenti/rose-dos.webp;Aurore|img/recents/pj/ch-aurore.webp|img/aurore-depliant-hd.jpg|img/aurore-vitrine.jpg;Roini|img/recents/pj/ch-roini.webp|img/recents/pj/ro-cartes.webp|img/recents/pj/ro-couleurs.webp|img/recents/pj/ro-logo.webp;Ounity|img/recents/pj/ch-ounity.webp|img/recents/pj/ou-logo.webp|img/recents/pj/ou-insta.webp">
-            <div class="lx-spins"><button type="button" class="lx-sp" data-p="0" style="--i:0" aria-label="Ouvrir Umami"><span><img src="img/recents/logos/umami-mono.png" alt="" draggable="false"></span></button><button type="button" class="lx-sp" data-p="1" style="--i:1" aria-label="Ouvrir Sakura"><span><img src="img/recents/logos/sakura.png" alt="" draggable="false"></span></button><button type="button" class="lx-sp" data-p="2" style="--i:2" aria-label="Ouvrir Fentimans"><span><img src="img/recents/logos/fentimans.png" alt="" draggable="false"></span></button><button type="button" class="lx-sp" data-p="3" style="--i:3" aria-label="Ouvrir Aurore"><span><img src="img/recents/logos/aurore.png" alt="" draggable="false"></span></button><button type="button" class="lx-sp" data-p="4" style="--i:4" aria-label="Ouvrir Roini"><span><img src="img/recents/logos/erwan.png" alt="" draggable="false"></span></button><button type="button" class="lx-sp" data-p="5" style="--i:5" aria-label="Ouvrir Ounity"><span><img src="img/recents/logos/ounity.png" alt="" draggable="false"></span></button></div><ul class="lx-list"><li><button type="button" class="lx-r" data-p="0" data-prev="img/recents/pj/um-noren.webp"><span class="lx-n">Umami</span><span class="lx-t">Identité de restaurant</span></button></li><li><button type="button" class="lx-r" data-p="1" data-prev="img/recents/pj/sk-coffret.webp"><span class="lx-n">Sakura</span><span class="lx-t">Refonte de logo</span></button></li><li><button type="button" class="lx-r" data-p="2" data-prev="img/recents/fenti/rose-face.webp"><span class="lx-n">Fentimans</span><span class="lx-t">Refonte packaging</span></button></li><li><button type="button" class="lx-r" data-p="3" data-prev="img/aurore-vitrine.jpg"><span class="lx-n">Aurore</span><span class="lx-t">Identité · dépliant</span></button></li><li><button type="button" class="lx-r" data-p="4" data-prev="img/recents/pj/ro-cartes.webp"><span class="lx-n">Roini</span><span class="lx-t">Personal branding</span></button></li><li><button type="button" class="lx-r" data-p="5" data-prev="img/recents/pj/ou-insta.webp"><span class="lx-n">Ounity</span><span class="lx-t">Personal branding</span></button></li></ul>
+            <div class="lx-spins"><button type="button" class="lx-fc" data-p="0" style="--i:0" aria-label="Retourner la carte Umami"><span class="lx-fi"><span class="lx-back-f"><b>LOGO</b><em>01</em></span><span class="lx-front"><img src="img/recents/logos/umami-mono.png" alt="" draggable="false"><i>Umami</i></span></span></button><button type="button" class="lx-fc" data-p="1" style="--i:1" aria-label="Retourner la carte Sakura"><span class="lx-fi"><span class="lx-back-f"><b>LOGO</b><em>02</em></span><span class="lx-front"><img src="img/recents/logos/sakura.png" alt="" draggable="false"><i>Sakura</i></span></span></button><button type="button" class="lx-fc" data-p="2" style="--i:2" aria-label="Retourner la carte Fentimans"><span class="lx-fi"><span class="lx-back-f"><b>LOGO</b><em>03</em></span><span class="lx-front"><img src="img/recents/logos/fentimans.png" alt="" draggable="false"><i>Fentimans</i></span></span></button><button type="button" class="lx-fc" data-p="3" style="--i:3" aria-label="Retourner la carte Aurore"><span class="lx-fi"><span class="lx-back-f"><b>LOGO</b><em>04</em></span><span class="lx-front"><img src="img/recents/logos/aurore.png" alt="" draggable="false"><i>Aurore</i></span></span></button><button type="button" class="lx-fc" data-p="4" style="--i:4" aria-label="Retourner la carte Roini"><span class="lx-fi"><span class="lx-back-f"><b>LOGO</b><em>05</em></span><span class="lx-front"><img src="img/recents/logos/erwan.png" alt="" draggable="false"><i>Roini</i></span></span></button><button type="button" class="lx-fc" data-p="5" style="--i:5" aria-label="Retourner la carte Ounity"><span class="lx-fi"><span class="lx-back-f"><b>LOGO</b><em>06</em></span><span class="lx-front"><img src="img/recents/logos/ounity.png" alt="" draggable="false"><i>Ounity</i></span></span></button></div><ul class="lx-list"><li><button type="button" class="lx-r" data-p="0" data-prev="img/recents/pj/um-noren.webp"><span class="lx-n">Umami</span><span class="lx-t">Identité de restaurant</span></button></li><li><button type="button" class="lx-r" data-p="1" data-prev="img/recents/pj/sk-coffret.webp"><span class="lx-n">Sakura</span><span class="lx-t">Refonte de logo</span></button></li><li><button type="button" class="lx-r" data-p="2" data-prev="img/recents/fenti/rose-face.webp"><span class="lx-n">Fentimans</span><span class="lx-t">Refonte packaging</span></button></li><li><button type="button" class="lx-r" data-p="3" data-prev="img/aurore-vitrine.jpg"><span class="lx-n">Aurore</span><span class="lx-t">Identité · dépliant</span></button></li><li><button type="button" class="lx-r" data-p="4" data-prev="img/recents/pj/ro-cartes.webp"><span class="lx-n">Roini</span><span class="lx-t">Personal branding</span></button></li><li><button type="button" class="lx-r" data-p="5" data-prev="img/recents/pj/ou-insta.webp"><span class="lx-n">Ounity</span><span class="lx-t">Personal branding</span></button></li></ul>
             <div class="lx-prev" aria-hidden="true"><img alt=""></div>
             
             <div class="lx-pj"><div class="lx-dh"><button type="button" class="lx-back">← Logos</button><span class="lx-pn"></span></div><div class="lx-strip"></div></div>
           </div></div></div>
   </section>
-  <section id="recents" aria-labelledby="recents-title">
-    <div class="r-head" data-tone="1">
-      <div class="wrap sec-title">
-        <h2 class="display" id="recents-title"><span class="fit">Récents</span></h2>
-        <p class="muted">Affiche, édition et packaging.</p>
-      </div>
-    </div>
+  <section id="recents" aria-label="Affiche, édition et packaging">
     <div class="r-body" data-tone="1"><ol class="rc-list wrap"><li class="rc" style="--k:0"><div class="rc-in rc-flip">
-          <div class="rc-txt"><h3>Magazine mural</h3><p>Affiche-journal pour Dazed Wall Paper : la une sur GTA VI et son visuel, imprimés comme un vrai journal plié. Clique pour le déplier.</p><span class="rc-tools">InDesign · Photoshop</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour agrandir</span><span class="drg-k" aria-hidden="true">→</span></div></div>
+          <div class="rc-txt"><h3>Magazine mural</h3><p>Affiche-journal pour Dazed Wall Paper : la une sur GTA VI et son visuel, imprimés comme un vrai journal plié. Fais défiler : il s’ouvre en grand puis se replie.</p><span class="rc-tools">InDesign · Photoshop</span></div>
           <div class="rc-vis"><div class="jn" data-open="0"><div class="jn-st"><div class="jn-p jn-1"><img src="img/recents/journal-1.webp" alt="Une du journal Dazed Wall Paper sur GTA VI" draggable="false"><i></i></div><div class="jn-p jn-2"><span class="jn-back"><i></i></span><img src="img/recents/journal-2.webp" alt="Visuel GTA VI, page de droite" draggable="false"><i></i></div></div><button type="button" class="hint">Cliquer pour déplier</button></div></div></div></li><li class="rc" style="--k:1"><div class="rc-in">
           <div class="rc-txt"><h3>Mémoire noir</h3><p>Livret A6 de 28 pages : 24 photographies en quatre temps, de l’album de famille à ce qui reste. Clique pour l’ouvrir et tourner les pages.</p><span class="rc-tools">InDesign</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour agrandir</span><span class="drg-k" aria-hidden="true">→</span></div></div>
           <div class="rc-vis"><div class="bk" data-p="0"><div class="bk-st"><div class="bk-lf" style="--i:0"><img class="bk-f" src="img/recents/livret/1.webp" alt="Page 1" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/2.webp" alt="Page 2" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:1"><img class="bk-f" src="img/recents/livret/3.webp" alt="Page 3" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/4.webp" alt="Page 4" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:2"><img class="bk-f" src="img/recents/livret/5.webp" alt="Page 5" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/6.webp" alt="Page 6" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:3"><img class="bk-f" src="img/recents/livret/7.webp" alt="Page 7" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/8.webp" alt="Page 8" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:4"><img class="bk-f" src="img/recents/livret/9.webp" alt="Page 9" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/10.webp" alt="Page 10" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:5"><img class="bk-f" src="img/recents/livret/11.webp" alt="Page 11" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/12.webp" alt="Page 12" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:6"><img class="bk-f" src="img/recents/livret/13.webp" alt="Page 13" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/14.webp" alt="Page 14" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:7"><img class="bk-f" src="img/recents/livret/15.webp" alt="Page 15" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/16.webp" alt="Page 16" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:8"><img class="bk-f" src="img/recents/livret/17.webp" alt="Page 17" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/18.webp" alt="Page 18" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:9"><img class="bk-f" src="img/recents/livret/19.webp" alt="Page 19" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/20.webp" alt="Page 20" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:10"><img class="bk-f" src="img/recents/livret/21.webp" alt="Page 21" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/22.webp" alt="Page 22" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:11"><img class="bk-f" src="img/recents/livret/23.webp" alt="Page 23" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/24.webp" alt="Page 24" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:12"><img class="bk-f" src="img/recents/livret/25.webp" alt="Page 25" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/26.webp" alt="Page 26" loading="lazy" draggable="false"></div><div class="bk-lf" style="--i:13"><img class="bk-f" src="img/recents/livret/27.webp" alt="Page 27" loading="lazy" draggable="false"><img class="bk-b" src="img/recents/livret/28.webp" alt="Page 28" loading="lazy" draggable="false"></div></div><div class="bk-ui"><button type="button" class="nv" data-d="-1" aria-label="Page précédente">‹</button><span class="bk-n">Couverture</span><button type="button" class="nv" data-d="1" aria-label="Page suivante">›</button></div></div></div></div></li><li class="rc" style="--k:2"><div class="rc-in rc-flip">
