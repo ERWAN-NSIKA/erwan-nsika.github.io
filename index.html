@@ -401,7 +401,8 @@ section{scroll-margin-top:0}
 .c-meta{opacity:.7;font-size:.8rem;font-weight:600}
 /* projets récents : cartes empilées qui arrivent en pivotant */
 .r-body{background:var(--bg);padding-bottom:clamp(60px,10vh,140px)}
-.rc-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(120px,22vh,240px)}
+.rc-list{list-style:none;margin:0;padding:0;display:grid;gap:110vh}
+.rc-list>.rc:last-child{margin-bottom:60vh}
 .rc{position:sticky;top:calc(76px + var(--k) * 14px);height:min(88vh,860px);z-index:calc(1 + var(--k))}
 .rc-in{height:100%;display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,1.54fr);transform-origin:30% 100%;will-change:transform;box-shadow:0 40px 60px -40px rgba(0,0,0,.6)}
 .rc-txt{background:#EFE6D8;color:#2B1810;display:grid;align-content:end;gap:10px;padding:clamp(18px,2.4vw,36px)}
@@ -669,6 +670,21 @@ section{scroll-margin-top:0}
 .crea-t p{margin:0 0 20px;max-width:46ch;font-size:clamp(.95rem,1.2vw,1.1rem);line-height:1.45;opacity:.85}
 .crea-go{display:inline-block;border-radius:999px;background:#3E2216;color:#EFE6D8;font-weight:700;padding:11px 20px;text-decoration:none}
 @media (max-width:767px){.crea .wrap{grid-template-columns:1fr}}
+.rc-in.wide .hint{text-transform:none;letter-spacing:0;font-size:.82rem;font-weight:500;opacity:.7;max-width:60ch;text-align:center}
+.rc-in.wide .hint b{font-weight:700;letter-spacing:.06em;text-transform:uppercase;font-size:.72rem}
+/* détail Fentimans */
+.fz{position:fixed;inset:0;z-index:3000;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:clamp(16px,4vw,60px);background:rgba(31,26,46,.96);color:#EFE6D8;display:grid;place-items:center}
+.fz-x{position:absolute;right:20px;top:18px;border:0;border-radius:999px;background:#EFE6D8;color:#2B1810;font:700 .85rem var(--f-body);padding:9px 16px;cursor:pointer}
+.fz-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center;max-width:1200px;width:100%}
+.fz-in.cmp{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr) minmax(0,.9fr)}
+.fz figure{margin:0;display:grid;gap:10px;justify-items:center}
+.fz figure img{max-width:100%;max-height:70vh;width:auto;height:auto;filter:drop-shadow(0 24px 30px rgba(0,0,0,.6))}
+.fz figure img.rond{border-radius:50%}
+.fz figcaption{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.65}
+.fz aside span{font-size:.72rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#B89CE4}
+.fz aside h4{margin:8px 0 12px;font:800 clamp(1.8rem,3vw,2.8rem)/.95 var(--f-display);letter-spacing:-.04em}
+.fz aside p{margin:0;font-size:1rem;line-height:1.5;opacity:.88;max-width:40ch}
+@media (max-width:767px){.fz-in,.fz-in.cmp{grid-template-columns:1fr}.fz figure img{max-height:40vh}}
 /* jeu de cartes : dos à mon logo, tirage */
 .lg-sec{position:relative;z-index:2;background:var(--bg)}
 .lx-back-f{background:repeating-linear-gradient(45deg,#B89CE4 0 6px,#A88AD8 6px 12px)!important}
@@ -1070,8 +1086,8 @@ img.sk-in{animation:sk-in .45s ease-out}
     addEventListener('scroll',function(){ if(!tick){ tick=true; requestAnimationFrame(upd); } },{passive:true}); addEventListener('resize',upd); upd();
     var magLi=document.querySelector('.jn')&&document.querySelector('.jn').closest('.rc'), magState=-1;
     function magUpd(){ if(!magLi||typeof jBig!=='function') return; var nx=magLi.nextElementSibling, top=parseFloat(getComputedStyle(magLi).top)||76, r=magLi.getBoundingClientRect(), H=r.height;
-      if(!nx) return; var nr=nx.getBoundingClientRect(), gap=nr.top-r.bottom, t=1-(nr.top-top)/(H+Math.max(gap,0)+1);
-      var st=(r.top>top+4)?0:(t<.12?0:(t<.7?1:2)); if(st===magState) return; magState=st;
+      if(!nx) return; var nr=nx.getBoundingClientRect(), t=1-(nr.top-top)/(H+innerHeight*1.1);
+      var st=(r.top>top+4)?0:(t<.06?0:1); if(st===magState) return; magState=st;
       if(st===1){ jBig(true); } else { jBig(false); jn.dataset.open=st===0?'0':'0'; jn.classList.remove('para'); } }
     addEventListener('scroll',function(){ requestAnimationFrame(magUpd); },{passive:true});
     function big(srcs,alts){ var d=document.createElement('dialog'); d.className='rv-big'; srcs.forEach(function(s,i){ var im=new Image(); im.src=s; im.alt=alts[i]||''; if(srcs.length>1) im.style.setProperty('--mw',(92/srcs.length)+'vw'); d.appendChild(im); }); document.body.appendChild(d); d.addEventListener('click',function(){ d.close(); }); d.addEventListener('close',function(){ d.remove(); }); d.showModal(); }
@@ -1149,14 +1165,23 @@ img.sk-in{animation:sk-in .45s ease-out}
         var c=i%cols, r=Math.floor(i/cols), tx=X0+W*(.06+c*.235)+ (Math.random()-.5)*W*.05, ty=H*(.06+r*.47)+(Math.random()-.5)*H*.05, rot=(Math.random()-.5)*34;
         b.style.left='0px'; b.style.top='0px'; b.style.transform='translate('+(cx-w/2)+'px,'+(cy-w/2)+'px) rotate(0deg) scale(.4)'; b.style.opacity='0';
         b.dataset.t='translate('+tx+'px,'+ty+'px) rotate('+rot+'deg)'; b.style.transitionDelay=(i*60)+'ms';
-        b.addEventListener('click',function(){ big([im.src],[im.alt]); }); tbl.appendChild(b); });
+        b.addEventListener('click',function(){ fDetail(im); }); tbl.appendChild(b); });
       fcard.appendChild(tbl); requestAnimationFrame(function(){ requestAnimationFrame(function(){ tbl.querySelectorAll('.tb-i').forEach(function(b){ b.style.transform=b.dataset.t; b.style.opacity='1'; }); tbl.classList.add('on'); }); }); }
+    var FTX={face:['Étiquette de face','L’originale est un ovale très chargé, typo bleue sur rose pâle. Ma refonte garde le nom et le chien, mais les pose dans un bandeau droit, plus lisible en rayon, sur un motif qui annonce le parfum.'],
+      dos:['Contre-étiquette','Ingrédients, code-barres et 75 cl : l’info obligatoire reprend la même typo à empattements et le motif du parfum, pour que le dos reste aussi soigné que la face.'],
+      collerette:['Collerette','Elle entoure le col comme un collier. Le médaillon du chien revient au centre, entre des fleurs pour Rose Lemonade et des citrons pour Victorian Lemonade.'],
+      capsule:['Capsule Ø 31','Le médaillon seul signe le bouchon : le chien de la marque redessiné au trait, dans un rond aux couleurs du parfum.']};
+    function fDetail(im){ var key=(im.src.match(/-(face|dos|collerette|capsule)\./)||[])[1]||'face', t=FTX[key], fl=/victorian/.test(im.src)?'Victorian Lemonade':'Rose Lemonade';
+      var d=document.createElement('dialog'); d.className='fz'; var cmp=key==='face';
+      d.innerHTML='<button type="button" class="fz-x">Fermer ✕</button><div class="fz-in'+(cmp?' cmp':'')+'">'+(cmp?'<figure><img src="img/recents/fenti/original.webp" alt="Étiquette Fentimans d’origine"><figcaption>Avant · l’étiquette d’origine</figcaption></figure>':'')+'<figure><img class="'+(key==='capsule'?'rond':'')+'" alt=""><figcaption>'+(cmp?'Après · ma refonte':fl)+'</figcaption></figure><aside><span>'+fl+'</span><h4>'+t[0]+'</h4><p>'+t[1]+'</p></aside></div>';
+      d.querySelectorAll('figure img')[cmp?1:0].src=im.src; d.querySelectorAll('figure img')[cmp?1:0].alt=im.alt;
+      d.querySelector('.fz-x').addEventListener('click',function(){ d.close(); }); d.addEventListener('click',function(e){ if(e.target===d) d.close(); }); d.addEventListener('close',function(){ d.remove(); }); document.body.appendChild(d); d.showModal(); }
     function gather(){ if(!tbl) return; var t=tbl; tbl=null; var R0=fcard.getBoundingClientRect(), V=fs.getBoundingClientRect(), cx=V.left-R0.left+V.width/2, cy=V.top-R0.top+V.height/2;
       t.querySelectorAll('.tb-i').forEach(function(b,i){ b.style.transitionDelay=(i*40)+'ms'; b.style.transform='translate('+(cx-b.offsetWidth/2)+'px,'+(cy-b.offsetHeight/2)+'px) scale(.3)'; b.style.opacity='0'; }); t.classList.remove('on'); fcard.classList.remove('spread'); setTimeout(function(){ t.remove(); },900); }
     // magazine : le journal s'ouvre en grand dans la page
     var jcard=jn.closest('.rc-in'), jx=document.createElement('button'); jx.type='button'; jx.className='jn-x'; jx.textContent='Réduire'; jn.appendChild(jx);
     var jp=document.createElement('aside'); jp.className='jn-para'; jp.innerHTML='<span>Dazed Wall Paper · GTA VI</span><p>Une affiche-journal en diptyque : la une et son visuel, collés en damier sur le mur. Titres en Anton et Archivo Black, texte en Source Serif, aplats rose et jaune.</p>'; jn.appendChild(jp);
-    function jBig(on){ jcard.classList.toggle('wide',on); jn.dataset.open='1'; jn.classList.remove('para'); jh.textContent=on?'Cliquer pour lire':'Cliquer pour replier'; }
+    function jBig(on){ jcard.classList.toggle('wide',on); jn.dataset.open='1'; jn.classList.remove('para'); jh.innerHTML=on?'<b>Dazed Wall Paper · GTA VI</b> — affiche-journal en diptyque. Clique pour les détails.':'Cliquer pour replier'; }
     jx.addEventListener('click',function(e){ e.stopPropagation(); jBig(false); });
     jn.querySelector('.jn-st').addEventListener('click',function(e){ if(jcard.classList.contains('wide')){ e.stopImmediatePropagation(); jn.classList.toggle('para'); } },true);
     var acts=[function(){ scatter(); }];
