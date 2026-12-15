@@ -611,8 +611,27 @@ section{scroll-margin-top:0}
   }
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}body,.top,body::before{transition:none}}
+/* pré-loader : le logo se remplit au centre à chaque ouverture */
+.pl{position:fixed;inset:0;z-index:9999;display:grid;place-items:center;background:var(--t1);transition:opacity .5s ease,visibility .5s}
+.pl.out{opacity:0;visibility:hidden}
+.pl-logo{position:relative;width:clamp(72px,14vw,120px);aspect-ratio:337/512;animation:pl-float 1.6s ease-in-out infinite}
+.pl-logo i{position:absolute;inset:0;-webkit-mask:url(img/logo-mark.png) center/contain no-repeat;mask:url(img/logo-mark.png) center/contain no-repeat}
+.pl-logo .pl-bg{background:var(--accent);opacity:.4}
+.pl-logo .pl-fill{background:var(--t1-fg);clip-path:inset(calc(100% - var(--p,0%)) 0 0 0);transition:clip-path .35s ease}
+.pl.out .pl-logo{transform:scale(1.18);transition:transform .5s ease}
+@keyframes pl-float{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){.pl-logo{animation:none}.pl-logo .pl-fill{transition:none}}
 </style>
 
+<div class="pl" id="pl" role="status" aria-label="Chargement du site"><div class="pl-logo" aria-hidden="true"><i class="pl-bg"></i><i class="pl-fill"></i></div></div>
+<script>(function(){ var pl=document.getElementById('pl'), f=pl.querySelector('.pl-fill'), t0=Date.now(), p=0, done=false;
+  document.documentElement.style.overflow='hidden';
+  function set(v){ p=Math.max(p,v); f.style.setProperty('--p',p+'%'); }
+  var tick=setInterval(function(){ if(!done) set(Math.min(90,p+(90-p)*.12)); },120);
+  function end(){ if(done) return; done=true; clearInterval(tick); set(100);
+    setTimeout(function(){ pl.classList.add('out'); document.documentElement.style.overflow=''; setTimeout(function(){ pl.remove(); },600); },Math.max(350,1100-(Date.now()-t0))); }
+  if(document.readyState==='complete') end(); else addEventListener('load',end);
+  setTimeout(end,7000); })();</script>
 <header class="top">
   <div class="wrap">
     <nav class="pills" aria-label="Sections"><a href="#projets">Projets</a><a href="#affiches">Affiches</a><a href="#apropos">À propos</a></nav>
