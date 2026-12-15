@@ -403,11 +403,11 @@ section{scroll-margin-top:0}
 .r-body{background:var(--bg);padding-bottom:clamp(60px,10vh,140px)}
 .rc-list{list-style:none;margin:0;padding:0;display:grid;gap:clamp(120px,22vh,240px)}
 .rc{position:sticky;top:calc(76px + var(--k) * 14px);height:min(88vh,860px);z-index:calc(1 + var(--k))}
-.rc-in{height:100%;display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.38fr);transform-origin:30% 100%;will-change:transform;box-shadow:0 40px 60px -40px rgba(0,0,0,.6)}
-.rc-txt{background:#EFE6D8;color:#2B1810;display:grid;align-content:center;gap:14px;padding:clamp(22px,4vw,60px)}
+.rc-in{height:100%;display:grid;grid-template-columns:minmax(0,.46fr) minmax(0,1.54fr);transform-origin:30% 100%;will-change:transform;box-shadow:0 40px 60px -40px rgba(0,0,0,.6)}
+.rc-txt{background:#EFE6D8;color:#2B1810;display:grid;align-content:end;gap:10px;padding:clamp(18px,2.4vw,36px)}
 .rc-k{font-size:.75rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;opacity:.6}
-.rc-txt h3{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(2rem,3.6vw,3.6rem);letter-spacing:-.045em;line-height:.92}
-.rc-txt p{margin:0;max-width:34ch;font-size:clamp(.88rem,1vw,1rem);font-weight:500;opacity:.85;line-height:1.35}
+.rc-txt h3{margin:0;font-family:var(--f-display);font-weight:800;font-size:clamp(1.5rem,2.4vw,2.5rem);letter-spacing:-.045em;line-height:.92}
+.rc-txt p{margin:0;max-width:30ch;font-size:clamp(.8rem,.9vw,.9rem);font-weight:500;opacity:.7;line-height:1.35}
 .rc-tools{font-size:.85rem;opacity:.6}
 .rc-vis{position:relative;background:#3E2216;color:#EFE6D8;display:grid;place-items:center;overflow:hidden;padding:clamp(16px,2vw,28px)}
 .rc-flip .rc-txt{order:2}.rc-flip .rc-vis{background:#47375A}
@@ -415,7 +415,7 @@ section{scroll-margin-top:0}
 .nv:disabled{opacity:.3;cursor:default}
 .hint{border:0;background:none;color:inherit;font:600 .72rem var(--f-body);letter-spacing:.12em;text-transform:uppercase;opacity:.6;cursor:pointer}
 /* bouton à tirer */
-.drg{position:relative;justify-self:start;width:min(100%,290px);height:52px;margin-top:6px;border-radius:999px;background:rgba(184,156,228,.3);box-shadow:inset 0 0 0 1px rgba(43,24,16,.2);touch-action:none;user-select:none;outline:none}
+.drg{position:relative;justify-self:start;width:min(100%,260px);height:52px;margin-top:6px;border-radius:999px;background:rgba(184,156,228,.3);box-shadow:inset 0 0 0 1px rgba(43,24,16,.2);touch-action:none;user-select:none;outline:none}
 .drg:focus-visible{box-shadow:inset 0 0 0 2px #2B1810}
 .drg-l{position:absolute;inset:0;display:grid;place-items:center;padding-left:40px;font:700 .9rem var(--f-body);color:#2B1810;opacity:calc(1 - var(--p,0) * 1.4)}
 .drg-k{position:absolute;left:6px;top:6px;width:40px;height:40px;border-radius:50%;background:#3E2216;color:#EFE6D8;display:grid;place-items:center;font-weight:800;cursor:grab;transform:translateX(calc(var(--p,0) * (min(100cqw,290px) - 52px)));transform:translateX(var(--x,0px));transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
@@ -428,7 +428,7 @@ section{scroll-margin-top:0}
 .chv-ui,.bk-ui,.fs-ui{display:flex;gap:14px;align-items:center;justify-content:center}
 .chv-n,.bk-n,.fs-n{min-width:9ch;text-align:center;font-weight:700;font-size:.85rem}
 .chv-list{display:flex;flex-wrap:wrap;gap:8px}
-.chv-b{border:1px solid rgba(43,24,16,.25);background:none;border-radius:999px;padding:7px 14px;font:700 .82rem var(--f-body);color:#2B1810;cursor:pointer}
+.chv-b{border:1px solid rgba(43,24,16,.25);background:none;border-radius:999px;padding:5px 10px;font:700 .72rem var(--f-body);color:#2B1810;cursor:pointer}
 .chv-b em{font-style:normal;font-weight:500;opacity:.65}
 .chv-b[aria-current="true"]{background:#3E2216;color:#EFE6D8;border-color:#3E2216}
 /* journal */
@@ -506,19 +506,20 @@ section{scroll-margin-top:0}
 .lw-g,.lw-ch{position:absolute;inset:0;transition:opacity .5s,transform .7s cubic-bezier(.3,.1,.2,1)}
 .lw[data-v="wall"] .lw-ch{opacity:0;pointer-events:none;transform:scale(.94)}
 .lw[data-v="ch"] .lw-g{opacity:0;pointer-events:none;transform:scale(1.06)}
-.lw-g{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:1fr 1fr;gap:clamp(10px,1.4vw,18px)}
+.lw-g{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:1fr 1fr;gap:clamp(10px,1.4vw,18px)}
 .lw-t{all:unset;box-sizing:border-box;cursor:pointer;background:#EFE6D8;border-radius:16px;display:grid;grid-template-rows:1fr auto;padding:clamp(16px,2.2vw,30px);position:relative;overflow:hidden;animation:lwIn .8s cubic-bezier(.3,1.2,.5,1) both;animation-delay:calc(var(--i)*120ms);transition:transform .4s,box-shadow .4s}
-.lw-wide{grid-column:1/-1}
+.lw-wide{grid-column:span 2}
 .lw-t:hover,.lw-t:focus-visible{transform:translateY(-4px);box-shadow:0 22px 34px -22px rgba(0,0,0,.8)}
 .lw-logos{display:flex;align-items:center;justify-content:center;gap:clamp(18px,4vw,60px);min-height:0}
-.lw-logos img{max-width:62%;max-height:72%;width:auto;height:auto;transition:transform .5s}
-.lw-wide .lw-l1{max-width:52%}.lw-wide .lw-l2{max-width:20%;max-height:70%}
+.lw-logos img{max-width:66%;max-height:78%;width:auto;height:auto;transition:transform .5s}
+.lw-t:not(.lw-wide) .lw-logos img{max-width:72%}
 .lw-t:hover .lw-logos img{transform:scale(1.05)}
 .lw-n{display:flex;justify-content:space-between;align-items:baseline;color:#1B140F;font:800 .95rem var(--f-display);letter-spacing:-.01em}
 .lw-n em{font:600 .72rem var(--f-body);font-style:normal;letter-spacing:.08em;text-transform:uppercase;opacity:.55}
 .lw-n::after{content:"→";font-weight:700;transition:transform .3s}.lw-t:hover .lw-n::after{transform:translateX(4px)}
 @keyframes lwIn{from{opacity:0;transform:translateY(30px) scale(.94)}}
 .lw-ch{display:grid}
+@media (max-width:767px){.lw-g{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,1fr)}.lw-n em{display:none}.lw-t{padding:12px}}
 .lw-ch .chv{height:100%}
 .lw-back{position:absolute;left:0;top:0;z-index:3;border:0;border-radius:999px;background:#EFE6D8;color:#2B1810;font:700 .8rem var(--f-body);padding:8px 14px;cursor:pointer}
 /* planche Fentimans */
@@ -1110,12 +1111,8 @@ img.sk-in{animation:sk-in .45s ease-out}
       </div>
     </div>
     <div class="r-body" data-tone="1"><ol class="rc-list wrap"><li class="rc" style="--k:0"><div class="rc-in">
-          <div class="rc-txt"><span class="rc-k">01 · Logos & chartes</span><h3>Logos</h3><p>Les logos en noir, en vitrine. Clique sur un logo pour ouvrir sa planche de charte.</p><div class="chv-list"><button type="button" class="chv-b" data-i="0">Umami <em>Logotype</em></button><button type="button" class="chv-b" data-i="1">Umami <em>Monogramme</em></button><button type="button" class="chv-b" data-i="2">Aurore <em>Logotype</em></button><button type="button" class="chv-b" data-i="3">Fentimans <em>Refonte</em></button></div><span class="rc-tools">Illustrator · Photoshop</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour les planches</span><span class="drg-k" aria-hidden="true">→</span></div></div>
-          <div class="rc-vis"><div class="lw" data-v="wall"><div class="lw-g">
-            <button type="button" class="lw-t lw-wide" data-i="0" style="--i:0"><span class="lw-logos"><img src="img/recents/logos/umami.png" alt="Logo Umami" class="lw-l1"><img src="img/recents/logos/umami-mono.png" alt="Monogramme Umami" class="lw-l2"></span><span class="lw-n">Umami <em>2 planches</em></span></button>
-            <button type="button" class="lw-t" data-i="2" style="--i:1"><span class="lw-logos"><img src="img/recents/logos/aurore.png" alt="Logo Aurore"></span><span class="lw-n">Aurore <em>1 planche</em></span></button>
-            <button type="button" class="lw-t" data-i="3" style="--i:2"><span class="lw-logos"><img src="img/recents/logos/fentimans.png" alt="Logo Fentimans"></span><span class="lw-n">Fentimans <em>1 planche</em></span></button>
-          </div><div class="lw-ch"><div class="chv" tabindex="0" aria-roledescription="carrousel" aria-label="Chartes graphiques"><div class="chv-t"><img class="chv-s" src="img/recents/chartes/umami-logo.webp" alt="Charte graphique Umami, Logotype" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/umami-mono.webp" alt="Charte graphique Umami, Monogramme" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/aurore.webp" alt="Charte graphique Aurore, Logotype" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/fentimans.webp" alt="Charte graphique Fentimans, Refonte" loading="lazy" draggable="false"></div><div class="chv-ui"><button type="button" class="nv" data-d="-1" aria-label="Charte précédente">‹</button><span class="chv-n">1 / 4</span><button type="button" class="nv" data-d="1" aria-label="Charte suivante">›</button></div></div><button type="button" class="lw-back">← Tous les logos</button></div></div></div></div></li><li class="rc" style="--k:1"><div class="rc-in rc-flip">
+          <div class="rc-txt"><span class="rc-k">01 · Logos & chartes</span><h3>Logos</h3><p>Clique sur un logo pour ouvrir sa planche de charte.</p><div class="chv-list"><button type="button" class="chv-b" data-i="0">Umami <em>Logotype</em></button><button type="button" class="chv-b" data-i="1">Umami <em>Monogramme</em></button><button type="button" class="chv-b" data-i="2">Aurore <em>Logotype</em></button><button type="button" class="chv-b" data-i="3">Fentimans <em>Refonte</em></button><button type="button" class="chv-b" data-i="4">Sakura <em>Refonte</em></button><button type="button" class="chv-b" data-i="5">Erwan N’sika <em>Rebranding</em></button></div><span class="rc-tools">Illustrator · Photoshop</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour les planches</span><span class="drg-k" aria-hidden="true">→</span></div></div>
+          <div class="rc-vis"><div class="lw" data-v="wall"><div class="lw-g"><button type="button" class="lw-t lw-wide" data-i="5" style="--i:0"><span class="lw-logos"><img src="img/recents/logos/erwan.png" alt="Logo Erwan N’sika"></span><span class="lw-n">Erwan N’sika <em>Rebranding</em></span></button><button type="button" class="lw-t" data-i="1" style="--i:1"><span class="lw-logos"><img src="img/recents/logos/umami-mono.png" alt="Logo Umami"></span><span class="lw-n">Umami <em>Hanko</em></span></button><button type="button" class="lw-t" data-i="2" style="--i:2"><span class="lw-logos"><img src="img/recents/logos/aurore.png" alt="Logo Aurore"></span><span class="lw-n">Aurore <em>Logotype</em></span></button><button type="button" class="lw-t" data-i="3" style="--i:3"><span class="lw-logos"><img src="img/recents/logos/fentimans.png" alt="Logo Fentimans"></span><span class="lw-n">Fentimans <em>Refonte</em></span></button><button type="button" class="lw-t" data-i="4" style="--i:4"><span class="lw-logos"><img src="img/recents/logos/sakura.png" alt="Logo Sakura"></span><span class="lw-n">Sakura <em>Refonte premium</em></span></button></div><div class="lw-ch"><div class="chv" tabindex="0" aria-roledescription="carrousel" aria-label="Chartes graphiques"><div class="chv-t"><img class="chv-s" src="img/recents/chartes/umami-logo.webp" alt="Charte graphique Umami, Logotype" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/umami-mono.webp" alt="Charte graphique Umami, Monogramme" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/aurore.webp" alt="Charte graphique Aurore, Logotype" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/fentimans.webp" alt="Charte graphique Fentimans, Refonte" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/sakura.webp" alt="Charte graphique Sakura, Refonte premium" loading="lazy" draggable="false"><img class="chv-s" src="img/recents/chartes/erwan.webp" alt="Charte graphique Erwan N’sika, Rebranding" loading="lazy" draggable="false"></div><div class="chv-ui"><button type="button" class="nv" data-d="-1" aria-label="Charte précédente">‹</button><span class="chv-n">1 / 6</span><button type="button" class="nv" data-d="1" aria-label="Charte suivante">›</button></div></div><button type="button" class="lw-back">← Tous les logos</button></div></div></div></div></li><li class="rc" style="--k:1"><div class="rc-in rc-flip">
           <div class="rc-txt"><span class="rc-k">02 · Affiche</span><h3>Magazine mural</h3><p>Affiche-journal pour Dazed Wall Paper : la une sur GTA VI et son visuel, imprimés comme un vrai journal plié. Clique pour le déplier.</p><span class="rc-tools">InDesign · Photoshop</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour agrandir</span><span class="drg-k" aria-hidden="true">→</span></div></div>
           <div class="rc-vis"><div class="jn" data-open="0"><div class="jn-st"><div class="jn-p jn-1"><img src="img/recents/journal-1.webp" alt="Une du journal Dazed Wall Paper sur GTA VI" draggable="false"><i></i></div><div class="jn-p jn-2"><span class="jn-back"><i></i></span><img src="img/recents/journal-2.webp" alt="Visuel GTA VI, page de droite" draggable="false"><i></i></div></div><button type="button" class="hint">Cliquer pour déplier</button></div></div></div></li><li class="rc" style="--k:2"><div class="rc-in">
           <div class="rc-txt"><span class="rc-k">03 · Édition</span><h3>Mémoire noir</h3><p>Livret A6 de 28 pages : 24 photographies en quatre temps, de l’album de famille à ce qui reste. Clique pour l’ouvrir et tourner les pages.</p><span class="rc-tools">InDesign</span><div class="drg" role="button" tabindex="0" aria-label="Faire glisser vers la droite pour agrandir"><span class="drg-l">Glisser pour agrandir</span><span class="drg-k" aria-hidden="true">→</span></div></div>
