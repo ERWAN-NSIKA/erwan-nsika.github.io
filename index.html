@@ -1960,7 +1960,7 @@ img.sk-in{animation:sk-in .45s ease-out}
   function pick(e){ var r=cv.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top;
     for(var i=birds.length-1;i>=0;i--){ var q=birds[i].box; if(q&&px>=q[0]&&px<=q[2]&&py>=q[1]&&py<=q[3]) return birds[i]; } return null; }
   function onCat(e){ if(hidden||!catRect) return false; var r=cv.getBoundingClientRect(), px=e.clientX-r.left, py=e.clientY-r.top; return px>=catRect[0]&&px<=catRect[0]+catRect[2]&&py>=catRect[1]&&py<=catRect[1]+catRect[3]; }
-  cv.addEventListener('pointermove',function(e){ hover=pick(e); var oc=!hover&&onCat(e); hovT=oc?1:0; cv.style.cursor=(hover||oc)?'pointer':''; });
+  cv.addEventListener('pointermove',function(e){ var ph=hover; hover=pick(e); if(hover&&hover!==ph) document.dispatchEvent(new CustomEvent('oiseau-survol')); var oc=!hover&&onCat(e); hovT=oc?1:0; cv.style.cursor=(hover||oc)?'pointer':''; });
   cv.addEventListener('pointerleave',function(){ hover=null; hovT=0; cv.style.cursor=''; });
   cv.addEventListener('pointerdown',function(e){ if(!pick(e)&&onCat(e)) pop=1; });
   cv.addEventListener('click',function(e){ var b=pick(e); if(!b){ if(onCat(e)&&hit) hit.click(); return; } var el=document.querySelector(b.tab.h); if(!el) return; if(window.irisGo) irisGo(el); else el.scrollIntoView({behavior:reduce?'auto':'smooth'}); });
@@ -3578,7 +3578,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   try{ on=localStorage.getItem('felixSon')!=='0'; }catch(e){}
   function load(n){ return fetch('img/sons/'+n+'.mp3').then(function(r){ return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,ko){ ctx.decodeAudioData(b,ok,ko); }); }).then(function(d){ buf[n]=d; return d; }).catch(function(){}); }
   function init(){ if(ctx){ if(ctx.state==='suspended') ctx.resume(); return; } ctx=new AC();
-    ['ui-carte-survol-0','ui-carte-clic-0','ui-lampe-0'].forEach(load); load('musique-accueil').then(music); }
+    ['ui-carte-survol-0','ui-carte-clic-0','ui-lampe-0','ui-oiseau-0','ui-oiseau-1','ui-oiseau-2'].forEach(load); load('musique-accueil').then(music); }
   var last={};
   function play(n,vol,dur,rate){ if(!ctx||!on||!buf[n]) return; var t=ctx.currentTime; if(last[n]&&t-last[n]<.06) return; last[n]=t;
     var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf[n]; s.playbackRate.value=(rate||1)*(1+(Math.random()-.5)*.08); g.gain.value=vol;
@@ -3593,6 +3593,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   document.addEventListener('pointerover',function(e){ var c=e.target.closest&&e.target.closest(CARD); if(!c||c.contains(e.relatedTarget)) return; play('ui-carte-survol-0',.5); });
   document.addEventListener('click',function(e){ var c=e.target.closest&&e.target.closest(CARD+',.lx-draw,.lx-flip'); if(c) play('ui-carte-clic-0',.45);
     if(e.target.closest&&e.target.closest('#theme-btn')) play('ui-lampe-0',.55); },true);
+  document.addEventListener('oiseau-survol',function(){ play('ui-oiseau-'+(Math.random()*3|0),.3,0,.95); });
   // bouton discret pour couper le son
   var b=document.createElement('button'); b.type='button'; b.className='snd-t';
   function lab(){ b.setAttribute('aria-pressed',on?'false':'true'); b.setAttribute('aria-label',on?'Couper le son':'Activer le son'); b.title=on?'Couper le son':'Activer le son';
