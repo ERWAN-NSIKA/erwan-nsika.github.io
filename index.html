@@ -3594,7 +3594,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     var tb=e.target.closest&&e.target.closest('#theme-btn'); if(tb) setTimeout(function(){ var nuit=tb.getAttribute('aria-pressed')==='true'; nuit?play('ui-lampe-off-0',.55):play('ui-lampe-0',.55); },0); },true);
   // Félix qui court sur l'accueil : un pas à chaque appui, un souffle (inspire / expire) qui suit les foulées
   var sfN=0, heroV=true, hc=document.getElementById('scene'); if(hc&&'IntersectionObserver' in window) new IntersectionObserver(function(es){ heroV=es[0].isIntersecting; }).observe(hc);
-  document.addEventListener('felix-pas',function(e){ if(!heroV||inScene()||document.hidden) return; play('pas-terre-'+(e.detail*2+(Math.random()*2|0)),.3,0,1.18); var w=sfN++%4; play('souffle-'+w,w%2?.16:.12); });
+  document.addEventListener('felix-pas',function(e){ if(!heroV||inScene()||document.hidden) return; play('pas-terre-'+(e.detail*2+(Math.random()*2|0)),.2,0,1.18); var w=sfN++%4; play('souffle-'+w,w%2?.16:.12); });
   document.addEventListener('oiseau-survol',function(){ play('ui-oiseau-'+(Math.random()*3|0),.3,0,.95); });
   // bouton discret pour couper le son
   var b=document.createElement('button'); b.type='button'; b.className='snd-t';
