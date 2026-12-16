@@ -3589,7 +3589,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   try{ on=localStorage.getItem('felixSon')!=='0'; }catch(e){}
   function load(n){ return fetch('img/sons/'+n+'.mp3').then(function(r){ return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,ko){ ctx.decodeAudioData(b,ok,ko); }); }).then(function(d){ buf[n]=d; return d; }).catch(function(){}); }
   function init(){ if(ctx){ if(ctx.state==='suspended') ctx.resume(); return; } ctx=new AC(); mst=ctx.createGain(); mst.gain.value=vol; mst.connect(ctx.destination);
-    ['ui-carte-survol-0','ui-carte-clic-0','ui-lampe-0','ui-lampe-off-0','ui-oiseau-0','ui-oiseau-1','ui-oiseau-2','pas-terre-0','pas-terre-1','pas-terre-2','pas-terre-3','souffle-0','souffle-1','souffle-2','souffle-3','ui-roulement-0','ui-roulement-fin-0','ui-tadaam-0','ui-portail-0','ui-portail-1','ui-menu-0','ui-survol-0'].forEach(load); load('musique-accueil').then(music); }
+    ['ui-carte-survol-0','ui-carte-clic-0','ui-lampe-0','ui-lampe-off-0','ui-oiseau-0','ui-oiseau-1','ui-oiseau-2','pas-botte-0','pas-botte-1','pas-botte-2','pas-botte-3','souffle-0','souffle-1','souffle-2','souffle-3','ui-roulement-0','ui-roulement-fin-0','ui-tadaam-0','ui-portail-0','ui-portail-1','ui-menu-0','ui-survol-0'].forEach(load); load('musique-accueil').then(music); }
   var last={};
   function play(n,vol,dur,rate){ if(!ctx||!on||!buf[n]) return; var t=ctx.currentTime; if(last[n]&&t-last[n]<.06) return; last[n]=t;
     var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf[n]; s.playbackRate.value=(rate||1)*(1+(Math.random()-.5)*.08); g.gain.value=vol;
@@ -3608,7 +3608,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     var tb=e.target.closest&&e.target.closest('#theme-btn'); if(tb) setTimeout(function(){ var nuit=tb.getAttribute('aria-pressed')==='true'; nuit?play('ui-lampe-off-0',.55):play('ui-lampe-0',.55); },0); },true);
   // Félix qui court sur l'accueil : un pas à chaque appui, un souffle (inspire / expire) qui suit les foulées
   var sfN=0; function heroOn(){ return scrollY<innerHeight*.6; }
-  document.addEventListener('felix-pas',function(e){ var mn=document.getElementById('menu'); if(!heroOn()||inScene()||(mn&&mn.open)||document.hidden) return; play('pas-terre-'+(e.detail*2+(Math.random()*2|0)),.12,0,1.18); var w=sfN++%4; play('souffle-'+w,w%2?.16:.12); });
+  document.addEventListener('felix-pas',function(e){ var mn=document.getElementById('menu'); if(!heroOn()||inScene()||(mn&&mn.open)||document.hidden) return; play('pas-botte-'+(e.detail*2+(Math.random()*2|0)),.14,0,1); var w=sfN++%4; play('souffle-'+w,w%2?.16:.12); });
   // roulement de tambour pendant le mélange, coup final quand la carte sort
   var roll=null;
   document.addEventListener('deck-melange',function(){ init(); if(!ctx||!on||!buf['ui-roulement-0']) return; var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf['ui-roulement-0']; g.gain.value=.5; s.connect(g); g.connect(mst); s.start(); roll={s:s,g:g}; });
