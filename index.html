@@ -1253,6 +1253,8 @@ img.sk-in{animation:sk-in .45s ease-out}
 @keyframes dkR{40%{transform:translateX(62%) rotate(10deg)}}
 .map-inv-wrap.opening .inv-c{animation:invDeal .6s cubic-bezier(.2,1.1,.35,1) both!important}
 @keyframes invDeal{from{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rr,0deg)) scale(.7)}25%{opacity:1}}
+.snd-t{position:fixed;left:14px;bottom:14px;z-index:900;width:38px;height:38px;border-radius:50%;border:0;display:grid;place-items:center;background:rgba(43,24,16,.55);color:#F2EDF7;cursor:pointer;opacity:.55;transition:opacity .2s;backdrop-filter:blur(4px)}
+.snd-t:hover,.snd-t:focus-visible{opacity:1}
 </style>
 
 <div class="pl" id="pl" role="status" aria-label="Chargement du site"><div class="pl-logo" aria-hidden="true"><i class="pl-bg"></i><i class="pl-fill"></i></div></div>
@@ -2759,7 +2761,8 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     F.hop={s:performance.now(),dur:560}; F.skSw={at:performance.now()+560*.42,on:on}; sfx('voix-effort',{vol:.28,i:2,cd:1}); }
   function skStep(){ if(F.skSw&&performance.now()>=F.skSw.at){ F.skate=F.skSw.on; F.skSw=null; F.pf=0; skLabel(); puff(F.x,F.y-40); skPop(); if(!F.skate){ F.vx*=.3; F.vy*=.3; F.loco='idle'; F.lt=0; } } }
   function footstep(run){ var gr=groundAt(F.x,F.y); F.ground=gr.k;
-    sfx(gr.k==='herbe'?'pas-herbe':gr.k==='bois'?'pas-bois':'pas-terre',{vol:run?.5:.34,rate:gr.k==='sable'?.82:(run?1.08:1)});
+    sfx('pas-felix',{vol:run?.55:.4,rate:gr.k==='sable'?.85:(run?1.08:1),vary:.05});
+    if(gr.k==='herbe'||gr.k==='bois') sfx(gr.k==='herbe'?'pas-herbe':'pas-bois',{vol:run?.22:.15,rate:run?1.08:1});
   }
   /* Herbe : les brins s'écartent à chaque pas, et quelques brins passent devant les pattes de Félix */
   var blades=[];
@@ -3370,7 +3373,8 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     F.rampCD=Math.max(0,(F.rampCD||0)-dt);
     if(F.skate&&F.moving&&!F.hop&&!F.skSw&&F.rampCD<=0&&sp>V_SKATE*.5){ for(var ri2=0;ri2<RAMPS.length;ri2++){ var rp=RAMPS[ri2]; if(F.x>rp[0]&&F.x<rp[2]&&F.y>rp[1]&&F.y<rp[3]){ F.hop={s:performance.now(),dur:rp[4]}; F.rampCD=1.1; skPop(); sfx('voix-joie',{vol:.25,i:2,cd:3}); break; } } }
     F.dcT=(F.dcT||0)+dt; if(F.moving){ setDir(Math.atan2(F.vy,F.vx)); F.t+=dt; F.it=0;
-      stepAcc+=moved; if(!F.skate&&stepAcc>(F.loco==='run'?58:42)){ stepAcc=0; addPrint(Math.atan2(F.y-oy,F.x-ox)); footstep(F.loco==='run'); } } else { F.t=0; F.it=(F.it||0)+dt; }
+      var pp=F.ppf==null?F.pf:F.ppf, pf=F.pf||0; F.ppf=pf;
+      if(!F.skate&&(F.loco==='walk'||F.loco==='run')&&((pp<.5&&pf>=.5)||pf<pp)){ addPrint(Math.atan2(F.y-oy,F.x-ox)); footstep(F.loco==='run'); } } else { F.t=0; F.it=(F.it||0)+dt; F.ppf=null; }
     // entrée dans un bâtiment : Félix franchit le seuil en s'effaçant, la porte se referme, puis on passe au site
     if(F.entering){ var en=F.entering; F.vx=0; F.vy=0; F.dir='up';
       // 1) Félix attend sur le seuil que la porte soit grande ouverte
@@ -3568,4 +3572,32 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
 </script>
 
 
+<script>(function(){ /* sons du site : cartes, lampe du CV, musique d'accueil très douce */
+  var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return;
+  var ctx=null, buf={}, on=true, mus=null, musG=null, MUSV=.035;
+  try{ on=localStorage.getItem('felixSon')!=='0'; }catch(e){}
+  function load(n){ return fetch('img/sons/'+n+'.mp3').then(function(r){ return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,ko){ ctx.decodeAudioData(b,ok,ko); }); }).then(function(d){ buf[n]=d; return d; }).catch(function(){}); }
+  function init(){ if(ctx){ if(ctx.state==='suspended') ctx.resume(); return; } ctx=new AC();
+    ['ui-carte-survol-0','ui-carte-clic-0','ui-lampe-0'].forEach(load); load('musique-accueil').then(music); }
+  var last={};
+  function play(n,vol,dur,rate){ if(!ctx||!on||!buf[n]) return; var t=ctx.currentTime; if(last[n]&&t-last[n]<.06) return; last[n]=t;
+    var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf[n]; s.playbackRate.value=(rate||1)*(1+(Math.random()-.5)*.08); g.gain.value=vol;
+    if(dur){ g.gain.setValueAtTime(vol,t+dur-.05); g.gain.linearRampToValueAtTime(0,t+dur); } s.connect(g); g.connect(ctx.destination); s.start(t,0,dur||undefined); }
+  function inScene(){ var m=document.getElementById('map-scene'), c=document.getElementById('cv-scene'); return (m&&!m.hidden)||(c&&!c.hidden&&c.offsetParent!==null); }
+  function music(){ if(!buf['musique-accueil']||mus) return; mus=ctx.createBufferSource(); mus.buffer=buf['musique-accueil']; mus.loop=true; musG=ctx.createGain(); musG.gain.value=0; mus.connect(musG); musG.connect(ctx.destination); mus.start(); musLvl(); }
+  function musLvl(){ if(!musG) return; var v=(on&&!inScene()&&!document.hidden)?MUSV:0; musG.gain.cancelScheduledValues(ctx.currentTime); musG.gain.setTargetAtTime(v,ctx.currentTime,.8); }
+  setInterval(function(){ musLvl(); b.hidden=inScene(); },1200); document.addEventListener('visibilitychange',musLvl);
+  ['pointerdown','keydown','touchstart'].forEach(function(ev){ addEventListener(ev,init,{capture:true,passive:true}); });
+  // cartes : survol et clic (deck des logos, inventaire de la map)
+  var CARD='.lx-fc,.inv-c:not(:disabled),.lx-it';
+  document.addEventListener('pointerover',function(e){ var c=e.target.closest&&e.target.closest(CARD); if(!c||c.contains(e.relatedTarget)) return; play('ui-carte-survol-0',.5); });
+  document.addEventListener('click',function(e){ var c=e.target.closest&&e.target.closest(CARD+',.lx-draw,.lx-flip'); if(c) play('ui-carte-clic-0',.45);
+    var l=e.target.closest&&e.target.closest('#cv-light,#cv-lamp'); if(l) setTimeout(function(){ var lit=l.getAttribute('aria-pressed')==='true'; lit?play('ui-lampe-0',.5):play('ui-lampe-0',.4,.22); },0); },true);
+  // bouton discret pour couper le son
+  var b=document.createElement('button'); b.type='button'; b.className='snd-t';
+  function lab(){ b.setAttribute('aria-pressed',on?'false':'true'); b.setAttribute('aria-label',on?'Couper le son':'Activer le son'); b.title=on?'Couper le son':'Activer le son';
+    b.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9z"/>'+(on?'<path d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/>':'<path d="M17 9l5 6M22 9l-5 6"/>')+'</svg>'; }
+  b.addEventListener('click',function(){ on=!on; try{ localStorage.setItem('felixSon',on?'1':'0'); }catch(e){} lab(); init(); musLvl(); });
+  lab(); document.addEventListener('DOMContentLoaded',function(){ document.body.appendChild(b); });
+})();</script>
 </body></html>
