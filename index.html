@@ -1370,8 +1370,8 @@ img.sk-in{animation:sk-in .45s ease-out}
       function bridge(next){ // pont : le paquet se courbe puis s'aplatit d'un coup
         cl.forEach(function(d,i){ d.className='dk-c sp'; d.style.transitionDelay='0ms'; var u=(i/(N-1))*2-1; Lx(d,cx+u*W*.18,cy-22+Math.abs(u)*18-i*.9,u*9); });
         setTimeout(function(){ stack(true); setTimeout(next,260); },260); }
-      setTimeout(function(){ cl.forEach(function(d){ d.style.opacity='1'; }); riffle(function(){ bridge(function(){ riffle(function(){ bridge(pick); }); }); }); },t);
-      function pick(){ var reals=cl.filter(function(x){ return x.dataset.p!==undefined; }), d=reals[Math.random()*reals.length|0]; cl.splice(cl.indexOf(d),1); cl.push(d); var k=+d.dataset.p, cap=document.createElement('div'), rays=document.createElement('div');
+      setTimeout(function(){ cl.forEach(function(d){ d.style.opacity='1'; }); document.dispatchEvent(new CustomEvent('deck-melange')); riffle(function(){ bridge(function(){ riffle(function(){ bridge(pick); }); }); }); },t);
+      function pick(){ document.dispatchEvent(new CustomEvent('deck-tirage')); var reals=cl.filter(function(x){ return x.dataset.p!==undefined; }), d=reals[Math.random()*reals.length|0]; cl.splice(cl.indexOf(d),1); cl.push(d); var k=+d.dataset.p, cap=document.createElement('div'), rays=document.createElement('div');
         rays.className='dk-rays'; ov.insertBefore(rays,ov.firstChild);
         cap.className='dk-cap'; cap.innerHTML='<small>Jackpot !</small><span>Tu as tiré le meilleur projet</span><b>'+G[k][0]+'</b>'; ov.appendChild(cap);
         cl.slice(0,-1).forEach(function(o,i){ o.className='dk-c'; o.style.transition='transform .7s cubic-bezier(.5,0,.2,1), opacity .5s'; o.style.transitionDelay=(i*40)+'ms'; o.style.transform='translate('+cx+'px,'+(cy+innerHeight*.3)+'px) rotate('+((i%2?1:-1)*10)+'deg)'; o.style.opacity='0'; });
@@ -3577,7 +3577,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   try{ on=localStorage.getItem('felixSon')!=='0'; }catch(e){}
   function load(n){ return fetch('img/sons/'+n+'.mp3').then(function(r){ return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,ko){ ctx.decodeAudioData(b,ok,ko); }); }).then(function(d){ buf[n]=d; return d; }).catch(function(){}); }
   function init(){ if(ctx){ if(ctx.state==='suspended') ctx.resume(); return; } ctx=new AC();
-    ['ui-carte-survol-0','ui-carte-clic-0','ui-lampe-0','ui-lampe-off-0','ui-oiseau-0','ui-oiseau-1','ui-oiseau-2','pas-terre-0','pas-terre-1','pas-terre-2','pas-terre-3','souffle-0','souffle-1','souffle-2','souffle-3'].forEach(load); load('musique-accueil').then(music); }
+    ['ui-carte-survol-0','ui-carte-clic-0','ui-lampe-0','ui-lampe-off-0','ui-oiseau-0','ui-oiseau-1','ui-oiseau-2','pas-terre-0','pas-terre-1','pas-terre-2','pas-terre-3','souffle-0','souffle-1','souffle-2','souffle-3','ui-roulement-0','ui-roulement-fin-0'].forEach(load); load('musique-accueil').then(music); }
   var last={};
   function play(n,vol,dur,rate){ if(!ctx||!on||!buf[n]) return; var t=ctx.currentTime; if(last[n]&&t-last[n]<.06) return; last[n]=t;
     var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf[n]; s.playbackRate.value=(rate||1)*(1+(Math.random()-.5)*.08); g.gain.value=vol;
@@ -3597,6 +3597,10 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   // Félix qui court sur l'accueil : un pas à chaque appui, un souffle (inspire / expire) qui suit les foulées
   var sfN=0; function heroOn(){ return scrollY<innerHeight*.6; }
   document.addEventListener('felix-pas',function(e){ if(!heroOn()||inScene()||document.hidden) return; play('pas-terre-'+(e.detail*2+(Math.random()*2|0)),.2,0,1.18); var w=sfN++%4; play('souffle-'+w,w%2?.16:.12); });
+  // roulement de tambour pendant le mélange, coup final quand la carte sort
+  var roll=null;
+  document.addEventListener('deck-melange',function(){ init(); if(!ctx||!on||!buf['ui-roulement-0']) return; var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf['ui-roulement-0']; g.gain.value=.5; s.connect(g); g.connect(ctx.destination); s.start(); roll={s:s,g:g}; });
+  document.addEventListener('deck-tirage',function(){ if(roll){ var t=ctx.currentTime; roll.g.gain.setTargetAtTime(0,t,.03); roll.s.stop(t+.2); roll=null; } play('ui-roulement-fin-0',.55); });
   document.addEventListener('oiseau-survol',function(){ play('ui-oiseau-'+(Math.random()*3|0),.3,0,.95); });
   // bouton discret pour couper le son
   var b=document.createElement('button'); b.type='button'; b.className='snd-t';
