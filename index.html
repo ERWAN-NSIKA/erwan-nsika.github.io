@@ -3584,17 +3584,19 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     if(dur){ g.gain.setValueAtTime(vol,t+dur-.05); g.gain.linearRampToValueAtTime(0,t+dur); } s.connect(g); g.connect(ctx.destination); s.start(t,0,dur||undefined); }
   function inScene(){ var m=document.getElementById('map-scene'), c=document.getElementById('cv-scene'); return (m&&!m.hidden)||(c&&!c.hidden&&c.offsetParent!==null); }
   function music(){ if(!buf['musique-accueil']||mus) return; mus=ctx.createBufferSource(); mus.buffer=buf['musique-accueil']; mus.loop=true; musG=ctx.createGain(); musG.gain.value=0; mus.connect(musG); musG.connect(ctx.destination); mus.start(); musLvl(); }
-  function musLvl(){ if(!musG) return; var v=(on&&!inScene()&&!document.hidden)?MUSV:0; musG.gain.cancelScheduledValues(ctx.currentTime); musG.gain.setTargetAtTime(v,ctx.currentTime,.8); }
-  setInterval(function(){ musLvl(); b.hidden=inScene(); },1200); document.addEventListener('visibilitychange',musLvl);
-  ['pointerdown','keydown','touchstart'].forEach(function(ev){ addEventListener(ev,init,{capture:true,passive:true}); });
+  function musLvl(){ if(!musG) return; var v=(on&&!inScene()&&!document.hidden&&heroOn())?MUSV:0; musG.gain.cancelScheduledValues(ctx.currentTime); musG.gain.setTargetAtTime(v,ctx.currentTime,.8); }
+  setInterval(function(){ b.hidden=inScene(); musLvl(); },1200); var mt=0; addEventListener('scroll',function(){ clearTimeout(mt); mt=setTimeout(musLvl,120); },{passive:true}); document.addEventListener('visibilitychange',musLvl);
+  ['pointerdown','keydown','touchstart','touchend','click'].forEach(function(ev){ addEventListener(ev,init,{capture:true,passive:true}); });
+  // on tente de démarrer tout de suite : le navigateur l'autorise si le visiteur a déjà interagi avec le site, sinon le son part au premier clic ou appui
+  init(); if(ctx&&ctx.resume) ctx.resume().catch(function(){});
   // cartes : survol et clic (deck des logos, inventaire de la map)
   var CARD='.lx-fc,.inv-c:not(:disabled),.lx-it';
   document.addEventListener('pointerover',function(e){ var c=e.target.closest&&e.target.closest(CARD); if(!c||c.contains(e.relatedTarget)) return; play('ui-carte-survol-0',.5); });
   document.addEventListener('click',function(e){ var c=e.target.closest&&e.target.closest(CARD+',.lx-draw,.lx-flip'); if(c) play('ui-carte-clic-0',.45);
     var tb=e.target.closest&&e.target.closest('#theme-btn'); if(tb) setTimeout(function(){ var nuit=tb.getAttribute('aria-pressed')==='true'; nuit?play('ui-lampe-off-0',.55):play('ui-lampe-0',.55); },0); },true);
   // Félix qui court sur l'accueil : un pas à chaque appui, un souffle (inspire / expire) qui suit les foulées
-  var sfN=0, heroV=true, hc=document.getElementById('scene'); if(hc&&'IntersectionObserver' in window) new IntersectionObserver(function(es){ heroV=es[0].isIntersecting; }).observe(hc);
-  document.addEventListener('felix-pas',function(e){ if(!heroV||inScene()||document.hidden) return; play('pas-terre-'+(e.detail*2+(Math.random()*2|0)),.2,0,1.18); var w=sfN++%4; play('souffle-'+w,w%2?.16:.12); });
+  var sfN=0; function heroOn(){ return scrollY<innerHeight*.6; }
+  document.addEventListener('felix-pas',function(e){ if(!heroOn()||inScene()||document.hidden) return; play('pas-terre-'+(e.detail*2+(Math.random()*2|0)),.2,0,1.18); var w=sfN++%4; play('souffle-'+w,w%2?.16:.12); });
   document.addEventListener('oiseau-survol',function(){ play('ui-oiseau-'+(Math.random()*3|0),.3,0,.95); });
   // bouton discret pour couper le son
   var b=document.createElement('button'); b.type='button'; b.className='snd-t';
