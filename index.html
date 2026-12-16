@@ -1876,7 +1876,7 @@ img.sk-in{animation:sk-in .45s ease-out}
     if(hMode==='run'){ wantStop=hovT>0; if(wantStop) hT+=dt*.8; var k=Math.floor(hT*RFPS);
       // on ne s'arrête qu'en fin de foulée, pour que la fin de la vidéo enchaîne sans saut
       if(wantStop&&k>=n){ hMode='stop'; hT=0; wantStop=false; curFrame=RUN.outro[0]; return; }
-      if(k>=n) hT-=n/RFPS; curFrame=L[0]+Math.floor(hT*RFPS)%n; var q=curFrame-L[0]; if(q!==window.__fq&&(q===0||q===Math.round(n/2))) document.dispatchEvent(new CustomEvent('felix-pas',{detail:q===0?0:1})); window.__fq=q; }
+      if(k>=n) hT-=n/RFPS; curFrame=L[0]+Math.floor(hT*RFPS)%n; var q=curFrame-L[0]; var qs=[0,Math.round(n/4),Math.round(n/2),Math.round(3*n/4)], qi=qs.indexOf(q); if(q!==window.__fq&&qi>=0) document.dispatchEvent(new CustomEvent('felix-pas',{detail:qi%2})); window.__fq=q; }
     else if(hMode==='stop'){ var j=Math.floor(hT*RUN.fps); if(j>=RUN.outro[1]-RUN.outro[0]){ hMode='pause'; hT=0; pauseFor=.8+Math.random()*1.1; curFrame=RUN.outro[1]-1; } else curFrame=RUN.outro[0]+j; }
     else if(hMode==='pause'){ curFrame=RUN.outro[1]-1; if(!hovT&&hT>.3){ hMode='start'; hT=0; } }
     else if(hMode==='start'){ var m=Math.floor(hT*RUN.fps); if(m>=RUN.intro[1]-RUN.intro[0]){ hMode='run'; hT=0; runT=0; nextStop=8+Math.random()*7; curFrame=L[0]; } else curFrame=RUN.intro[0]+m; } }
@@ -3594,7 +3594,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     var tb=e.target.closest&&e.target.closest('#theme-btn'); if(tb) setTimeout(function(){ var nuit=tb.getAttribute('aria-pressed')==='true'; nuit?play('ui-lampe-off-0',.55):play('ui-lampe-0',.55); },0); },true);
   // Félix qui court sur l'accueil : un pas à chaque appui, un souffle (inspire / expire) qui suit les foulées
   var sfN=0, heroV=true, hc=document.getElementById('scene'); if(hc&&'IntersectionObserver' in window) new IntersectionObserver(function(es){ heroV=es[0].isIntersecting; }).observe(hc);
-  document.addEventListener('felix-pas',function(e){ if(!heroV||inScene()||document.hidden) return; play('pas-terre-'+(e.detail*2+(Math.random()*2|0)),.32,0,1.08); var w=sfN++%4; play('souffle-'+w,w%2?.16:.12); });
+  document.addEventListener('felix-pas',function(e){ if(!heroV||inScene()||document.hidden) return; play('pas-terre-'+(e.detail*2+(Math.random()*2|0)),.3,0,1.18); var w=sfN++%4; play('souffle-'+w,w%2?.16:.12); });
   document.addEventListener('oiseau-survol',function(){ play('ui-oiseau-'+(Math.random()*3|0),.3,0,.95); });
   // bouton discret pour couper le son
   var b=document.createElement('button'); b.type='button'; b.className='snd-t';
