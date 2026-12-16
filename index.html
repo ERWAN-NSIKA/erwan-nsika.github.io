@@ -2705,8 +2705,8 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   try{ SND.on=localStorage.getItem('felixSon')!=='0'; }catch(e){}
   function sndInit(){ if(SND.ctx){ if(SND.ctx.state==='suspended') SND.ctx.resume(); return; }
     var AC=window.AudioContext||window.webkitAudioContext; if(!AC) return; SND.ctx=new AC(); SND.master=SND.ctx.createGain(); SND.master.gain.value=SND.on?.9:0; SND.master.connect(SND.ctx.destination);
-    fetch('img/sons/sons.json').then(function(r){ return r.json(); }).then(function(j){ SND.list=j; Object.keys(j).forEach(function(k){ if(/^ambiance/.test(k)) sndLoad(k); else for(var i=0;i<j[k];i++) sndLoad(k+'-'+i); }); }).catch(function(){}); }
-  function sndLoad(n){ fetch('img/sons/'+n+'.mp3').then(function(r){ return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,ko){ SND.ctx.decodeAudioData(b,ok,ko); }); }).then(function(d){ SND.buf[n]=d; if(/^ambiance/.test(n)) ambUpdate(); }).catch(function(){}); }
+    fetch('img/sons/sons.json?v=2').then(function(r){ return r.json(); }).then(function(j){ SND.list=j; Object.keys(j).forEach(function(k){ if(/^ambiance/.test(k)) sndLoad(k); else for(var i=0;i<j[k];i++) sndLoad(k+'-'+i); }); }).catch(function(){}); }
+  function sndLoad(n){ fetch('img/sons/'+n+'.mp3'+(/^pas-felix/.test(n)?'?v=2':'')).then(function(r){ return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,ko){ SND.ctx.decodeAudioData(b,ok,ko); }); }).then(function(d){ SND.buf[n]=d; if(/^ambiance/.test(n)) ambUpdate(); }).catch(function(){}); }
   // joue un son d'un lot : i = morceau précis (sinon au hasard), vol, rate (hauteur), vary (variation), delay, cd (délai avant de pouvoir le rejouer)
   function sfx(kind,o){ o=o||{}; if(!SND.ctx||!SND.list||!SND.on) return; var n=SND.list[kind]; if(!n) return;
     var now=SND.ctx.currentTime; if(o.cd&&SND.cool[kind]&&now<SND.cool[kind]) return; if(o.cd) SND.cool[kind]=now+o.cd;
@@ -2761,7 +2761,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     F.hop={s:performance.now(),dur:560}; F.skSw={at:performance.now()+560*.42,on:on}; sfx('voix-effort',{vol:.28,i:2,cd:1}); }
   function skStep(){ if(F.skSw&&performance.now()>=F.skSw.at){ F.skate=F.skSw.on; F.skSw=null; F.pf=0; skLabel(); puff(F.x,F.y-40); skPop(); if(!F.skate){ F.vx*=.3; F.vy*=.3; F.loco='idle'; F.lt=0; } } }
   function footstep(run){ var gr=groundAt(F.x,F.y); F.ground=gr.k;
-    sfx('pas-felix',{vol:run?.55:.4,rate:gr.k==='sable'?.85:(run?1.08:1),vary:.05});
+    sfx('pas-felix',{vol:run?.95:.8,rate:gr.k==='sable'?.85:(run?1.08:1),vary:.05});
     if(gr.k==='herbe'||gr.k==='bois') sfx(gr.k==='herbe'?'pas-herbe':'pas-bois',{vol:run?.22:.15,rate:run?1.08:1});
   }
   /* Herbe : les brins s'écartent à chaque pas, et quelques brins passent devant les pattes de Félix */
@@ -3592,7 +3592,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   var CARD='.lx-fc,.inv-c:not(:disabled),.lx-it';
   document.addEventListener('pointerover',function(e){ var c=e.target.closest&&e.target.closest(CARD); if(!c||c.contains(e.relatedTarget)) return; play('ui-carte-survol-0',.5); });
   document.addEventListener('click',function(e){ var c=e.target.closest&&e.target.closest(CARD+',.lx-draw,.lx-flip'); if(c) play('ui-carte-clic-0',.45);
-    var l=e.target.closest&&e.target.closest('#cv-light,#cv-lamp'); if(l) setTimeout(function(){ var lit=l.getAttribute('aria-pressed')==='true'; lit?play('ui-lampe-0',.5):play('ui-lampe-0',.4,.22); },0); },true);
+    if(e.target.closest&&e.target.closest('#theme-btn')) play('ui-lampe-0',.55); },true);
   // bouton discret pour couper le son
   var b=document.createElement('button'); b.type='button'; b.className='snd-t';
   function lab(){ b.setAttribute('aria-pressed',on?'false':'true'); b.setAttribute('aria-label',on?'Couper le son':'Activer le son'); b.title=on?'Couper le son':'Activer le son';
