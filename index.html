@@ -3578,7 +3578,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   try{ on=localStorage.getItem('felixSon')!=='0'; }catch(e){}
   function load(n){ return fetch('img/sons/'+n+'.mp3').then(function(r){ return r.arrayBuffer(); }).then(function(b){ return new Promise(function(ok,ko){ ctx.decodeAudioData(b,ok,ko); }); }).then(function(d){ buf[n]=d; return d; }).catch(function(){}); }
   function init(){ if(ctx){ if(ctx.state==='suspended') ctx.resume(); return; } ctx=new AC();
-    ['ui-carte-survol-0','ui-carte-clic-0','ui-lampe-0','ui-oiseau-0','ui-oiseau-1','ui-oiseau-2'].forEach(load); load('musique-accueil').then(music); }
+    ['ui-carte-survol-0','ui-carte-clic-0','ui-lampe-0','ui-lampe-off-0','ui-oiseau-0','ui-oiseau-1','ui-oiseau-2'].forEach(load); load('musique-accueil').then(music); }
   var last={};
   function play(n,vol,dur,rate){ if(!ctx||!on||!buf[n]) return; var t=ctx.currentTime; if(last[n]&&t-last[n]<.06) return; last[n]=t;
     var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf[n]; s.playbackRate.value=(rate||1)*(1+(Math.random()-.5)*.08); g.gain.value=vol;
@@ -3592,7 +3592,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   var CARD='.lx-fc,.inv-c:not(:disabled),.lx-it';
   document.addEventListener('pointerover',function(e){ var c=e.target.closest&&e.target.closest(CARD); if(!c||c.contains(e.relatedTarget)) return; play('ui-carte-survol-0',.5); });
   document.addEventListener('click',function(e){ var c=e.target.closest&&e.target.closest(CARD+',.lx-draw,.lx-flip'); if(c) play('ui-carte-clic-0',.45);
-    if(e.target.closest&&e.target.closest('#theme-btn')) play('ui-lampe-0',.55); },true);
+    var tb=e.target.closest&&e.target.closest('#theme-btn'); if(tb) setTimeout(function(){ var nuit=tb.getAttribute('aria-pressed')==='true'; nuit?play('ui-lampe-off-0',.55):play('ui-lampe-0',.55); },0); },true);
   document.addEventListener('oiseau-survol',function(){ play('ui-oiseau-'+(Math.random()*3|0),.3,0,.95); });
   // bouton discret pour couper le son
   var b=document.createElement('button'); b.type='button'; b.className='snd-t';
