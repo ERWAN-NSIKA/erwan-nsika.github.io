@@ -1231,6 +1231,28 @@ img.sk-in{animation:sk-in .45s ease-out}
 .pf-f{height:min(92vh,1100px)!important}
 .pfx-cap{padding-right:clamp(16px,3vw,40px)!important}
 @media (max-width:767px){.pfx{grid-template-columns:1fr!important}.pf-f{height:72vh!important}}
+
+/* inventaire de la map : dos de cartes identiques à celles des logos, tableau complet */
+.map-inv{width:min(980px,100%)!important}
+.map-inv-g{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))!important;gap:14px!important}
+.cb{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:3/4;border-radius:7px;overflow:hidden;background:#2B1810;background-image:repeating-linear-gradient(45deg,rgba(201,169,110,.13) 0 1px,transparent 1px 9px),repeating-linear-gradient(-45deg,rgba(201,169,110,.13) 0 1px,transparent 1px 9px)}
+.cb::before{content:"";position:absolute;inset:6%;border:1px solid rgba(201,169,110,.75);border-radius:5px}
+.cb::after{content:"";position:absolute;inset:calc(6% + 4px);border:1px solid rgba(201,169,110,.35);border-radius:3px}
+.inv-c.lock{background:#fff!important;color:#2B1810!important;opacity:1!important;border-color:#2B1810!important}
+.inv-c.lock>i{background:#2B1810;color:#E3CC9A}
+.inv-c .cb .lx-bl{background:#E3CC9A!important;padding:0!important;border-radius:0!important;justify-self:auto!important;width:52%!important}
+.inv-c.lock em{display:none}
+.inv-deck{position:absolute;left:50%;top:50%;width:min(28vmin,150px);aspect-ratio:3/4;translate:-50% -50%;display:none;pointer-events:none;z-index:3}
+.inv-deck .cb{position:absolute;inset:0;box-shadow:0 0 0 2px #2B1810,0 10px 20px -10px rgba(0,0,0,.8);translate:0 calc(var(--k)*-2px)}
+.map-inv-wrap.opening .inv-deck{display:block;animation:dkIn .35s cubic-bezier(.2,1.3,.4,1) both,dkOut .3s 1.05s ease forwards}
+.map-inv-wrap.opening .inv-deck .cb:nth-child(odd){animation:dkL .5s .35s cubic-bezier(.5,0,.3,1) both}
+.map-inv-wrap.opening .inv-deck .cb:nth-child(even){animation:dkR .5s .35s cubic-bezier(.5,0,.3,1) both}
+@keyframes dkIn{from{scale:.3;opacity:0}}
+@keyframes dkOut{to{scale:.85;opacity:0;visibility:hidden}}
+@keyframes dkL{40%{transform:translateX(-62%) rotate(-10deg)}}
+@keyframes dkR{40%{transform:translateX(62%) rotate(10deg)}}
+.map-inv-wrap.opening .inv-c{animation:invDeal .6s cubic-bezier(.2,1.1,.35,1) both!important}
+@keyframes invDeal{from{opacity:0;transform:translate(var(--dx,0),var(--dy,0)) rotate(var(--rr,0deg)) scale(.7)}25%{opacity:1}}
 </style>
 
 <div class="pl" id="pl" role="status" aria-label="Chargement du site"><div class="pl-logo" aria-hidden="true"><i class="pl-bg"></i><i class="pl-fill"></i></div></div>
@@ -2824,7 +2846,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   var ACT_LABEL={door:['Entrer','Entrer'],dig:['Creuser','Une fissure ! Creuser'],chest:['Ouvrir','Un coffre ! Ouvrir'],tree:['Secouer','Secouer l\'arbre'],gift:['Ouvrir','Ouvrir le cadeau'],balloon:['Sauter','Un ballon ! Sauter']};
   var cardBox=card.querySelector('.map-card'), cardMeta=document.createElement('p'); cardMeta.className='tcg-meta'; cardBox.insertBefore(cardMeta,okB);
   // inventaire : cliquer sur Félix montre les cartes déjà trouvées
-  var inv=document.createElement('div'); inv.className='map-inv-wrap'; inv.hidden=true; inv.innerHTML='<div class="map-inv" role="dialog" aria-modal="true" aria-label="Inventaire de Félix"><div class="map-inv-h"><b>Inventaire de Félix</b><span></span><button type="button">Fermer</button></div><div class="map-inv-g"></div></div><div class="inv-wheel" aria-hidden="true"><div class="h l"><span></span></div><div class="h r"><span></span></div></div>';
+  var inv=document.createElement('div'); inv.className='map-inv-wrap'; inv.hidden=true; inv.innerHTML='<div class="map-inv" role="dialog" aria-modal="true" aria-label="Inventaire de Félix"><div class="map-inv-h"><b>Inventaire de Félix</b><span></span><button type="button">Fermer</button></div><div class="map-inv-g"></div></div><div class="inv-deck" aria-hidden="true"><span class="cb" style="--k:0"><span class="lx-med"><i class="lx-bl"></i></span></span><span class="cb" style="--k:1"><span class="lx-med"><i class="lx-bl"></i></span></span><span class="cb" style="--k:2"><span class="lx-med"><i class="lx-bl"></i></span></span><span class="cb" style="--k:3"><span class="lx-med"><i class="lx-bl"></i></span></span><span class="cb" style="--k:4"><span class="lx-med"><i class="lx-bl"></i></span></span><span class="cb" style="--k:5"><span class="lx-med"><i class="lx-bl"></i></span></span></div>';
   card.parentNode.insertBefore(inv,card); var invG=inv.querySelector('.map-inv-g');
   var pad=document.createElement('div'); pad.className='map-dpad'; pad.setAttribute('role','group'); pad.setAttribute('aria-label','Menu de la map');
   pad.innerHTML='<button type="button" class="d-up" disabled aria-label="Bientôt"></button><button type="button" class="d-left" id="map-nuit" aria-pressed="false"></button><span class="d-mid" aria-hidden="true"></span><button type="button" class="d-right" aria-label="Inventaire" title="Inventaire"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="9" width="17" height="23" rx="2.5" transform="rotate(-12 15 20)" fill="#C9B6EC" stroke="#F2EDF7" stroke-width="2"/><rect x="15" y="8" width="17" height="23" rx="2.5" transform="rotate(8 23 20)" fill="#3E2216" stroke="#F2EDF7" stroke-width="2"/><path d="M23.5 15l1.6 3.3 3.6.5-2.6 2.5.6 3.6-3.2-1.7-3.2 1.7.6-3.6-2.6-2.5 3.6-.5z" fill="#D9B03A"/></svg></button><button type="button" class="d-down" id="map-skate" aria-pressed="false" aria-label="Sortir le skate" title="Skate (flèche du bas)"><svg viewBox="0 0 40 40" aria-hidden="true"><g transform="rotate(-18 20 20)"><rect x="5" y="16" width="30" height="7" rx="3.5" fill="#E9A23B" stroke="#F2EDF7" stroke-width="2"/><circle cx="12" cy="27" r="3" fill="#F2EDF7"/><circle cx="28" cy="27" r="3" fill="#F2EDF7"/></g></svg></button>';
@@ -2941,10 +2963,12 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     CARDS.forEach(function(c,n){ var R=RARITY[c[2]], has=got.indexOf(c[0])>=0, b=document.createElement('button'); b.type='button'; b.className='inv-c'+(has?'':' lock'); b.style.setProperty('--rc',has?R[1]:'#5a4236'); b.style.setProperty('--rt',R[2]);
       if(has){ b.innerHTML='<img alt=""><b></b><i></i>'; b.querySelector('img').src='img/cartes/'+c[0]+'.webp'; b.querySelector('img').alt=c[1]; b.querySelector('b').textContent=c[1]; b.querySelector('i').textContent=R[0]+' '+'★'.repeat(R[3]);
         b.addEventListener('click',function(){ showTcg(n); }); }
-      else { b.innerHTML='<em>?</em><b></b>'; b.querySelector('b').textContent='N° '+String(n+1).padStart(2,'0'); b.disabled=true; }
+      else { b.innerHTML='<span class="cb"><span class="lx-med"><i class="lx-bl"></i></span></span><b></b><i>À trouver</i>'; b.querySelector('b').textContent='N° '+String(n+1).padStart(2,'0'); b.disabled=true; b.setAttribute('aria-label','Carte n° '+(n+1)+', pas encore trouvée'); }
       b.style.animationDelay=(1.45+n*.06).toFixed(2)+'s'; invG.appendChild(b); });
-    inv.classList.remove('opening'); void inv.offsetWidth; inv.classList.add('opening');
-    inv.hidden=false; keys={}; joy=null; sfx('interface',{i:1,vol:.35}); sfx('porte-ouvre',{vol:.4,delay:.95}); sfx('interface',{i:3,vol:.3,delay:1.4}); inv.querySelector('.map-inv-h button').focus(); }
+    inv.classList.remove('opening'); inv.hidden=false;
+    var pnl=inv.querySelector('.map-inv'), pcx=pnl.offsetWidth/2, pcy=pnl.clientHeight/2+pnl.scrollTop;
+    [].forEach.call(invG.children,function(b,i){ b.style.setProperty('--dx',(pcx-(b.offsetLeft+b.offsetWidth/2))+'px'); b.style.setProperty('--dy',(pcy-(b.offsetTop+b.offsetHeight/2))+'px'); b.style.setProperty('--rr',((i%2?1:-1)*(6+i%3*4))+'deg'); });
+    void inv.offsetWidth; inv.classList.add('opening'); keys={}; joy=null; sfx('interface',{i:1,vol:.35}); sfx('porte-ouvre',{vol:.4,delay:.95}); sfx('interface',{i:3,vol:.3,delay:1.4}); inv.querySelector('.map-inv-h button').focus(); }
   function closeInv(){ inv.hidden=true; sfx('interface',{i:4,vol:.3}); }
   inv.querySelector('.map-inv-h button').addEventListener('click',closeInv);
   inv.addEventListener('click',function(e){ if(e.target===inv) closeInv(); });
