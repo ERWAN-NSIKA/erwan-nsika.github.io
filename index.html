@@ -3608,7 +3608,7 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
     var tb=e.target.closest&&e.target.closest('#theme-btn'); if(tb) setTimeout(function(){ var nuit=tb.getAttribute('aria-pressed')==='true'; nuit?play('ui-lampe-off-0',.55):play('ui-lampe-0',.55); },0); },true);
   // Félix qui court sur l'accueil : un pas à chaque appui, un souffle (inspire / expire) qui suit les foulées
   var sfN=0; function heroOn(){ return scrollY<innerHeight*.6; }
-  document.addEventListener('felix-pas',function(e){ if(!heroOn()||inScene()||document.hidden) return; play('pas-terre-'+(e.detail*2+(Math.random()*2|0)),.2,0,1.18); var w=sfN++%4; play('souffle-'+w,w%2?.16:.12); });
+  document.addEventListener('felix-pas',function(e){ if(!heroOn()||inScene()||document.hidden) return; play('pas-terre-'+(e.detail*2+(Math.random()*2|0)),.12,0,1.18); var w=sfN++%4; play('souffle-'+w,w%2?.16:.12); });
   // roulement de tambour pendant le mélange, coup final quand la carte sort
   var roll=null;
   document.addEventListener('deck-melange',function(){ init(); if(!ctx||!on||!buf['ui-roulement-0']) return; var s=ctx.createBufferSource(), g=ctx.createGain(); s.buffer=buf['ui-roulement-0']; g.gain.value=.5; s.connect(g); g.connect(mst); s.start(); roll={s:s,g:g}; });
