@@ -1473,6 +1473,11 @@ img.sk-in{animation:sk-in .45s ease-out}
 .ab-pi{background:linear-gradient(160deg,rgba(255,255,255,.25),transparent 40%),url(img/tex/papier.jpg) 0 0/300px,#FFE45C!important;background-blend-mode:normal,multiply,normal;rotate:-5deg;box-shadow:0 2px 2px rgba(0,0,0,.25),6px 14px 16px -8px rgba(0,0,0,.55)!important;font-family:"Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS",cursive!important;font-weight:400!important}
 .ab-pi::after{background:rgba(236,224,196,.7)!important;height:12%!important}
 .ab-tear{background:url(img/tex/papier.jpg) 0 0/560px,#F4EEE2!important;padding:9% 10%!important}
+.to-top{display:inline-grid;place-items:center;width:52px;height:52px;border-radius:50%;background:currentColor;flex:none;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.to-top svg{color:var(--bg,#F2EDF7)}
+.to-top:hover{transform:translateY(-4px)}
+.to-top:hover svg{animation:upNudge .6s ease-in-out infinite}
+@keyframes upNudge{50%{translate:0 -3px}}
 </style>
 
 <div class="pl" id="pl" role="status" aria-label="Chargement du site"><div class="pl-logo" aria-hidden="true"><i class="pl-bg"></i><i class="pl-fill"></i></div></div>
@@ -1963,7 +1968,7 @@ img.sk-in{animation:sk-in .45s ease-out}
 
 <footer class="foot" data-tone="3">
   <div class="wrap">
-    <div class="foot-row"><span>© 2026 Erwan N'sika · Tous droits réservés. Les créations présentées ne peuvent être ni copiées ni réutilisées sans autorisation.</span><a href="#top">Haut de page ↑</a></div>
+    <div class="foot-row"><span>© 2026 Erwan N'sika · Tous droits réservés. Les créations présentées ne peuvent être ni copiées ni réutilisées sans autorisation.</span><a href="#top" class="to-top" aria-label="Haut de page" title="Haut de page"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7"/></svg></a></div>
   </div>
 </footer>
 
