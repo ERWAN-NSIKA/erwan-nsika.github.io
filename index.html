@@ -3814,14 +3814,14 @@ const box=document.querySelector('.sf-3d'); if(box){
     g.add(glass);
     const L=[[0,.06],[.9,.06],[.93,.3],[.91,.62],[.9,.9],[.9,4.05],[.93,4.3],[.82,4.65],[.56,4.9],[.44,5.1],[.45,5.6],[.44,6.1],[.42,6.3],[0,6.3]].map(p=>new THREE.Vector2(p[0],p[1]));
     g.add(new THREE.Mesh(new THREE.LatheGeometry(L,64),new THREE.MeshStandardMaterial({color:0xef8fb0,roughness:.12,metalness:0,transparent:true,opacity:.96,emissive:0x5a1a2c,emissiveIntensity:.25})));
-    const lab=(u,r,th,h,y,start)=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,96,1,true,start,th),new THREE.MeshStandardMaterial({map:tex(u),roughness:.55,transparent:true,side:THREE.DoubleSide})); m.position.y=y; g.add(m); return m; };
+    const lab=(u,r,th,h,y,start)=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,128,1,true,start,th),new THREE.MeshPhysicalMaterial({map:tex(u),roughness:.42,clearcoat:.35,clearcoatRoughness:.3,side:THREE.FrontSide})); m.position.y=y; g.add(m); return m; };
     const F='img/recents/fenti/rose-';
-    lab(F+'face.webp',.968,2.6,2.6*.968*789/1000,2.45,-1.3);
-    lab(F+'dos.webp',.968,2,2*.968*1081/1000,2.45,Math.PI-1);
+    lab(F+'face.webp',.959,2.6,2.6*.959*789/1000,2.5,-1.3);
+    lab(F+'dos.webp',.959,2,2*.959*1081/1000,2.5,Math.PI-1);
     // collier : la bande fait le tour du goulot, médaillon devant
-    { const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=im.height; c.height=im.width; const x=c.getContext('2d'); x.translate(0,c.height); x.rotate(-Math.PI/2); x.drawImage(im,0,0);
-        const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; const r=.5, h=2*Math.PI*r*im.width/im.height;
-        const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,96,1,true,-Math.PI,2*Math.PI),new THREE.MeshStandardMaterial({map:t,roughness:.5,transparent:true,side:THREE.DoubleSide,alphaTest:.05})); m.position.y=5.82; g.add(m); }; im.src=F+'collerette.webp'; }
+    { const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=im.height; c.height=im.width; const x=c.getContext('2d'); x.translate(c.width,0); x.rotate(Math.PI/2); x.drawImage(im,0,0);
+        const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; const r=.493, h=2*Math.PI*r*im.width/im.height;
+        const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,96,1,true,-Math.PI,2*Math.PI),new THREE.MeshPhysicalMaterial({map:t,roughness:.42,clearcoat:.35,clearcoatRoughness:.3,transparent:true,side:THREE.FrontSide,alphaTest:.5})); m.position.y=5.82; g.add(m); }; im.src=F+'collerette.webp'; }
     const cap=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.55,64),new THREE.MeshStandardMaterial({color:0x1d2d63,metalness:.6,roughness:.35})); cap.position.y=7.47; g.add(cap);
     const top=new THREE.Mesh(new THREE.CircleGeometry(.36,64),new THREE.MeshStandardMaterial({map:tex(F+'capsule.webp'),transparent:true,roughness:.4,metalness:.2})); top.rotation.x=-Math.PI/2; top.position.y=7.746; g.add(top);
     g.position.y=-3.87;
