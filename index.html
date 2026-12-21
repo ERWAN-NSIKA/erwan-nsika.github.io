@@ -1332,6 +1332,79 @@ img.sk-in{animation:sk-in .45s ease-out}
 .rv{opacity:0;translate:0 34px;transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.8,.2,1)}
 .rv.in{opacity:1;translate:0 0}
 @media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}.au-big{opacity:1!important;clip-path:none!important;transform:none!important}.au-big img{filter:none}}
+
+/* ===== vrai journal : 1 feuille pliée, 4 pages ===== */
+.jx{--h:min(86vh,calc(46vw*1.333));--w:calc(var(--h)*.75);width:calc(var(--w)*2);height:var(--h);perspective:2400px}
+.jx .jx-p{display:none}
+.nw{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:translate 1.1s cubic-bezier(.6,.05,.25,1)}
+.nw-L,.nw-R{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d}
+.nw-L{left:0;transform-origin:100% 50%;transition:transform 1.15s cubic-bezier(.6,.05,.25,1);z-index:2}
+.nw-R{left:50%}
+.nw-f{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#F1EBDD;overflow:hidden;box-shadow:0 30px 60px -30px rgba(0,0,0,.9)}
+.nw-f img{width:100%;height:100%;object-fit:cover;display:block}
+.nw-bk{transform:rotateY(180deg)}
+.nw-L .nw-fr::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 78%,rgba(0,0,0,.22));pointer-events:none}
+.nw-R .nw-fr::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.25),transparent 20%);pointer-events:none}
+.is-shut .nw-L,.jx[data-o="0"] .nw-L{transform:rotateY(180deg) translateZ(-1px)}
+.is-shut .nw,.jx[data-o="0"] .nw{translate:-25% 0}
+.jx[data-o="1"] .nw-L{animation:nwOpen 1.25s cubic-bezier(.6,.05,.25,1) both}
+@keyframes nwOpen{0%{transform:rotateY(180deg) translateZ(-1px)}55%{transform:rotateY(48deg) skewY(1.2deg)}82%{transform:rotateY(-5deg)}100%{transform:none}}
+/* pages en texte : tailles relatives à la page */
+.np{position:absolute;inset:0;container-type:inline-size;padding:5cqw 5.5cqw;color:#141010;font-family:Georgia,"Times New Roman",serif;display:flex;flex-direction:column;gap:2cqw;background:#F1EBDD}
+.np-mh{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:.6cqw solid #141010;padding-bottom:1.2cqw}
+.np-mh b{font:900 9cqw/0.9 "Archivo Black","Arial Black",sans-serif;letter-spacing:-.03em;color:#E8458B}
+.np-mh span{font:700 1.9cqw/1.2 var(--f-body);letter-spacing:.06em;text-transform:uppercase;text-align:right;max-width:45%}
+.np-mh.sm b{font-size:6.5cqw}
+.np-k{margin:0;font:800 2.2cqw var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#E8458B}
+.np-h{margin:0;font:900 6.2cqw/1 "Archivo Black","Arial Black",sans-serif;letter-spacing:-.02em}
+.np-c{margin:0;font-size:2.9cqw;line-height:1.35;font-style:italic}
+.np-f{margin:0;height:28cqw;background:url(img/recents/journal-2.webp) 50% 30%/cover;border:.4cqw solid #141010}
+.np-cols{columns:3;column-gap:3cqw;font-size:2.15cqw;line-height:1.38;text-align:justify;flex:1;overflow:hidden}
+.np-cols p{margin:0 0 1.4cqw}
+.np-cols p:first-child::first-letter{float:left;font:900 7cqw/.8 "Archivo Black",sans-serif;margin:.6cqw 1cqw 0 0;color:#E8458B}
+.np-q{margin:0;padding:2cqw 3cqw;background:#F7D23E;font:900 4cqw/1.05 "Archivo Black",sans-serif}
+.np-ft{display:flex;justify-content:space-between;border-top:.3cqw solid #141010;padding-top:1cqw;font:700 1.8cqw var(--f-body);letter-spacing:.06em;text-transform:uppercase}
+.np-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:min-content;gap:2.4cqw}
+.np-box{border:.35cqw solid #141010;padding:2.2cqw;font-size:2.4cqw;line-height:1.35}
+.np-box h5{margin:0 0 1cqw;font:800 2.2cqw var(--f-body);letter-spacing:.12em;text-transform:uppercase;color:#E8458B}
+.np-box p{margin:0 0 .8cqw}
+.np-big{font:900 9cqw/1 "Archivo Black",sans-serif!important}
+.np-pub{background:linear-gradient(160deg,#FF5FA2,#FFB347);color:#141010;display:grid;place-items:center;text-align:center;border:0}
+.np-pub p{font:900 7.5cqw/1 "Archivo Black",sans-serif;margin:0}
+.np-pub span{font-style:italic}
+.np-wide{grid-column:1/-1}
+.np-ad p{font-size:2.2cqw}
+/* objet manipulable : même feuille, plus grande */
+.jo-st{width:min(94vw,calc(84vh*1.5))!important;aspect-ratio:1.5/1}
+.jo-st .nw{width:100%;height:100%}
+.jo,.jx{-webkit-user-select:none;user-select:none}
+
+/* ===== Aurore : vieille photo pliée en quatre, dépliée au scroll ===== */
+#projets figure.shot.au-big,#projets figure.shot.au-big.in,#projets figure.shot.au-big.in:hover{background:none!important;padding:0!important;box-shadow:none!important;animation:none!important;opacity:1!important;clip-path:none!important;transform:none!important;width:min(100%,960px)!important;aspect-ratio:4/3;overflow:visible}
+#projets figure.shot.au-big>img{opacity:0!important;filter:none!important;position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.ph{--u:0;--v:0;position:absolute;inset:0;perspective:2200px;transform-style:preserve-3d;translate:calc((1 - var(--v))*25%) calc((1 - var(--u))*25%);filter:drop-shadow(0 28px 30px rgba(40,25,10,.45))}
+.ph-h{position:absolute;left:0;width:100%;height:50%;transform-style:preserve-3d}
+.ph-top{top:0;z-index:2}
+.ph-bot{top:50%;transform-origin:50% 0;transform:rotateX(calc((1 - var(--u))*-179.5deg));z-index:1}
+.ph-q{position:absolute;top:0;left:0;width:50%;height:100%;transform-style:preserve-3d}
+.ph-r{position:absolute;top:0;left:50%;width:50%;height:100%;transform-style:preserve-3d;transform-origin:0 50%;transform:rotateY(calc((1 - var(--v))*-179.5deg))}
+.ph-r .ph-q{width:100%}
+.ph-fr,.ph-bk{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.ph-fr{--b:clamp(8px,1.2vw,16px);background-image:url(img/aurore-vitrine.jpg);background-size:200% 200%;background-origin:border-box;background-clip:padding-box;border:0 solid #F4EEDF;filter:sepia(.35) contrast(.92) saturate(.85) brightness(1.03)}
+.ph-fr::after{content:"";position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 50%,transparent 60%,rgba(120,90,40,.25)),repeating-linear-gradient(17deg,rgba(255,255,255,.03) 0 2px,transparent 2px 5px);mix-blend-mode:multiply}
+.ph-top .ph-l .ph-fr{border-width:var(--b) 0 0 var(--b)}
+.ph-top .ph-r .ph-fr{border-width:var(--b) var(--b) 0 0}
+.ph-bot .ph-l .ph-fr{border-width:0 0 var(--b) var(--b)}
+.ph-bot .ph-r .ph-fr{border-width:0 var(--b) var(--b) 0}
+.ph-fr{box-shadow:inset 0 0 0 .5px rgba(90,60,20,.25)}
+.ph-bk{transform:rotateY(180deg);background:#E9DFC8 radial-gradient(circle at 30% 40%,rgba(150,110,50,.18),transparent 40%);box-shadow:inset 0 0 30px rgba(120,90,40,.25)}
+.ph-bot .ph-bk{transform:rotateX(180deg)}
+@media (prefers-reduced-motion:reduce){.ph{--u:1!important;--v:1!important}}
+
+.bg-bk{perspective:2400px;cursor:grab;touch-action:none}
+.bg-bk:active{cursor:grabbing}
+.bg-ov .bk{transform-style:preserve-3d}
+.bg-ov{-webkit-user-select:none;user-select:none}
 </style>
 
 <div class="pl" id="pl" role="status" aria-label="Chargement du site"><div class="pl-logo" aria-hidden="true"><i class="pl-bg"></i><i class="pl-fill"></i></div></div>
@@ -1504,9 +1577,17 @@ img.sk-in{animation:sk-in .45s ease-out}
     var home=sb.querySelector('.sb-bk');
     function bBig(on){ if(on&&!big){ big=document.createElement('div'); big.className='bg-ov'; big.setAttribute('role','dialog'); big.setAttribute('aria-modal','true'); big.setAttribute('aria-label','Livret Mémoire noir en grand');
         big.innerHTML='<button type="button" class="bg-x">Fermer ✕</button><button type="button" class="ctx-b" aria-expanded="false">Contexte</button><aside class="ctx-p" hidden><span>Culture visuelle · DG2 · « Entre les images »</span><p>Sujet : raconter une histoire uniquement par les photographies, dans une publication éditoriale. Ma direction : la mémoire et les personnes noires, en m’appuyant sur les photographes étudiés en cours.</p><small>InDesign</small></aside><div class="bg-bk"></div><p class="bg-tx"></p>';
-        big.querySelector('.bg-bk').appendChild(bk); document.body.appendChild(big); ctx(big); document.documentElement.style.overflow='hidden';
+        big.querySelector('.bg-bk').appendChild(bk); document.body.appendChild(big); ctx(big);
+        // le livre devient un objet : on le fait tourner à la souris, un clic sans glisser tourne la page
+        (function(){ var hold=big.querySelector('.bg-bk'), rx=-4, ry=-14, d=null, moved=false, vx=0, vy=0, raf=0; var hint=document.createElement('p'); hint.className='jo-h'; hint.textContent='Fais-le tourner · clique pour tourner les pages'; big.appendChild(hint);
+          function ap(){ bk.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)'; } ap();
+          hold.addEventListener('pointerdown',function(e){ if(e.target.closest('button')) return; d={x:e.clientX,y:e.clientY,rx:rx,ry:ry,lx:e.clientX,ly:e.clientY,t:performance.now()}; moved=false; cancelAnimationFrame(raf); });
+          addEventListener('pointermove',function mv(e){ if(!big){ removeEventListener('pointermove',mv); return; } if(!d) return; if(Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)>6) moved=true; if(!moved) return; var nt=performance.now(),k=Math.max(8,nt-d.t); vy=(e.clientX-d.lx)/k*.5; vx=-(e.clientY-d.ly)/k*.4; d.lx=e.clientX; d.ly=e.clientY; d.t=nt; ry=d.ry+(e.clientX-d.x)*.45; rx=Math.max(-55,Math.min(55,d.rx-(e.clientY-d.y)*.35)); ap(); });
+          addEventListener('pointerup',function up(){ if(!big){ removeEventListener('pointerup',up); return; } if(!d) return; d=null; if(moved) (function gl(){ vx*=.92; vy*=.92; ry+=vy*16; rx=Math.max(-55,Math.min(55,rx+vx*16)); ap(); if(Math.abs(vx)+Math.abs(vy)>.01) raf=requestAnimationFrame(gl); })(); });
+          hold.addEventListener('click',function(e){ if(moved){ e.stopPropagation(); e.preventDefault(); moved=false; } },true);
+        })(); document.documentElement.style.overflow='hidden';
         big.querySelector('.bg-x').addEventListener('click',function(){ bBig(false); }); bGo(Math.max(bp,1)); requestAnimationFrame(function(){ big.classList.add('on'); }); big.querySelector('.bg-x').focus(); }
-      else if(!on&&big){ home.appendChild(bk); big.remove(); big=null; document.documentElement.style.overflow=''; bUpd(); } }
+      else if(!on&&big){ bk.style.transform=''; home.appendChild(bk); big.remove(); big=null; document.documentElement.style.overflow=''; bUpd(); } }
     bk.querySelector('.bk-st').addEventListener('click',function(e){ if(!big){ bBig(true); return; } var r=this.getBoundingClientRect(); bGo(bp+((e.clientX-r.left)<r.width/2&&bp>0?-1:1)); });
     addEventListener('keydown',function(e){ if(!big) return; if(e.key==='Escape') bBig(false); if(e.key==='ArrowRight') bGo(bp+1); if(e.key==='ArrowLeft') bGo(bp-1); });
     var tick=false; addEventListener('scroll',function(){ if(tick) return; tick=true; requestAnimationFrame(function(){ tick=false; jUpd(); bUpd(); }); },{passive:true}); addEventListener('resize',function(){ jUpd(); bUpd(); }); jUpd(); bGo(0); bUpd();
@@ -1688,7 +1769,7 @@ img.sk-in{animation:sk-in .45s ease-out}
             </div></div>
             <button type="button" class="lf-btn" aria-expanded="false"><span class="lf-dot"></span><span class="lf-lab">Cliquer</span></button>
           </div>
-          <figure class="shot au-big"><img src="img/aurore-vitrine.jpg" width="1600" height="1200" alt="Affiche Aurore en vitrine d'abribus" loading="lazy"><button data-lb="4" aria-label="Agrandir l'affiche Aurore"></button></figure>
+          <figure class="shot au-big"><div class="ph" aria-hidden="true"><div class="ph-h ph-top"><div class="ph-q ph-l"><div class="ph-fr" style="background-position:0 0"></div><div class="ph-bk"></div></div><div class="ph-r"><div class="ph-q "><div class="ph-fr" style="background-position:100% 0"></div><div class="ph-bk"></div></div></div></div><div class="ph-h ph-bot"><div class="ph-q ph-l"><div class="ph-fr" style="background-position:0 100%"></div><div class="ph-bk"></div></div><div class="ph-r"><div class="ph-q "><div class="ph-fr" style="background-position:100% 100%"></div><div class="ph-bk"></div></div></div></div></div><img src="img/aurore-vitrine.jpg" width="1600" height="1200" alt="Affiche Aurore en vitrine d'abribus" loading="lazy"><button data-lb="4" aria-label="Agrandir l'affiche Aurore"></button></figure>
         </div></div></div>
       </div>
     </article>
@@ -1712,7 +1793,7 @@ img.sk-in{animation:sk-in .45s ease-out}
   <section id="recents" aria-label="Affiche, édition et packaging">
     <div class="sj" aria-label="Magazine mural, Dazed Wall Paper">
       <div class="sj-st">
-        <div class="jx" data-o="0"><div class="jx-p jx-1"><img src="img/recents/journal-1.webp" alt="Une du journal Dazed Wall Paper sur GTA VI" draggable="false"></div><div class="jx-p jx-2"><img src="img/recents/journal-2.webp" alt="Visuel GTA VI, page de droite" draggable="false"></div></div>
+        <div class="jx" data-o="0"><div class="nw"><div class="nw-L"><div class="nw-f nw-fr"><div class="np np-in"><header class="np-mh"><b>DAZED</b><span>WALL PAPER · N°06 · DÉCEMBRE 2026 · 2 €</span></header><h4 class="np-k">Dossier · Rockstar Games</h4><h3 class="np-h">Douze ans d’attente, une ville entière à rejouer</h3><p class="np-c">Vice City revient en 2026. Notre rédaction a passé une semaine à décortiquer chaque image du trailer : néons, plages, bayous et un duo de braqueurs, Lucia et Jason, qui rappelle Bonnie et Clyde.</p><figure class="np-f"></figure><div class="np-cols"><p>Lancée sur consoles de nouvelle génération, la suite la plus attendue de la décennie promet une carte deux fois plus vaste que celle de GTA V. Les développeurs évoquent des quartiers qui évoluent avec les saisons, des intérieurs ouverts et une radio réécrite pour l’occasion.</p><p>« On voulait que la ville respire », confie un membre de l’équipe artistique, sous couvert d’anonymat. Les premiers retours parlent d’une densité de foule inédite et d’une météo capable de vider une plage en quelques minutes.</p><p>Reste la question du prix, des microtransactions et du mode en ligne, dont l’éditeur ne dit encore rien. Rendez-vous en page 12 pour notre guide des quartiers et en page 18 pour le portrait des deux héros.</p></div><blockquote class="np-q">« Le jeu vidéo de la décennie. »</blockquote><footer class="np-ft"><span>2</span><span>DAZED WALL PAPER</span></footer></div></div><div class="nw-f nw-bk"><img src="img/recents/journal-1.webp" alt="Une du journal Dazed Wall Paper sur GTA VI" draggable="false"></div></div><div class="nw-R"><div class="nw-f nw-fr"><img src="img/recents/journal-2.webp" alt="Double page : visuel GTA VI" draggable="false"></div><div class="nw-f nw-bk"><div class="np np-back"><header class="np-mh sm"><b>DAZED</b><span>WALL PAPER · DERNIÈRE PAGE</span></header><div class="np-grid"><section class="np-box"><h5>Météo · Vice City</h5><p class="np-big">31°</p><p>Soleil sur Ocean Beach, orages en fin de journée sur les Keys.</p></section><section class="np-box np-ad"><h5>Petites annonces</h5><p><b>Vends</b> décapotable rose, très bon état, kilométrage inconnu.</p><p><b>Cherche</b> chauffeur discret, horaires de nuit, bien payé.</p><p><b>Loue</b> appartement vue mer, Little Haiti, libre de suite.</p></section><section class="np-box np-pub"><p>LEONIDA</p><span>Le soleil a un nouvel État.</span></section><section class="np-box"><h5>Le chiffre</h5><p class="np-big">$1 BILLION</p><p>Les ventes estimées dès la première semaine, selon nos confrères.</p></section><section class="np-box np-wide"><h5>À la une demain</h5><p>Les bandes originales des GTA, de 1997 à aujourd’hui · Le guide des quartiers de Vice City · Courrier des lecteurs.</p></section></div><footer class="np-ft"><span>4</span><span>Journal fictif réalisé par Erwan N’sika · Projet typo MJM</span></footer></div></div></div></div></div>
         <button type="button" class="jx-go" aria-label="Prendre le journal en main"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Prendre en main</button>
         <button type="button" class="ctx-b" aria-expanded="false">Contexte</button>
         <aside class="ctx-p" hidden><span>Magazine mural · Dazed Wall Paper</span><p>Une affiche-journal en diptyque sur GTA VI : la une et son visuel, imprimés comme un vrai journal plié puis collés au mur. Titres en Anton et Archivo Black, texte en Source Serif, aplats rose et jaune.</p><small>Projet typo MJM · InDesign, Photoshop</small></aside>
@@ -3714,26 +3795,27 @@ const box=document.querySelector('.sf-3d'); if(box){
     const g=new THREE.Group(); sc.add(g); const tl=new THREE.TextureLoader();
     const tex=(u)=>{ const t=tl.load(u); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t; };
     // profil de la bouteille 75 cl : corps, épaule, long col
-    const P=[[0,0],[.9,0],[.99,.04],[1,.14],[1,3.35],[.98,3.55],[.92,3.78],[.8,4.02],[.64,4.27],[.5,4.52],[.42,4.75],[.395,4.95],[.385,5.6],[.42,5.64],[.42,5.72],[.39,5.76],[.39,5.9],[0,5.9]].map(p=>new THREE.Vector2(p[0],p[1]));
-    const glass=new THREE.Mesh(new THREE.LatheGeometry(P,96),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.04,transmission:1,thickness:.25,ior:1.5,transparent:true,opacity:.16,envMapIntensity:1.4,clearcoat:1}));
+    // profil relevé sur la photo officielle de la 75 cl (hauteur ≈ 7,75 × le rayon)
+    const P=[[0,0],[.8,.05],[.93,.15],[.98,.3],[1,.45],[.97,.62],[.956,.9],[.956,4.05],[.987,4.2],[.987,4.33],[.95,4.5],[.87,4.65],[.74,4.8],[.6,4.9],[.5,5],[.475,5.2],[.49,5.6],[.48,6.1],[.46,6.3],[.43,6.47],[.39,6.62],[.355,6.8],[.33,7],[.318,7.15],[.34,7.18],[.34,7.24],[0,7.24]].map(p=>new THREE.Vector2(p[0],p[1]));
+    const glass=new THREE.Mesh(new THREE.LatheGeometry(P,96),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.04,transmission:1,thickness:.25,ior:1.5,transparent:true,opacity:.1,envMapIntensity:1.4,clearcoat:1,depthWrite:false}));
     g.add(glass);
-    const L=[[0,.05],[.9,.05],[.94,.12],[.94,3.35],[.9,3.6],[.8,3.8],[0,3.8]].map(p=>new THREE.Vector2(p[0],p[1]));
-    g.add(new THREE.Mesh(new THREE.LatheGeometry(L,64),new THREE.MeshStandardMaterial({color:0xf3a0b6,roughness:.1,transparent:true,opacity:.92})));
+    const L=[[0,.06],[.9,.06],[.93,.3],[.91,.62],[.9,.9],[.9,4.05],[.93,4.3],[.82,4.65],[.56,4.9],[.44,5.1],[.45,5.6],[.44,6.1],[.42,6.3],[0,6.3]].map(p=>new THREE.Vector2(p[0],p[1]));
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(L,64),new THREE.MeshStandardMaterial({color:0xef8fb0,roughness:.12,metalness:0,transparent:true,opacity:.96,emissive:0x5a1a2c,emissiveIntensity:.25})));
     const lab=(u,r,th,h,y,start)=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,96,1,true,start,th),new THREE.MeshStandardMaterial({map:tex(u),roughness:.55,transparent:true,side:THREE.DoubleSide})); m.position.y=y; g.add(m); return m; };
     const F='img/recents/fenti/rose-';
-    lab(F+'face.webp',1.012,2.5,2.5*1.012*789/1000,1.75,-1.25);
-    lab(F+'dos.webp',1.012,1.9,1.9*1.012*1081/1000,1.75,Math.PI-.95);
+    lab(F+'face.webp',.968,2.6,2.6*.968*789/1000,2.45,-1.3);
+    lab(F+'dos.webp',.968,2,2*.968*1081/1000,2.45,Math.PI-1);
     // collier : la bande fait le tour du goulot, médaillon devant
     { const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=im.height; c.height=im.width; const x=c.getContext('2d'); x.translate(0,c.height); x.rotate(-Math.PI/2); x.drawImage(im,0,0);
-        const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; const r=.398, h=2*Math.PI*r*im.width/im.height;
-        const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,96,1,true,-Math.PI,2*Math.PI),new THREE.MeshStandardMaterial({map:t,roughness:.5,transparent:true,side:THREE.DoubleSide,alphaTest:.05})); m.position.y=5.22; g.add(m); }; im.src=F+'collerette.webp'; }
-    const cap=new THREE.Mesh(new THREE.CylinderGeometry(.425,.425,.34,64),new THREE.MeshStandardMaterial({color:0x1d2d63,metalness:.6,roughness:.35})); cap.position.y=5.92; g.add(cap);
-    const top=new THREE.Mesh(new THREE.CircleGeometry(.4,64),new THREE.MeshStandardMaterial({map:tex(F+'capsule.webp'),transparent:true,roughness:.4,metalness:.2})); top.rotation.x=-Math.PI/2; top.position.y=6.091; g.add(top);
-    g.position.y=-3.05;
+        const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; const r=.5, h=2*Math.PI*r*im.width/im.height;
+        const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,96,1,true,-Math.PI,2*Math.PI),new THREE.MeshStandardMaterial({map:t,roughness:.5,transparent:true,side:THREE.DoubleSide,alphaTest:.05})); m.position.y=5.82; g.add(m); }; im.src=F+'collerette.webp'; }
+    const cap=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.55,64),new THREE.MeshStandardMaterial({color:0x1d2d63,metalness:.6,roughness:.35})); cap.position.y=7.47; g.add(cap);
+    const top=new THREE.Mesh(new THREE.CircleGeometry(.36,64),new THREE.MeshStandardMaterial({map:tex(F+'capsule.webp'),transparent:true,roughness:.4,metalness:.2})); top.rotation.x=-Math.PI/2; top.position.y=7.746; g.add(top);
+    g.position.y=-3.87;
     // ombre douce au sol
     const sh=document.createElement('canvas'); sh.width=sh.height=128; const sx=sh.getContext('2d'), gr=sx.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(40,25,10,.45)'); gr.addColorStop(1,'rgba(40,25,10,0)'); sx.fillStyle=gr; sx.fillRect(0,0,128,128);
-    const shm=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false})); shm.rotation.x=-Math.PI/2; shm.position.y=-3.06; sc.add(shm);
-    function size(){ const w=box.clientWidth,h=box.clientHeight; rd.setSize(w,h,false); cam.aspect=w/h; const fit=9.2/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))); cam.position.set(0,.2,Math.max(fit,fit*.62/cam.aspect*1.6)); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); }
+    const shm=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false})); shm.rotation.x=-Math.PI/2; shm.position.y=-3.88; sc.add(shm);
+    function size(){ const w=box.clientWidth,h=box.clientHeight; rd.setSize(w,h,false); cam.aspect=w/h; const fit=10.6/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))); cam.position.set(0,.2,Math.max(fit,fit*.62/cam.aspect*1.6)); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); }
     size(); addEventListener('resize',size);
     let rot=.35, vel=0, drag=null, idle=0, last=performance.now(), vis=true;
     cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,r:rot,t:performance.now()}; cv.setPointerCapture(e.pointerId); vel=0; });
@@ -3756,28 +3838,31 @@ const box=document.querySelector('.sf-3d'); if(box){
     // apparitions douces des titres et blocs encore statiques
     if(!rm&&'IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); },{rootMargin:'0px 0px -12% 0px'});
       [].forEach.call(document.querySelectorAll('#apropos h2,#apropos .wrap>*,#creation .crea-l>*,#contact h2,#contact .wrap>*,.pfx-cap>*,#hackathon h2,#hackathon .card-h,.sf-tx>*'),function(el,i){ if(el.closest('.rv')) return; el.classList.add('rv'); el.style.transitionDelay=(i%5*70)+'ms'; io.observe(el); }); }
+    // Aurore : la vieille photo se déplie au fil du scroll (d'abord le pli horizontal, puis le vertical)
+    var ph=document.querySelector('.au-big .ph'); if(ph&&!rm){ var phT=0; function phUpd(){ phT=0; var r=ph.parentElement.getBoundingClientRect(), vh=innerHeight, t=Math.max(0,Math.min(1,(vh*.95-r.top)/(vh*.75)));
+        var e=function(x){ x=Math.max(0,Math.min(1,x)); return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2; }; ph.style.setProperty('--u',e(t/.5).toFixed(3)); ph.style.setProperty('--v',e((t-.45)/.55).toFixed(3)); }
+      addEventListener('scroll',function(){ if(!phT) phT=requestAnimationFrame(phUpd); },{passive:true}); addEventListener('resize',phUpd); phUpd(); }
     // Aurore : on observe le conteneur (la photo pliée n'a presque pas de surface tant qu'elle n'est pas sortie)
     var aub=document.querySelector('.au-big'); if(aub){ if(rm) aub.classList.add('in'); else new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ aub.classList.add('in'); o.disconnect(); } },{threshold:.25}).observe(aub.parentElement); }
     // journal : clic = objet à manipuler
     var jx=document.querySelector('.jx'), go=document.querySelector('.jx-go'); if(!jx) return;
-    var I1=jx.querySelector('.jx-1 img').src, I2=jx.querySelector('.jx-2 img').src, ov=null;
+    var ov=null;
     function close(){ if(!ov) return; ov.classList.remove('on'); var o=ov; ov=null; document.documentElement.style.overflow=''; setTimeout(function(){ o.remove(); },350); go.focus(); }
-    function openObj(){ if(ov) return; ov=document.createElement('div'); ov.className='jo'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Journal Dazed Wall Paper à manipuler');
-      ov.innerHTML='<p class="jo-h">Fais-le tourner · clique pour l’ouvrir</p><button type="button" class="jo-x">Fermer ✕</button><button type="button" class="ctx-b" aria-expanded="false">Contexte</button><aside class="ctx-p" hidden><span>Magazine mural · Dazed Wall Paper</span><p>Une affiche-journal en diptyque sur GTA VI : la une et son visuel, imprimés comme un vrai journal plié puis collés au mur.</p><small>Projet typo MJM · InDesign, Photoshop</small></aside>'+
-        '<div class="jo-st"><div class="jo-obj"><div class="jo-p jo-1"><div><img alt="Une du journal" src="'+I1+'"></div><div class="bk"></div></div><div class="jo-p jo-2"><div><img alt="Page de droite" src="'+I2+'"></div><div class="bk"></div></div></div></div>'+
-        '<div class="jo-ui"><button type="button" class="jo-o">Ouvrir le journal</button></div>';
+    function openObj(){ if(ov) return; ov=document.createElement('div'); ov.className='jo is-shut'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Journal Dazed Wall Paper à manipuler');
+      ov.innerHTML='<p class="jo-h">Fais-le tourner · clique pour l’ouvrir</p><button type="button" class="jo-x">Fermer ✕</button><button type="button" class="ctx-b" aria-expanded="false">Contexte</button><aside class="ctx-p" hidden><span>Magazine mural · Dazed Wall Paper</span><p>Une affiche-journal sur GTA VI pensée comme un vrai quotidien : la une, la double page avec le visuel, et une dernière page. Les articles sont fictifs.</p><small>Projet typo MJM · InDesign, Photoshop</small></aside><div class="jo-st"></div><div class="jo-ui"><button type="button" class="jo-o">Ouvrir le journal</button></div>';
+      var paper=jx.querySelector('.nw').cloneNode(true); ov.querySelector('.jo-st').appendChild(paper);
       document.body.appendChild(ov); document.documentElement.style.overflow='hidden';
-      var obj=ov.querySelector('.jo-obj'), st=ov.querySelector('.jo-st'), ob=ov.querySelector('.jo-o'), rx=-8, ry=-18, vx=0, vy=0, d=null, moved=false, raf=0;
+      var st=ov.querySelector('.jo-st'), ob=ov.querySelector('.jo-o'), rx=-6, ry=-16, vx=0, vy=0, d=null, moved=false, raf=0;
       var cb=ov.querySelector('.ctx-b'), cp=ov.querySelector('.ctx-p'); cb.addEventListener('click',function(){ var o=cp.hidden; cp.hidden=!o; cb.classList.toggle('on',o); cb.setAttribute('aria-expanded',o); });
-      function apply(){ obj.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)'; }
-      function tog(){ var o=!ov.classList.contains('open'); ov.classList.toggle('open',o); ob.textContent=o?'Replier le journal':'Ouvrir le journal'; if(o&&Math.abs(((ry%360)+540)%360-180)<90){ ry=0; apply(); } }
+      function apply(){ paper.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)'; }
+      function tog(){ var shut=!ov.classList.contains('is-shut'); ov.classList.toggle('is-shut',shut); ob.textContent=shut?'Ouvrir le journal':'Replier le journal'; }
       st.addEventListener('pointerdown',function(e){ d={x:e.clientX,y:e.clientY,rx:rx,ry:ry,t:performance.now(),lx:e.clientX,ly:e.clientY}; moved=false; st.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); });
       st.addEventListener('pointermove',function(e){ if(!d) return; if(Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)>5) moved=true; var nt=performance.now(), k=Math.max(8,nt-d.t); vy=(e.clientX-d.lx)/k*.5; vx=-(e.clientY-d.ly)/k*.4; d.lx=e.clientX; d.ly=e.clientY; d.t=nt;
         ry=d.ry+(e.clientX-d.x)*.5; rx=Math.max(-60,Math.min(60,d.rx-(e.clientY-d.y)*.4)); apply(); });
       st.addEventListener('pointerup',function(){ if(!d) return; d=null; if(!moved){ tog(); return; } (function glide(){ vx*=.92; vy*=.92; ry+=vy*16; rx=Math.max(-60,Math.min(60,rx+vx*16)); apply(); if(Math.abs(vx)+Math.abs(vy)>.01) raf=requestAnimationFrame(glide); })(); });
       ob.addEventListener('click',tog); ov.querySelector('.jo-x').addEventListener('click',close);
-      ov.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); if(e.key==='ArrowLeft'){ ry-=15; apply(); } if(e.key==='ArrowRight'){ ry+=15; apply(); } if(e.key==='Enter'&&e.target===ov) tog(); });
-      apply(); requestAnimationFrame(function(){ ov.classList.add('on'); setTimeout(tog,450); }); ov.querySelector('.jo-x').focus(); }
+      ov.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); if(e.key==='ArrowLeft'){ ry-=15; apply(); } if(e.key==='ArrowRight'){ ry+=15; apply(); } });
+      apply(); requestAnimationFrame(function(){ ov.classList.add('on'); }); ov.querySelector('.jo-x').focus(); }
     jx.addEventListener('click',openObj); go.addEventListener('click',openObj);
   });
 })();</script>
