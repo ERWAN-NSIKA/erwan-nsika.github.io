@@ -1264,6 +1264,20 @@ img.sk-in{animation:sk-in .45s ease-out}
 .snd-w:hover .snd-r,.snd-w:focus-within .snd-r{width:110px;opacity:1;margin-left:8px}
 .snd-r::-webkit-slider-thumb{-webkit-appearance:none;width:12px;height:12px;border-radius:50%;background:#F2EDF7;border:0}
 .snd-r::-moz-range-thumb{width:12px;height:12px;border-radius:50%;background:#F2EDF7;border:0}
+
+/* Fentimans : bouteille 3D au centre */
+.sf-3d{position:absolute;inset:12vh 0 0 0;z-index:1;transition:opacity .6s,transform .8s cubic-bezier(.3,1.1,.4,1)}
+.sf-3d canvas{width:100%;height:100%;display:block;cursor:grab;touch-action:pan-y}
+.sf-3d canvas:active{cursor:grabbing}
+.sf-3dh{position:absolute;left:50%;bottom:4vh;transform:translateX(-50%);font:700 .85rem var(--f-body);color:#2B1810;opacity:.6;pointer-events:none;transition:opacity .4s}
+.sf.open .sf-3d{opacity:.22;transform:scale(.92);pointer-events:none}
+.sf.open .sf-3dh{opacity:0}
+.sf .sf-tx{left:clamp(16px,3vw,40px)!important;top:auto!important;bottom:clamp(16px,4vh,40px)!important;transform:none!important;text-align:left!important;max-width:340px!important}
+.sf .sf-tx h3{font-size:clamp(2rem,4vw,3.4rem)!important}
+.sf .sf-tx p{font-size:.88rem!important}
+.sf:not(.open) .fe-i{left:50%!important;top:52%!important;transform:translate(-50%,-50%) rotate(0deg) scale(.15)!important}
+.sf.open .fe-i{z-index:3}
+@media (max-width:767px){.sf .sf-tx{max-width:70vw!important}.sf .sf-tx p{display:none}}
 </style>
 
 <div class="pl" id="pl" role="status" aria-label="Chargement du site"><div class="pl-logo" aria-hidden="true"><i class="pl-bg"></i><i class="pl-fill"></i></div></div>
@@ -1656,6 +1670,7 @@ img.sk-in{animation:sk-in .45s ease-out}
       </div>
     </div>
     <div class="sf" aria-label="Fentimans, refonte packaging">
+      <div class="sf-3d" role="img" aria-label="Bouteille Fentimans Rose Lemonade en 3D, à faire tourner à la souris"><canvas></canvas><span class="sf-3dh" aria-hidden="true">Fais-la tourner</span></div>
       <div class="sf-bar"><button type="button" class="sf-k" aria-label="Tirer vers le bas pour répandre les éléments"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="sf-l">Tire vers le bas</span></div>
       <div class="sf-tx"><span>Rebranding · packaging · DG2</span><h3>Fentimans</h3><p>Refonte des étiquettes Rose Lemonade et Victorian Lemonade, format 75 cl : face, contre-étiquette, collerette et capsule.</p></div>
       <div class="sf-tb"><button type="button" class="fe-i" data-src="img/recents/fenti/rose-face.webp" style="--i:0" aria-label="Étiquette de face · Rose Lemonade : voir le détail"><img src="img/recents/fenti/rose-face.webp" alt="Étiquette de face Rose Lemonade" draggable="false"></button><button type="button" class="fe-i" data-src="img/recents/fenti/rose-dos.webp" style="--i:1" aria-label="Contre-étiquette · Rose Lemonade : voir le détail"><img src="img/recents/fenti/rose-dos.webp" alt="Contre-étiquette Rose Lemonade" draggable="false"></button><button type="button" class="fe-i col" data-src="img/recents/fenti/rose-collerette.webp" style="--i:2" aria-label="Collerette · Rose Lemonade : voir le détail"><img src="img/recents/fenti/rose-collerette.webp" alt="Collerette Rose Lemonade" draggable="false"></button><button type="button" class="fe-i rond" data-src="img/recents/fenti/rose-capsule.webp" style="--i:3" aria-label="Capsule Ø 31 · Rose Lemonade : voir le détail"><img src="img/recents/fenti/rose-capsule.webp" alt="Capsule Ø 31 Rose Lemonade" draggable="false"></button><button type="button" class="fe-i" data-src="img/recents/fenti/victorian-face.webp" style="--i:4" aria-label="Étiquette de face · Victorian Lemonade : voir le détail"><img src="img/recents/fenti/victorian-face.webp" alt="Étiquette de face Victorian Lemonade" draggable="false"></button><button type="button" class="fe-i" data-src="img/recents/fenti/victorian-dos.webp" style="--i:5" aria-label="Contre-étiquette · Victorian Lemonade : voir le détail"><img src="img/recents/fenti/victorian-dos.webp" alt="Contre-étiquette Victorian Lemonade" draggable="false"></button><button type="button" class="fe-i col" data-src="img/recents/fenti/victorian-collerette.webp" style="--i:6" aria-label="Collerette · Victorian Lemonade : voir le détail"><img src="img/recents/fenti/victorian-collerette.webp" alt="Collerette Victorian Lemonade" draggable="false"></button><button type="button" class="fe-i rond" data-src="img/recents/fenti/victorian-capsule.webp" style="--i:7" aria-label="Capsule Ø 31 · Victorian Lemonade : voir le détail"><img src="img/recents/fenti/victorian-capsule.webp" alt="Capsule Ø 31 Victorian Lemonade" draggable="false"></button></div>
@@ -3629,4 +3644,50 @@ window.jumpTo=function(el){ if(el) el.scrollIntoView({behavior:'auto',block:'sta
   rg.style.setProperty('--v',Math.round(vol*100)+'%');
   lab(); document.addEventListener('DOMContentLoaded',function(){ wr.appendChild(b); wr.appendChild(rg); document.body.appendChild(wr); });
 })();</script>
+<script type="importmap">{"imports":{"three":"./js/three.module.min.js"}}</script>
+<script type="module">/* Fentimans : bouteille 3D que l'on fait tourner à la souris */
+import * as THREE from 'three';
+import { RoomEnvironment } from './js/RoomEnvironment.js';
+const box=document.querySelector('.sf-3d'); if(box){
+  const cv=box.querySelector('canvas'), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let R=null, started=false;
+  function build(){
+    const rd=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); rd.setPixelRatio(Math.min(devicePixelRatio,2)); rd.toneMapping=THREE.ACESFilmicToneMapping; rd.outputColorSpace=THREE.SRGBColorSpace;
+    const sc=new THREE.Scene(), pm=new THREE.PMREMGenerator(rd); sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
+    const cam=new THREE.PerspectiveCamera(26,1,.1,100);
+    const key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(3,6,5); sc.add(key); sc.add(new THREE.AmbientLight(0xffffff,.35));
+    const g=new THREE.Group(); sc.add(g); const tl=new THREE.TextureLoader();
+    const tex=(u)=>{ const t=tl.load(u); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t; };
+    // profil de la bouteille 75 cl : corps, épaule, long col
+    const P=[[0,0],[.93,0],[1,.06],[1,3],[.96,3.2],[.78,3.42],[.5,3.6],[.38,3.75],[.36,3.9],[.35,5.2],[.39,5.26],[.39,5.4],[0,5.4]].map(p=>new THREE.Vector2(p[0],p[1]));
+    const glass=new THREE.Mesh(new THREE.LatheGeometry(P,96),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.04,transmission:1,thickness:.25,ior:1.5,transparent:true,opacity:.35,envMapIntensity:1.2,clearcoat:1}));
+    g.add(glass);
+    const L=[[0,.05],[.9,.05],[.94,.1],[.94,3],[.9,3.15],[.72,3.32],[0,3.32]].map(p=>new THREE.Vector2(p[0],p[1]));
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(L,64),new THREE.MeshStandardMaterial({color:0xf6a9bd,roughness:.15,transparent:true,opacity:.8})));
+    const lab=(u,r,th,h,y,start)=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,96,1,true,start,th),new THREE.MeshStandardMaterial({map:tex(u),roughness:.55,transparent:true,side:THREE.DoubleSide})); m.position.y=y; g.add(m); return m; };
+    const F='img/recents/fenti/rose-';
+    lab(F+'face.webp',1.012,2.3,2.3*1.012*789/1000,1.55,-1.15);
+    lab(F+'dos.webp',1.012,1.75,1.75*1.012*1081/1000,1.55,Math.PI-.875);
+    lab(F+'collerette.webp',.372,1.05,1.05*.372*1100/252*.92,4.47,-.525);
+    const cap=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.18,64),new THREE.MeshStandardMaterial({color:0x1d2d63,metalness:.6,roughness:.35})); cap.position.y=5.45; g.add(cap);
+    const top=new THREE.Mesh(new THREE.CircleGeometry(.4,64),new THREE.MeshStandardMaterial({map:tex(F+'capsule.webp'),transparent:true,roughness:.4,metalness:.2})); top.rotation.x=-Math.PI/2; top.position.y=5.541; g.add(top);
+    g.position.y=-2.75;
+    // ombre douce au sol
+    const sh=document.createElement('canvas'); sh.width=sh.height=128; const sx=sh.getContext('2d'), gr=sx.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(40,25,10,.45)'); gr.addColorStop(1,'rgba(40,25,10,0)'); sx.fillStyle=gr; sx.fillRect(0,0,128,128);
+    const shm=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false})); shm.rotation.x=-Math.PI/2; shm.position.y=-2.76; sc.add(shm);
+    function size(){ const w=box.clientWidth,h=box.clientHeight; rd.setSize(w,h,false); cam.aspect=w/h; const fit=8.4/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))); cam.position.set(0,.2,Math.max(fit,fit*.62/cam.aspect*1.6)); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); }
+    size(); addEventListener('resize',size);
+    let rot=.35, vel=0, drag=null, idle=0, last=performance.now(), vis=true;
+    cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,r:rot,t:performance.now()}; cv.setPointerCapture(e.pointerId); vel=0; });
+    cv.addEventListener('pointermove',e=>{ if(!drag) return; const d=(e.clientX-drag.x)/box.clientWidth*Math.PI*2.2, nr=drag.r+d; vel=(nr-rot)/Math.max(.016,(performance.now()-drag.t)/1000); rot=nr; drag.t=performance.now(); idle=0; });
+    const up=()=>{ drag=null; vel=Math.max(-6,Math.min(6,vel)); }; cv.addEventListener('pointerup',up); cv.addEventListener('pointercancel',up);
+    cv.addEventListener('keydown',e=>{ if(e.key==='ArrowLeft'){ rot-=.3; idle=0; } if(e.key==='ArrowRight'){ rot+=.3; idle=0; } }); cv.tabIndex=0;
+    new IntersectionObserver(es=>{ vis=es[0].isIntersecting; if(vis) last=performance.now(); }).observe(box);
+    (function loop(now){ requestAnimationFrame(loop); if(!vis) return; const dt=Math.min(.05,(now-last)/1000); last=now;
+      if(!drag){ rot+=vel*dt; vel*=Math.pow(.04,dt); idle+=dt; if(idle>2&&!rm) rot+=.35*dt; }
+      g.rotation.y=rot; rd.render(sc,cam); })(performance.now());
+  }
+  new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting&&!started){ started=true; o.disconnect(); try{ build(); }catch(e){ box.hidden=true; } } },{rootMargin:'300px'}).observe(box);
+}
+</script>
 </body></html>
