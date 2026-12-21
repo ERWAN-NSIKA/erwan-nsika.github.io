@@ -1418,6 +1418,35 @@ img.sk-in{animation:sk-in .45s ease-out}
 .bl-c>.np{position:absolute;inset:0}
 .bl-sh{position:absolute;inset:0;pointer-events:none}
 .bk-lf.bl .bl-f{background:#f4efe4}
+
+/* ===== affiches : carnet dont on tourne les pages au scroll ===== */
+.ab-wrap{height:calc(4 * 85vh + 100vh);position:relative}
+.ab-st{position:sticky;top:0;height:100vh;display:grid;place-items:center;grid-template-rows:1fr auto;padding:8vh 0 4vh;overflow:hidden}
+.ab-book{--ph:min(76vh,calc(44vw*1.414));--pw:calc(var(--ph)/1.414);position:relative;width:calc(var(--pw)*2);height:var(--ph);perspective:2600px;transition:translate .9s cubic-bezier(.5,0,.2,1)}
+.ab-book.closed{translate:calc(var(--pw)*-.5) 0}
+.ab-base{position:absolute;left:50%;top:0;width:50%;height:100%;background:#F4EFE4;box-shadow:0 30px 60px -28px rgba(0,0,0,.6),inset 14px 0 24px -14px rgba(0,0,0,.25);display:grid;place-items:center}
+.ab-end{text-align:center;color:#2B1810;padding:2em}
+.ab-end p{font:800 clamp(1.1rem,2vw,1.6rem) var(--f-display)}
+.ab-end small{opacity:.6}
+.ab-lf{position:absolute;left:50%;top:0;width:50%;height:100%;transform-style:preserve-3d}
+.ab-pg{position:absolute;inset:0;background:#F4EFE4;display:grid;place-items:center;padding:7% 8%}
+.ab-pg img{max-width:100%;max-height:100%;object-fit:contain;display:block;box-shadow:0 6px 14px -6px rgba(0,0,0,.45);cursor:pointer;transition:transform .25s}
+.ab-pg.torn img{visibility:hidden}
+.ab-pg.torn::before{content:"";position:absolute;top:0;bottom:0;left:0;width:9%;background:#ECE5D6;clip-path:polygon(0 0,60% 0,85% 4%,55% 9%,90% 14%,60% 20%,88% 26%,52% 33%,86% 40%,58% 47%,92% 54%,55% 61%,85% 68%,60% 75%,90% 82%,55% 89%,80% 95%,60% 100%,0 100%)}
+.ab-cov{position:absolute;inset:0;background:#2B1810 repeating-linear-gradient(45deg,rgba(201,169,110,.08) 0 1px,transparent 1px 10px);display:grid;place-items:center}
+.ab-cov::before{content:"";position:absolute;inset:6%;border:1px solid rgba(201,169,110,.6)}
+.ab-pi{position:relative;width:46%;aspect-ratio:1;background:#FFE867;rotate:-6deg;display:grid;place-items:center;box-shadow:0 12px 18px -8px rgba(0,0,0,.6);font:700 clamp(1.2rem,2.6vw,2.4rem) "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#2B1810;clip-path:polygon(0 0,100% 0,100% 92%,94% 100%,0 100%)}
+.ab-pi::after{content:"";position:absolute;top:-6%;left:30%;width:40%;height:14%;background:rgba(255,255,255,.55);rotate:3deg}
+.ab-cap{margin:2vh 0 0;font:700 .95rem var(--f-body);color:inherit;opacity:.75;text-align:center;min-height:1.4em}
+.ab-tear{position:fixed;z-index:2700;pointer-events:none;background:#F4EFE4;display:grid;place-items:center;padding:3%;box-shadow:0 30px 60px -20px rgba(0,0,0,.6)}
+.ab-tear img{max-width:100%;max-height:100%;object-fit:contain}
+.ab-big{position:fixed;inset:0;z-index:2690;background:rgba(18,12,9,.92);display:grid;grid-template-columns:minmax(0,1fr) minmax(220px,340px);align-items:center;gap:4vw;padding:6vh 5vw;opacity:0;transition:opacity .35s;color:#EFE6D8}
+.ab-big.on{opacity:1}
+.ab-big .ab-sp{height:88vh}
+.ab-big aside span{font:800 .75rem var(--f-body);letter-spacing:.14em;text-transform:uppercase;color:#B89CE4}
+.ab-big aside h3{margin:.4em 0;font:800 clamp(1.6rem,3vw,2.6rem) var(--f-display)}
+.ab-big .ab-x{position:absolute;top:18px;right:18px;border:0;border-radius:999px;background:#EFE6D8;color:#2B1810;font:800 .95rem var(--f-body);padding:12px 20px;cursor:pointer}
+@media (max-width:767px){.ab-big{grid-template-columns:1fr}.ab-big .ab-sp{height:60vh}}
 </style>
 
 <div class="pl" id="pl" role="status" aria-label="Chargement du site"><div class="pl-logo" aria-hidden="true"><i class="pl-bg"></i><i class="pl-fill"></i></div></div>
@@ -1849,11 +1878,12 @@ img.sk-in{animation:sk-in .45s ease-out}
         <p class="muted">Série minimaliste, affiche de concert et illustration satirique.</p>
       </div>
     </div>
-    <div class="pfx-wrap" data-tone="1" style="--n:5">
-      <div class="pfx" aria-label="Affiches : fais défiler pour les voir une à une, reste appuyé pour la liste">
-        <div class="pfx-wall"><button type="button" class="pf-f" style="--i:0" data-t="It" data-k="Affiches minimalistes" data-d="Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3." data-lb2="6" aria-label="It"><span class="pf-fl"><img src="img/affiches/it.webp" alt="Affiche It" draggable="false"></span></button><button type="button" class="pf-f" style="--i:1" data-t="Saw" data-k="Affiches minimalistes" data-d="Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3." data-lb2="6" aria-label="Saw"><span class="pf-fl"><img src="img/affiches/saw.webp" alt="Affiche Saw" draggable="false"></span></button><button type="button" class="pf-f" style="--i:2" data-t="Black Phone" data-k="Affiches minimalistes" data-d="Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3." data-lb2="6" aria-label="Black Phone"><span class="pf-fl"><img src="img/affiches/black.webp" alt="Affiche Black Phone" draggable="false"></span></button><button type="button" class="pf-f" style="--i:3" data-t="Rema World Tour" data-k="Affiche de concert" data-d="Affiche de concert en typographie seule. Photoshop, A3." data-lb2="7" aria-label="Rema World Tour"><span class="pf-fl"><img src="img/affiches/rema.webp" alt="Affiche Rema World Tour" draggable="false"></span></button><button type="button" class="pf-f" style="--i:4" data-t="Trendification des causes" data-k="Illustration satirique" data-d="Illustration satirique sur la hiérarchie des causes sur les réseaux sociaux. Sketchbook et Photoshop, A4." data-lb2="8" aria-label="Trendification des causes"><span class="pf-fl"><img src="img/affiches/trend.webp" alt="Affiche Trendification des causes" draggable="false"></span></button></div>
-        <div class="pfx-cap" aria-live="polite"><span class="pf-k"></span><h3 class="pf-t"></h3><p class="pf-d"></p><span class="pfx-n"></span><small class="pfx-tip">Reste appuyé pour voir la liste</small></div>
-        <div class="pfx-thumbs"><button type="button" data-i="0" aria-label="Aller à l’affiche It"><img src="img/affiches/it.webp" alt=""></button><button type="button" data-i="1" aria-label="Aller à l’affiche Saw"><img src="img/affiches/saw.webp" alt=""></button><button type="button" data-i="2" aria-label="Aller à l’affiche Black Phone"><img src="img/affiches/black.webp" alt=""></button><button type="button" data-i="3" aria-label="Aller à l’affiche Rema World Tour"><img src="img/affiches/rema.webp" alt=""></button><button type="button" data-i="4" aria-label="Aller à l’affiche Trendification des causes"><img src="img/affiches/trend.webp" alt=""></button></div>
+    <div class="ab-wrap" data-tone="1" data-p='[{"src": "img/affiches/hd/it.webp", "t": "It", "k": "Affiches minimalistes", "d": "Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3."}, {"src": "img/affiches/hd/saw.webp", "t": "Saw", "k": "Affiches minimalistes", "d": "Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3."}, {"src": "img/affiches/hd/black.webp", "t": "Black Phone", "k": "Affiches minimalistes", "d": "Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3."}, {"src": "img/affiches/hd/rema.webp", "t": "Rema World Tour", "k": "Affiche de concert", "d": "Affiche de concert en typographie seule. Photoshop, A3."}, {"src": "img/affiches/hd/trend.webp", "t": "Trendification des causes", "k": "Illustration satirique", "d": "Illustration satirique sur la hiérarchie des causes sur les réseaux sociaux. Sketchbook et Photoshop, A4."}]'>
+      <div class="ab-st">
+        <div class="ab-book" aria-label="Carnet d’affiches : fais défiler pour tourner les pages, clique sur une affiche pour l’arracher et la voir en grand">
+          <div class="ab-base"><div class="ab-end"><p>Fin de la série</p><small>Clique sur une affiche pour l’arracher du carnet.</small></div></div>
+        </div>
+        <p class="ab-cap" aria-live="polite"></p>
       </div>
     </div>
   </section>
@@ -3922,6 +3952,40 @@ const box=document.querySelector('.sf-3d'); if(box){
       var c=leaf(lf,'<img src="'+f.getAttribute('src')+'" alt="'+(f.alt||'')+'" draggable="false">','<img src="'+b.getAttribute('src')+'" alt="'+(b.alt||'')+'" draggable="false">','left',10);
       c.set(lf.classList.contains('t')?180:0,0); var was=lf.classList.contains('t');
       new MutationObserver(function(){ var t=lf.classList.contains('t'); if(t!==was){ was=t; c.to(t?180:0,950); } }).observe(lf,{attributes:true,attributeFilter:['class']}); });
+  });
+})();</script>
+<script>(function(){ /* carnet d'affiches : pages tournées au scroll, affiche arrachée au clic */
+  document.addEventListener('DOMContentLoaded',function(){
+    var w=document.querySelector('.ab-wrap'); if(!w||!window.souple) return;
+    var P=JSON.parse(w.dataset.p), book=w.querySelector('.ab-book'), cap=w.querySelector('.ab-cap'), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var pg=function(i){ return '<div class="ab-pg" data-i="'+i+'"><img src="'+P[i].src+'" alt="Affiche '+P[i].t+'" draggable="false"></div>'; };
+    var cover='<div class="ab-cov"><div class="ab-pi">Affiches</div></div>';
+    // feuilles : couverture / 1, 2 / 3, 4 / 5
+    var faces=[[cover,pg(0)],[pg(1),pg(2)],[pg(3),pg(4)]], L=[];
+    faces.forEach(function(f,i){ var el=document.createElement('div'); el.className='ab-lf'; book.appendChild(el); var c=window.souple.leaf(el,f[0],f[1],'left',10); c.set(0,0); L.push({el:el,c:c,t:false}); });
+    function z(){ L.forEach(function(l,i){ l.el.style.zIndex=l.t?10+i:10+(L.length-i); }); }
+    var cur=-1;
+    function go(k){ if(k===cur) return; cur=k; book.classList.toggle('closed',k===0);
+      L.forEach(function(l,i){ var t=i<k; if(t!==l.t){ l.t=t; l.c.to(t?180:0,rm?1:950); setTimeout(z,t?320:620); } });
+      var a=k*2-2, b=k*2-1<P.length?k*2-1:-1; cap.textContent=k===0?'Fais défiler pour ouvrir le carnet':[P[a],b<0?null:P[b]].filter(Boolean).map(function(x){ return x.t; }).join('  ·  ')+'  —  clique sur une affiche'; }
+    z(); var tk=0; function upd(){ tk=0; var r=w.getBoundingClientRect(), L2=r.height-innerHeight, p=Math.max(0,Math.min(1,-r.top/(L2||1))); go(Math.min(L.length,Math.floor(p*(L.length+.999)))); }
+    addEventListener('scroll',function(){ if(!tk) tk=requestAnimationFrame(upd); },{passive:true}); upd();
+    // arracher une affiche
+    var big=null;
+    function tearSound(){ try{ var A=window.AudioContext||window.webkitAudioContext, c=new A(), n=c.sampleRate*.55, b=c.createBuffer(1,n,c.sampleRate), d=b.getChannelData(0); for(var i=0;i<n;i++){ var t=i/n; d[i]=(Math.random()*2-1)*(Math.random()<.35+.5*Math.sin(t*Math.PI)?1:.15)*Math.pow(1-t,1.2)*.6; } var s=c.createBufferSource(), f=c.createBiquadFilter(); f.type='bandpass'; f.frequency.value=2600; f.Q.value=.6; s.buffer=b; s.connect(f); f.connect(c.destination); s.start(); }catch(e){} }
+    function open(i,el){ if(big) return; var page=el.closest('.ab-lf'), left=page&&L[[].indexOf.call(book.querySelectorAll('.ab-lf'),page)].t, br=book.getBoundingClientRect(), r={left:left?br.left:br.left+br.width/2,top:br.top,width:br.width/2,height:br.height};
+      [].forEach.call(book.querySelectorAll('.ab-pg[data-i="'+i+'"]'),function(x){ x.classList.add('torn'); });
+      var t=document.createElement('div'); t.className='ab-tear'; t.innerHTML='<img src="'+P[i].src+'" alt="">'; Object.assign(t.style,{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'});
+      var jag=[]; for(var k=0;k<=20;k++) jag.push((left?100-(k%2?2.5:0):(k%2?2.5:0))+'% '+(k*5)+'%'); t.style.clipPath=left?'polygon(0 0,'+jag.join(',')+',0 100%)':'polygon('+jag.join(',')+',100% 100%,100% 0)';
+      document.body.appendChild(t); tearSound();
+      var tw=Math.min(innerWidth*.62,innerHeight*.88*r.width/r.height), th=tw*r.height/r.width, tx=innerWidth*.08+(innerWidth*.62-tw)/2-r.left, ty=(innerHeight-th)/2-r.top, sc=tw/r.width;
+      var an=t.animate([{transform:'none'},{transform:'translate('+(left?-6:6)+'px,-10px) rotate('+(left?-3:3)+'deg)',offset:.18},{transform:'translate('+(left?-30:30)+'px,-40px) rotate('+(left?-8:8)+'deg)',offset:.4},{transform:'translate('+tx+'px,'+ty+'px) scale('+sc+') rotate(0deg)'}],{duration:rm?1:1100,easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
+      an.onfinish=function(){ big=document.createElement('div'); big.className='ab-big'; big.setAttribute('role','dialog'); big.setAttribute('aria-modal','true'); big.setAttribute('aria-label','Affiche '+P[i].t);
+        big.innerHTML='<button type="button" class="ab-x">Remettre dans le carnet ✕</button><img class="ab-sp" src="'+P[i].src+'" alt="Affiche '+P[i].t+'" style="justify-self:center;max-width:100%;object-fit:contain"><aside><span>'+P[i].k+'</span><h3>'+P[i].t+'</h3><p>'+P[i].d+'</p></aside>';
+        document.body.appendChild(big); requestAnimationFrame(function(){ big.classList.add('on'); t.remove(); }); document.documentElement.style.overflow='hidden';
+        var cl=function(){ big.classList.remove('on'); var b=big; big=null; document.documentElement.style.overflow=''; setTimeout(function(){ b.remove(); [].forEach.call(book.querySelectorAll('.ab-pg.torn'),function(x){ x.classList.remove('torn'); }); },350); };
+        big.querySelector('.ab-x').addEventListener('click',cl); big.addEventListener('click',function(e){ if(e.target===big) cl(); }); big.addEventListener('keydown',function(e){ if(e.key==='Escape') cl(); }); big.querySelector('.ab-x').focus(); }; }
+    book.addEventListener('click',function(e){ var im=e.target.closest('.ab-pg img'); if(!im) return; open(+im.closest('.ab-pg').dataset.i,im); });
   });
 })();</script>
 </body></html>
