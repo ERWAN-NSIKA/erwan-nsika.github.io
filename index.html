@@ -1405,6 +1405,19 @@ img.sk-in{animation:sk-in .45s ease-out}
 .bg-bk:active{cursor:grabbing}
 .bg-ov .bk{transform-style:preserve-3d}
 .bg-ov{-webkit-user-select:none;user-select:none}
+
+/* pages souples */
+.bl{transform-style:preserve-3d}
+.nw-L.bl{transform:translateZ(1px)!important;animation:none!important;transition:none!important}
+.bk-lf.bl{transform:none!important}
+.bl-s{position:absolute;top:0;height:100%;transform-style:preserve-3d}
+.bl-f{position:absolute;inset:0 -.7px;overflow:hidden;backface-visibility:hidden;-webkit-backface-visibility:hidden;background:#F1EBDD}
+.bl-b{transform:rotateY(180deg)}
+.bl-c{position:absolute;top:0;height:100%}
+.bl-c>img{width:100%;height:100%;object-fit:cover;display:block}
+.bl-c>.np{position:absolute;inset:0}
+.bl-sh{position:absolute;inset:0;pointer-events:none}
+.bk-lf.bl .bl-f{background:#f4efe4}
 </style>
 
 <div class="pl" id="pl" role="status" aria-label="Chargement du site"><div class="pl-logo" aria-hidden="true"><i class="pl-bg"></i><i class="pl-fill"></i></div></div>
@@ -3850,12 +3863,12 @@ const box=document.querySelector('.sf-3d'); if(box){
     function close(){ if(!ov) return; ov.classList.remove('on'); var o=ov; ov=null; document.documentElement.style.overflow=''; setTimeout(function(){ o.remove(); },350); go.focus(); }
     function openObj(){ if(ov) return; ov=document.createElement('div'); ov.className='jo is-shut'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Journal Dazed Wall Paper à manipuler');
       ov.innerHTML='<p class="jo-h">Fais-le tourner · clique pour l’ouvrir</p><button type="button" class="jo-x">Fermer ✕</button><button type="button" class="ctx-b" aria-expanded="false">Contexte</button><aside class="ctx-p" hidden><span>Magazine mural · Dazed Wall Paper</span><p>Une affiche-journal sur GTA VI pensée comme un vrai quotidien : la une, la double page avec le visuel, et une dernière page. Les articles sont fictifs.</p><small>Projet typo MJM · InDesign, Photoshop</small></aside><div class="jo-st"></div><div class="jo-ui"><button type="button" class="jo-o">Ouvrir le journal</button></div>';
-      var paper=jx.querySelector('.nw').cloneNode(true); ov.querySelector('.jo-st').appendChild(paper);
+      var paper=jx.querySelector('.nw').cloneNode(true); ov.querySelector('.jo-st').appendChild(paper); var lc=window.souple&&window.souple.nw?window.souple.leaf(paper.querySelector('.nw-L'),window.souple.nw.front,window.souple.nw.back,'right',12):null; if(lc) lc.set(180,0);
       document.body.appendChild(ov); document.documentElement.style.overflow='hidden';
       var st=ov.querySelector('.jo-st'), ob=ov.querySelector('.jo-o'), rx=-6, ry=-16, vx=0, vy=0, d=null, moved=false, raf=0;
       var cb=ov.querySelector('.ctx-b'), cp=ov.querySelector('.ctx-p'); cb.addEventListener('click',function(){ var o=cp.hidden; cp.hidden=!o; cb.classList.toggle('on',o); cb.setAttribute('aria-expanded',o); });
       function apply(){ paper.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)'; }
-      function tog(){ var shut=!ov.classList.contains('is-shut'); ov.classList.toggle('is-shut',shut); ob.textContent=shut?'Ouvrir le journal':'Replier le journal'; }
+      function tog(){ var shut=!ov.classList.contains('is-shut'); ov.classList.toggle('is-shut',shut); ob.textContent=shut?'Ouvrir le journal':'Replier le journal'; if(lc) lc.to(shut?180:0); }
       st.addEventListener('pointerdown',function(e){ d={x:e.clientX,y:e.clientY,rx:rx,ry:ry,t:performance.now(),lx:e.clientX,ly:e.clientY}; moved=false; st.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); });
       st.addEventListener('pointermove',function(e){ if(!d) return; if(Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)>5) moved=true; var nt=performance.now(), k=Math.max(8,nt-d.t); vy=(e.clientX-d.lx)/k*.5; vx=-(e.clientY-d.ly)/k*.4; d.lx=e.clientX; d.ly=e.clientY; d.t=nt;
         ry=d.ry+(e.clientX-d.x)*.5; rx=Math.max(-60,Math.min(60,d.rx-(e.clientY-d.y)*.4)); apply(); });
@@ -3864,6 +3877,41 @@ const box=document.querySelector('.sf-3d'); if(box){
       ov.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); if(e.key==='ArrowLeft'){ ry-=15; apply(); } if(e.key==='ArrowRight'){ ry+=15; apply(); } });
       apply(); requestAnimationFrame(function(){ ov.classList.add('on'); }); ov.querySelector('.jo-x').focus(); }
     jx.addEventListener('click',openObj); go.addEventListener('click',openObj);
+  });
+})();</script>
+<script>(function(){ /* pages souples : chaque feuille est découpée en lamelles qui se courbent, avec ombre et reflet de lumière */
+  var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function leaf(el,front,back,side,N){
+    el.classList.add('bl'); el.innerHTML=''; var S=[], par=el, sg=side==='left'?-1:1;
+    for(var k=0;k<N;k++){ var st=document.createElement('div'); st.className='bl-s';
+      st.style.cssText=k===0?(side==='left'?'left:0;':'right:0;')+'width:'+(100/N)+'%;':(side==='left'?'left:100%;':'left:-100%;')+'width:100%;';
+      st.style.transformOrigin=side==='left'?'0 50%':'100% 50%';
+      var fi=side==='left'?k:N-1-k, bi=side==='left'?N-1-k:k;
+      st.innerHTML='<div class="bl-f"><div class="bl-c" style="width:'+N*100+'%;left:'+(-fi*100)+'%">'+front+'</div><i class="bl-sh"></i></div><div class="bl-f bl-b"><div class="bl-c" style="width:'+N*100+'%;left:'+(-bi*100)+'%">'+back+'</div><i class="bl-sh"></i></div>';
+      par.appendChild(st); S.push({el:st,sf:st.children[0].lastChild,sb:st.children[1].lastChild}); par=st; }
+    var a=0, anim=0;
+    function shade(ph){ var c=Math.cos(ph*Math.PI/180); return [Math.max(0,.55*(1-c)/2), Math.max(0,.55*(1+c)/2), Math.pow(Math.max(0,Math.sin(2*ph*Math.PI/180)),6)*.38]; }
+    function set(A,bend){ a=A; var cum=0, prev=0;
+      for(var k=0;k<N;k++){ var r=k===0?A+bend*.55:-bend*1.1/(N-1); prev=cum; cum+=r; S[k].el.style.transform='rotateY('+(sg*r).toFixed(2)+'deg)';
+        var s0=shade(prev), s1=shade(cum), dir=side==='left'?'90deg':'270deg';
+        S[k].sf.style.background='linear-gradient('+dir+',rgba(0,0,0,'+s0[0].toFixed(3)+'),rgba(0,0,0,'+s1[0].toFixed(3)+')),linear-gradient('+dir+',rgba(255,255,255,'+s0[2].toFixed(3)+'),rgba(255,255,255,'+s1[2].toFixed(3)+'))';
+        S[k].sb.style.background='linear-gradient('+dir+',rgba(0,0,0,'+s1[1].toFixed(3)+'),rgba(0,0,0,'+s0[1].toFixed(3)+')),linear-gradient('+dir+',rgba(255,255,255,'+(A>90?s1[2]:0).toFixed(3)+'),rgba(255,255,255,'+(A>90?s0[2]:0).toFixed(3)+'))'; } }
+    function to(T,ms){ cancelAnimationFrame(anim); var A0=a, t0=performance.now(), D=ms||(rm?1:1050), dirn=T>A0?1:-1;
+      (function step(now){ var p=Math.min(1,(now-t0)/D), e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2; set(A0+(T-A0)*e, rm?0:Math.sin(p*Math.PI)*-62*dirn); if(p<1) anim=requestAnimationFrame(step); })(t0); }
+    return {set:set,to:to,get a(){ return a; }};
+  }
+  window.souple={leaf:leaf};
+  document.addEventListener('DOMContentLoaded',function(){
+    // journal : la feuille de gauche (double page) devient souple
+    var jx=document.querySelector('.jx'); if(jx){ var L=jx.querySelector('.nw-L'), F=L.querySelector('.nw-fr').innerHTML, B=L.querySelector('.nw-bk').innerHTML;
+      window.souple.nw={front:F,back:B};
+      var c=leaf(L,F,B,'right',12); c.set(180,0);
+      new MutationObserver(function(){ c.to(jx.dataset.o==='1'?0:180); }).observe(jx,{attributes:true,attributeFilter:['data-o']}); }
+    // livre : chaque page se courbe en tournant
+    [].forEach.call(document.querySelectorAll('.bk-lf'),function(lf){ var f=lf.querySelector('.bk-f'), b=lf.querySelector('.bk-b'); if(!f||!b) return;
+      var c=leaf(lf,'<img src="'+f.getAttribute('src')+'" alt="'+(f.alt||'')+'" draggable="false">','<img src="'+b.getAttribute('src')+'" alt="'+(b.alt||'')+'" draggable="false">','left',10);
+      c.set(lf.classList.contains('t')?180:0,0); var was=lf.classList.contains('t');
+      new MutationObserver(function(){ var t=lf.classList.contains('t'); if(t!==was){ was=t; c.to(t?180:0,950); } }).observe(lf,{attributes:true,attributeFilter:['class']}); });
   });
 })();</script>
 </body></html>
