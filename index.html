@@ -1278,6 +1278,60 @@ img.sk-in{animation:sk-in .45s ease-out}
 .sf:not(.open) .fe-i{left:50%!important;top:52%!important;transform:translate(-50%,-50%) rotate(0deg) scale(.15)!important}
 .sf.open .fe-i{z-index:3}
 @media (max-width:767px){.sf .sf-tx{max-width:70vw!important}.sf .sf-tx p{display:none}}
+
+/* ===== journal : vrai pliage + objet manipulable ===== */
+.jx{cursor:pointer;transform-style:preserve-3d}
+.jx-p::after{content:"";position:absolute;inset:0;pointer-events:none;transition:opacity 1s}
+.jx-1::after{background:linear-gradient(90deg,transparent 70%,rgba(0,0,0,.28));opacity:0}
+.jx-2::after{background:linear-gradient(90deg,rgba(0,0,0,.35),transparent 30%);opacity:1}
+.jx[data-o="1"] .jx-1::after{opacity:1}
+.jx[data-o="1"] .jx-2::after{opacity:.55}
+.jx[data-o="1"] .jx-2{animation:jxUnfold 1.15s cubic-bezier(.6,.05,.25,1) both}
+@keyframes jxUnfold{0%{transform:rotateY(-178deg)}55%{transform:rotateY(-40deg) skewY(-1.5deg)}80%{transform:rotateY(6deg)}100%{transform:none}}
+.jx[data-o="1"]{animation:jxSettle 1.2s cubic-bezier(.3,1.2,.4,1)}
+@keyframes jxSettle{0%{rotate:x 0deg}40%{rotate:x 8deg}100%{rotate:x 0deg}}
+.jx-go{position:absolute;top:clamp(80px,11vh,110px);left:clamp(16px,3vw,40px);z-index:20;display:inline-flex;align-items:center;gap:8px;border:0;border-radius:999px;background:#B89CE4;color:#1B140F;font:800 .95rem var(--f-body);padding:12px 20px;cursor:pointer;box-shadow:0 10px 22px -10px rgba(0,0,0,.8);transition:transform .2s}
+.jx-go:hover{transform:translateY(-2px) scale(1.03)}
+.jo{position:fixed;inset:0;z-index:2600;background:radial-gradient(60% 60% at 50% 45%,#2a2420,#120d0a);display:grid;place-items:center;opacity:0;transition:opacity .35s;color:#EFE6D8;touch-action:none}
+.jo.on{opacity:1}
+.jo-st{perspective:2200px;width:min(92vw,calc(80vh*1.5));aspect-ratio:1.5/1;display:grid;place-items:center;cursor:grab}
+.jo-st:active{cursor:grabbing}
+.jo-obj{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .08s linear}
+.jo-p{position:absolute;top:0;width:50%;height:100%;transform-style:preserve-3d}
+.jo-p>div{position:absolute;inset:0;backface-visibility:hidden;background:#EDE7DA;box-shadow:0 0 0 1px rgba(0,0,0,.08)}
+.jo-p img{width:100%;height:100%;object-fit:cover;display:block}
+.jo-p .bk{transform:rotateY(180deg);background:repeating-linear-gradient(0deg,#E9E2D3 0 7px,#DDD5C4 7px 8px)}
+.jo-1{left:0;transform:translateZ(1px)}
+.jo-2{left:50%;transform-origin:0 50%;transition:transform 1.1s cubic-bezier(.6,.05,.25,1)}
+.jo:not(.open) .jo-2{transform:rotateY(-180deg) translateZ(1px)}
+.jo:not(.open) .jo-obj{translate:25% 0}
+.jo-obj{transition:translate 1.1s cubic-bezier(.6,.05,.25,1)}
+.jo-ui{position:absolute;left:50%;bottom:4vh;translate:-50% 0;display:flex;gap:12px;align-items:center}
+.jo-ui button,.jo-x{border:0;border-radius:999px;background:#EFE6D8;color:#2B1810;font:800 .95rem var(--f-body);padding:12px 20px;cursor:pointer}
+.jo-x{position:absolute;top:18px;right:18px}
+.jo .ctx-b{top:18px;right:auto;left:18px}
+.jo .ctx-p{top:76px;right:auto;left:18px}
+.jo-h{position:absolute;top:22px;left:50%;translate:-50% 0;font:700 .9rem var(--f-body);opacity:.7;animation:hintIO 3s .4s both}
+/* ===== Aurore : sort comme un papier photo qui se développe ===== */
+.au-big{background:#fff!important;padding:clamp(10px,1.4vw,18px) clamp(10px,1.4vw,18px) clamp(34px,4vw,60px)!important;border-radius:2px!important;transform:perspective(1400px) translateY(-40px) rotateX(-70deg)!important;transform-origin:50% 0!important;opacity:0;clip-path:inset(0 0 100% 0);transition:none!important}
+.au-big img{filter:sepia(.6) brightness(1.9) contrast(.35) blur(3px);transition:filter 2.6s cubic-bezier(.3,0,.2,1) .9s}
+#projets figure.shot.au-big.in{animation:auPrint 1.3s cubic-bezier(.25,.9,.3,1) forwards!important}
+.au-big.in img{filter:none}
+@keyframes auPrint{0%{opacity:1;clip-path:inset(0 0 100% 0);transform:perspective(1400px) translateY(-40px) rotateX(-70deg)}55%{clip-path:inset(0 0 0 0);transform:perspective(1400px) translateY(0) rotateX(14deg)}78%{transform:perspective(1400px) rotateX(-5deg) rotate(-.8deg)}100%{opacity:1;clip-path:inset(0 0 0 0);transform:perspective(1400px) rotateX(0) rotate(-1.2deg)}}
+#projets figure.shot.au-big.in:hover{animation:none!important;opacity:1;clip-path:none;transform:perspective(1400px) rotate(0) translateY(-6px)!important;transition:transform .4s!important}
+/* ===== flèches : petite impulsion au clic ===== */
+.nv{position:relative;overflow:visible}
+.nv.pop{animation:nvPop .38s cubic-bezier(.3,1.6,.5,1)}
+.nv.pop::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid currentColor;animation:nvRing .45s ease-out forwards;pointer-events:none}
+.nv.pop svg,.nv.pop{--dx:calc(var(--d,1)*7px)}
+.nv.pop svg{animation:nvArrow .38s cubic-bezier(.3,1.6,.5,1)}
+@keyframes nvPop{40%{transform:scale(.86)}100%{transform:scale(1)}}
+@keyframes nvArrow{45%{translate:var(--dx) 0}100%{translate:0 0}}
+@keyframes nvRing{from{opacity:.7;scale:1}to{opacity:0;scale:1.7}}
+/* ===== apparitions au scroll ===== */
+.rv{opacity:0;translate:0 34px;transition:opacity .8s cubic-bezier(.2,.8,.2,1),translate .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;translate:0 0}
+@media (prefers-reduced-motion:reduce){.rv{opacity:1;translate:none}.au-big{opacity:1!important;clip-path:none!important;transform:none!important}.au-big img{filter:none}}
 </style>
 
 <div class="pl" id="pl" role="status" aria-label="Chargement du site"><div class="pl-logo" aria-hidden="true"><i class="pl-bg"></i><i class="pl-fill"></i></div></div>
@@ -1659,6 +1713,7 @@ img.sk-in{animation:sk-in .45s ease-out}
     <div class="sj" aria-label="Magazine mural, Dazed Wall Paper">
       <div class="sj-st">
         <div class="jx" data-o="0"><div class="jx-p jx-1"><img src="img/recents/journal-1.webp" alt="Une du journal Dazed Wall Paper sur GTA VI" draggable="false"></div><div class="jx-p jx-2"><img src="img/recents/journal-2.webp" alt="Visuel GTA VI, page de droite" draggable="false"></div></div>
+        <button type="button" class="jx-go" aria-label="Prendre le journal en main"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg>Prendre en main</button>
         <button type="button" class="ctx-b" aria-expanded="false">Contexte</button>
         <aside class="ctx-p" hidden><span>Magazine mural · Dazed Wall Paper</span><p>Une affiche-journal en diptyque sur GTA VI : la une et son visuel, imprimés comme un vrai journal plié puis collés au mur. Titres en Anton et Archivo Black, texte en Source Serif, aplats rose et jaune.</p><small>Projet typo MJM · InDesign, Photoshop</small></aside>
       </div>
@@ -3659,23 +3714,26 @@ const box=document.querySelector('.sf-3d'); if(box){
     const g=new THREE.Group(); sc.add(g); const tl=new THREE.TextureLoader();
     const tex=(u)=>{ const t=tl.load(u); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t; };
     // profil de la bouteille 75 cl : corps, épaule, long col
-    const P=[[0,0],[.93,0],[1,.06],[1,3],[.96,3.2],[.78,3.42],[.5,3.6],[.38,3.75],[.36,3.9],[.35,5.2],[.39,5.26],[.39,5.4],[0,5.4]].map(p=>new THREE.Vector2(p[0],p[1]));
-    const glass=new THREE.Mesh(new THREE.LatheGeometry(P,96),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.04,transmission:1,thickness:.25,ior:1.5,transparent:true,opacity:.35,envMapIntensity:1.2,clearcoat:1}));
+    const P=[[0,0],[.9,0],[.99,.04],[1,.14],[1,3.35],[.98,3.55],[.92,3.78],[.8,4.02],[.64,4.27],[.5,4.52],[.42,4.75],[.395,4.95],[.385,5.6],[.42,5.64],[.42,5.72],[.39,5.76],[.39,5.9],[0,5.9]].map(p=>new THREE.Vector2(p[0],p[1]));
+    const glass=new THREE.Mesh(new THREE.LatheGeometry(P,96),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.04,transmission:1,thickness:.25,ior:1.5,transparent:true,opacity:.16,envMapIntensity:1.4,clearcoat:1}));
     g.add(glass);
-    const L=[[0,.05],[.9,.05],[.94,.1],[.94,3],[.9,3.15],[.72,3.32],[0,3.32]].map(p=>new THREE.Vector2(p[0],p[1]));
-    g.add(new THREE.Mesh(new THREE.LatheGeometry(L,64),new THREE.MeshStandardMaterial({color:0xf6a9bd,roughness:.15,transparent:true,opacity:.8})));
+    const L=[[0,.05],[.9,.05],[.94,.12],[.94,3.35],[.9,3.6],[.8,3.8],[0,3.8]].map(p=>new THREE.Vector2(p[0],p[1]));
+    g.add(new THREE.Mesh(new THREE.LatheGeometry(L,64),new THREE.MeshStandardMaterial({color:0xf3a0b6,roughness:.1,transparent:true,opacity:.92})));
     const lab=(u,r,th,h,y,start)=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,96,1,true,start,th),new THREE.MeshStandardMaterial({map:tex(u),roughness:.55,transparent:true,side:THREE.DoubleSide})); m.position.y=y; g.add(m); return m; };
     const F='img/recents/fenti/rose-';
-    lab(F+'face.webp',1.012,2.3,2.3*1.012*789/1000,1.55,-1.15);
-    lab(F+'dos.webp',1.012,1.75,1.75*1.012*1081/1000,1.55,Math.PI-.875);
-    lab(F+'collerette.webp',.372,1.05,1.05*.372*1100/252*.92,4.47,-.525);
-    const cap=new THREE.Mesh(new THREE.CylinderGeometry(.4,.4,.18,64),new THREE.MeshStandardMaterial({color:0x1d2d63,metalness:.6,roughness:.35})); cap.position.y=5.45; g.add(cap);
-    const top=new THREE.Mesh(new THREE.CircleGeometry(.4,64),new THREE.MeshStandardMaterial({map:tex(F+'capsule.webp'),transparent:true,roughness:.4,metalness:.2})); top.rotation.x=-Math.PI/2; top.position.y=5.541; g.add(top);
-    g.position.y=-2.75;
+    lab(F+'face.webp',1.012,2.5,2.5*1.012*789/1000,1.75,-1.25);
+    lab(F+'dos.webp',1.012,1.9,1.9*1.012*1081/1000,1.75,Math.PI-.95);
+    // collier : la bande fait le tour du goulot, médaillon devant
+    { const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=im.height; c.height=im.width; const x=c.getContext('2d'); x.translate(0,c.height); x.rotate(-Math.PI/2); x.drawImage(im,0,0);
+        const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; const r=.398, h=2*Math.PI*r*im.width/im.height;
+        const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,96,1,true,-Math.PI,2*Math.PI),new THREE.MeshStandardMaterial({map:t,roughness:.5,transparent:true,side:THREE.DoubleSide,alphaTest:.05})); m.position.y=5.22; g.add(m); }; im.src=F+'collerette.webp'; }
+    const cap=new THREE.Mesh(new THREE.CylinderGeometry(.425,.425,.34,64),new THREE.MeshStandardMaterial({color:0x1d2d63,metalness:.6,roughness:.35})); cap.position.y=5.92; g.add(cap);
+    const top=new THREE.Mesh(new THREE.CircleGeometry(.4,64),new THREE.MeshStandardMaterial({map:tex(F+'capsule.webp'),transparent:true,roughness:.4,metalness:.2})); top.rotation.x=-Math.PI/2; top.position.y=6.091; g.add(top);
+    g.position.y=-3.05;
     // ombre douce au sol
     const sh=document.createElement('canvas'); sh.width=sh.height=128; const sx=sh.getContext('2d'), gr=sx.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(40,25,10,.45)'); gr.addColorStop(1,'rgba(40,25,10,0)'); sx.fillStyle=gr; sx.fillRect(0,0,128,128);
-    const shm=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false})); shm.rotation.x=-Math.PI/2; shm.position.y=-2.76; sc.add(shm);
-    function size(){ const w=box.clientWidth,h=box.clientHeight; rd.setSize(w,h,false); cam.aspect=w/h; const fit=8.4/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))); cam.position.set(0,.2,Math.max(fit,fit*.62/cam.aspect*1.6)); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); }
+    const shm=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false})); shm.rotation.x=-Math.PI/2; shm.position.y=-3.06; sc.add(shm);
+    function size(){ const w=box.clientWidth,h=box.clientHeight; rd.setSize(w,h,false); cam.aspect=w/h; const fit=9.2/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))); cam.position.set(0,.2,Math.max(fit,fit*.62/cam.aspect*1.6)); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); }
     size(); addEventListener('resize',size);
     let rot=.35, vel=0, drag=null, idle=0, last=performance.now(), vis=true;
     cv.addEventListener('pointerdown',e=>{ drag={x:e.clientX,r:rot,t:performance.now()}; cv.setPointerCapture(e.pointerId); vel=0; });
@@ -3690,4 +3748,37 @@ const box=document.querySelector('.sf-3d'); if(box){
   new IntersectionObserver((es,o)=>{ if(es[0].isIntersecting&&!started){ started=true; o.disconnect(); try{ build(); }catch(e){ box.hidden=true; } } },{rootMargin:'300px'}).observe(box);
 }
 </script>
+<script>(function(){ /* journal manipulable, impulsion des flèches, apparitions au scroll */
+  document.addEventListener('DOMContentLoaded',function(){
+    var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // flèches : impulsion dans le sens de la page
+    document.addEventListener('click',function(e){ var b=e.target.closest&&e.target.closest('.nv'); if(!b||b.disabled) return; b.style.setProperty('--d',(+b.dataset.d||1)<0?-1:1); b.classList.remove('pop'); void b.offsetWidth; b.classList.add('pop'); setTimeout(function(){ b.classList.remove('pop'); },480); },true);
+    // apparitions douces des titres et blocs encore statiques
+    if(!rm&&'IntersectionObserver' in window){ var io=new IntersectionObserver(function(es){ es.forEach(function(x){ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target); } }); },{rootMargin:'0px 0px -12% 0px'});
+      [].forEach.call(document.querySelectorAll('#apropos h2,#apropos .wrap>*,#creation .crea-l>*,#contact h2,#contact .wrap>*,.pfx-cap>*,#hackathon h2,#hackathon .card-h,.sf-tx>*'),function(el,i){ if(el.closest('.rv')) return; el.classList.add('rv'); el.style.transitionDelay=(i%5*70)+'ms'; io.observe(el); }); }
+    // Aurore : on observe le conteneur (la photo pliée n'a presque pas de surface tant qu'elle n'est pas sortie)
+    var aub=document.querySelector('.au-big'); if(aub){ if(rm) aub.classList.add('in'); else new IntersectionObserver(function(es,o){ if(es[0].isIntersecting){ aub.classList.add('in'); o.disconnect(); } },{threshold:.25}).observe(aub.parentElement); }
+    // journal : clic = objet à manipuler
+    var jx=document.querySelector('.jx'), go=document.querySelector('.jx-go'); if(!jx) return;
+    var I1=jx.querySelector('.jx-1 img').src, I2=jx.querySelector('.jx-2 img').src, ov=null;
+    function close(){ if(!ov) return; ov.classList.remove('on'); var o=ov; ov=null; document.documentElement.style.overflow=''; setTimeout(function(){ o.remove(); },350); go.focus(); }
+    function openObj(){ if(ov) return; ov=document.createElement('div'); ov.className='jo'; ov.setAttribute('role','dialog'); ov.setAttribute('aria-modal','true'); ov.setAttribute('aria-label','Journal Dazed Wall Paper à manipuler');
+      ov.innerHTML='<p class="jo-h">Fais-le tourner · clique pour l’ouvrir</p><button type="button" class="jo-x">Fermer ✕</button><button type="button" class="ctx-b" aria-expanded="false">Contexte</button><aside class="ctx-p" hidden><span>Magazine mural · Dazed Wall Paper</span><p>Une affiche-journal en diptyque sur GTA VI : la une et son visuel, imprimés comme un vrai journal plié puis collés au mur.</p><small>Projet typo MJM · InDesign, Photoshop</small></aside>'+
+        '<div class="jo-st"><div class="jo-obj"><div class="jo-p jo-1"><div><img alt="Une du journal" src="'+I1+'"></div><div class="bk"></div></div><div class="jo-p jo-2"><div><img alt="Page de droite" src="'+I2+'"></div><div class="bk"></div></div></div></div>'+
+        '<div class="jo-ui"><button type="button" class="jo-o">Ouvrir le journal</button></div>';
+      document.body.appendChild(ov); document.documentElement.style.overflow='hidden';
+      var obj=ov.querySelector('.jo-obj'), st=ov.querySelector('.jo-st'), ob=ov.querySelector('.jo-o'), rx=-8, ry=-18, vx=0, vy=0, d=null, moved=false, raf=0;
+      var cb=ov.querySelector('.ctx-b'), cp=ov.querySelector('.ctx-p'); cb.addEventListener('click',function(){ var o=cp.hidden; cp.hidden=!o; cb.classList.toggle('on',o); cb.setAttribute('aria-expanded',o); });
+      function apply(){ obj.style.transform='rotateX('+rx.toFixed(2)+'deg) rotateY('+ry.toFixed(2)+'deg)'; }
+      function tog(){ var o=!ov.classList.contains('open'); ov.classList.toggle('open',o); ob.textContent=o?'Replier le journal':'Ouvrir le journal'; if(o&&Math.abs(((ry%360)+540)%360-180)<90){ ry=0; apply(); } }
+      st.addEventListener('pointerdown',function(e){ d={x:e.clientX,y:e.clientY,rx:rx,ry:ry,t:performance.now(),lx:e.clientX,ly:e.clientY}; moved=false; st.setPointerCapture(e.pointerId); cancelAnimationFrame(raf); });
+      st.addEventListener('pointermove',function(e){ if(!d) return; if(Math.abs(e.clientX-d.x)+Math.abs(e.clientY-d.y)>5) moved=true; var nt=performance.now(), k=Math.max(8,nt-d.t); vy=(e.clientX-d.lx)/k*.5; vx=-(e.clientY-d.ly)/k*.4; d.lx=e.clientX; d.ly=e.clientY; d.t=nt;
+        ry=d.ry+(e.clientX-d.x)*.5; rx=Math.max(-60,Math.min(60,d.rx-(e.clientY-d.y)*.4)); apply(); });
+      st.addEventListener('pointerup',function(){ if(!d) return; d=null; if(!moved){ tog(); return; } (function glide(){ vx*=.92; vy*=.92; ry+=vy*16; rx=Math.max(-60,Math.min(60,rx+vx*16)); apply(); if(Math.abs(vx)+Math.abs(vy)>.01) raf=requestAnimationFrame(glide); })(); });
+      ob.addEventListener('click',tog); ov.querySelector('.jo-x').addEventListener('click',close);
+      ov.addEventListener('keydown',function(e){ if(e.key==='Escape') close(); if(e.key==='ArrowLeft'){ ry-=15; apply(); } if(e.key==='ArrowRight'){ ry+=15; apply(); } if(e.key==='Enter'&&e.target===ov) tog(); });
+      apply(); requestAnimationFrame(function(){ ov.classList.add('on'); setTimeout(tog,450); }); ov.querySelector('.jo-x').focus(); }
+    jx.addEventListener('click',openObj); go.addEventListener('click',openObj);
+  });
+})();</script>
 </body></html>
