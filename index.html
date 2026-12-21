@@ -1447,6 +1447,32 @@ img.sk-in{animation:sk-in .45s ease-out}
 .ab-big aside h3{margin:.4em 0;font:800 clamp(1.6rem,3vw,2.6rem) var(--f-display)}
 .ab-big .ab-x{position:absolute;top:18px;right:18px;border:0;border-radius:999px;background:#EFE6D8;color:#2B1810;font:800 .95rem var(--f-body);padding:12px 20px;cursor:pointer}
 @media (max-width:767px){.ab-big{grid-template-columns:1fr}.ab-big .ab-sp{height:60vh}}
+
+/* ===== carnet d'affiches : matières réalistes ===== */
+.ab-st{background:radial-gradient(60% 55% at 38% 28%,rgba(255,236,210,.28),transparent 70%),radial-gradient(120% 100% at 50% 50%,transparent 55%,rgba(0,0,0,.45)),url(img/tex/bureau.jpg) 0 0/640px;perspective:2200px;color:#EFE6D8}
+.ab-book{transform:rotateX(14deg);transform-style:preserve-3d}
+.ab-book::before{content:"";position:absolute;left:-2%;right:-2%;top:4%;bottom:-6%;background:rgba(10,6,4,.55);filter:blur(22px);transform:translateZ(-3px);transition:left .9s,right .9s}
+.ab-book.closed::before{left:48%}
+.ab-base,.ab-baseL{background:url(img/tex/papier.jpg) 0 0/560px,#F4EEE2;box-shadow:1px 1px 0 #e4dccb,2px 2px 0 #f1ebde,3px 3px 0 #e2d9c7,4px 4px 0 #efe8da,5px 5px 0 #dcd2be,6px 6px 0 #ece4d5,7px 8px 0 #2a1e16}
+.ab-base{box-shadow:1px 1px 0 #e4dccb,2px 2px 0 #f1ebde,3px 3px 0 #e2d9c7,4px 4px 0 #efe8da,5px 5px 0 #dcd2be,6px 6px 0 #ece4d5,7px 8px 0 #1c1410,inset 26px 0 30px -22px rgba(60,40,20,.45)}
+.ab-baseL{position:absolute;left:0;top:0;width:50%;height:100%;box-shadow:-1px 1px 0 #e4dccb,-2px 2px 0 #f1ebde,-3px 3px 0 #e2d9c7,-4px 4px 0 #efe8da,-5px 5px 0 #dcd2be,-6px 6px 0 #ece4d5,-7px 8px 0 #1c1410,inset -26px 0 30px -22px rgba(60,40,20,.45);transition:opacity .5s}
+.ab-book.closed .ab-baseL{opacity:0}
+.ab-pg{background:url(img/tex/papier.jpg) 0 0/560px,#F4EEE2!important;padding:9% 10%!important}
+.ab-R::after,.ab-L::after{content:"";position:absolute;inset:0;pointer-events:none}
+.ab-R::after{background:linear-gradient(90deg,rgba(70,45,20,.32),rgba(70,45,20,.08) 6%,transparent 14%,transparent 92%,rgba(255,255,255,.12))}
+.ab-L::after{background:linear-gradient(270deg,rgba(70,45,20,.32),rgba(70,45,20,.08) 6%,transparent 14%,transparent 92%,rgba(255,255,255,.12))}
+.ab-ps{position:relative;max-width:100%;max-height:100%;display:grid}
+.ab-ps img{box-shadow:0 1px 1px rgba(0,0,0,.25),0 10px 16px -10px rgba(40,25,10,.55)!important;max-height:calc(var(--ph,70vh)*.78)}
+.ab-tp{position:absolute;width:30%;height:9%;background:rgba(236,224,196,.78);box-shadow:0 1px 2px rgba(0,0,0,.15);clip-path:polygon(2% 10%,8% 0,16% 12%,24% 2%,33% 10%,42% 0,52% 9%,61% 1%,70% 10%,79% 0,88% 9%,96% 2%,100% 12%,98% 90%,92% 100%,84% 90%,75% 99%,66% 89%,57% 98%,48% 90%,39% 100%,30% 91%,21% 99%,12% 90%,4% 98%,0 88%);mix-blend-mode:multiply}
+.ab-tp.a{top:-3.5%;left:-8%;rotate:-28deg}
+.ab-tp.b{top:-3.5%;right:-8%;rotate:24deg}
+.ab-cov{background:linear-gradient(115deg,rgba(255,255,255,.08),transparent 35%,transparent 70%,rgba(0,0,0,.35)),url(img/tex/toile.jpg) 0 0/420px,#1d1714!important;border-radius:3px 12px 12px 3px;box-shadow:inset 6px 0 10px -4px rgba(0,0,0,.6),inset -2px 0 0 rgba(255,255,255,.06)}
+.ab-cov::before{display:none}
+.ab-el{position:absolute;top:-1%;bottom:-1%;right:9%;width:2.6%;background:linear-gradient(90deg,#070707,#2b2b2b 35%,#151515 60%,#050505);box-shadow:2px 0 4px rgba(0,0,0,.6),-1px 0 2px rgba(0,0,0,.5);border-radius:2px}
+.ab-deb{position:absolute;bottom:7%;left:0;right:0;text-align:center;font:700 clamp(.55rem,.9vw,.8rem) var(--f-body);letter-spacing:.3em;color:rgba(0,0,0,.55);text-shadow:0 1px 0 rgba(255,255,255,.09)}
+.ab-pi{background:linear-gradient(160deg,rgba(255,255,255,.25),transparent 40%),url(img/tex/papier.jpg) 0 0/300px,#FFE45C!important;background-blend-mode:normal,multiply,normal;rotate:-5deg;box-shadow:0 2px 2px rgba(0,0,0,.25),6px 14px 16px -8px rgba(0,0,0,.55)!important;font-family:"Segoe Print","Bradley Hand","Marker Felt","Comic Sans MS",cursive!important;font-weight:400!important}
+.ab-pi::after{background:rgba(236,224,196,.7)!important;height:12%!important}
+.ab-tear{background:url(img/tex/papier.jpg) 0 0/560px,#F4EEE2!important;padding:9% 10%!important}
 </style>
 
 <div class="pl" id="pl" role="status" aria-label="Chargement du site"><div class="pl-logo" aria-hidden="true"><i class="pl-bg"></i><i class="pl-fill"></i></div></div>
@@ -1881,7 +1907,7 @@ img.sk-in{animation:sk-in .45s ease-out}
     <div class="ab-wrap" data-tone="1" data-p='[{"src": "img/affiches/hd/it.webp", "t": "It", "k": "Affiches minimalistes", "d": "Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3."}, {"src": "img/affiches/hd/saw.webp", "t": "Saw", "k": "Affiches minimalistes", "d": "Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3."}, {"src": "img/affiches/hd/black.webp", "t": "Black Phone", "k": "Affiches minimalistes", "d": "Série sur It, Saw et Black Phone, construite autour d’une silhouette du mal, le titre sortant de sa tête. Photoshop, A3."}, {"src": "img/affiches/hd/rema.webp", "t": "Rema World Tour", "k": "Affiche de concert", "d": "Affiche de concert en typographie seule. Photoshop, A3."}, {"src": "img/affiches/hd/trend.webp", "t": "Trendification des causes", "k": "Illustration satirique", "d": "Illustration satirique sur la hiérarchie des causes sur les réseaux sociaux. Sketchbook et Photoshop, A4."}]'>
       <div class="ab-st">
         <div class="ab-book" aria-label="Carnet d’affiches : fais défiler pour tourner les pages, clique sur une affiche pour l’arracher et la voir en grand">
-          <div class="ab-base"><div class="ab-end"><p>Fin de la série</p><small>Clique sur une affiche pour l’arracher du carnet.</small></div></div>
+          <div class="ab-baseL"></div><div class="ab-base"><div class="ab-end"><p>Fin de la série</p><small>Clique sur une affiche pour l’arracher du carnet.</small></div></div>
         </div>
         <p class="ab-cap" aria-live="polite"></p>
       </div>
@@ -3958,10 +3984,10 @@ const box=document.querySelector('.sf-3d'); if(box){
   document.addEventListener('DOMContentLoaded',function(){
     var w=document.querySelector('.ab-wrap'); if(!w||!window.souple) return;
     var P=JSON.parse(w.dataset.p), book=w.querySelector('.ab-book'), cap=w.querySelector('.ab-cap'), rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-    var pg=function(i){ return '<div class="ab-pg" data-i="'+i+'"><img src="'+P[i].src+'" alt="Affiche '+P[i].t+'" draggable="false"></div>'; };
-    var cover='<div class="ab-cov"><div class="ab-pi">Affiches</div></div>';
+    var pg=function(i,sd){ var r=((i*37)%7-3)*.35; return '<div class="ab-pg ab-'+sd+'" data-i="'+i+'"><div class="ab-ps" style="rotate:'+r+'deg"><img src="'+P[i].src+'" alt="Affiche '+P[i].t+'" draggable="false"><i class="ab-tp a"></i><i class="ab-tp b"></i></div></div>'; };
+    var cover='<div class="ab-cov"><div class="ab-pi">Affiches</div><span class="ab-deb">E. N’SIKA · 2025—2026</span><i class="ab-el"></i></div>';
     // feuilles : couverture / 1, 2 / 3, 4 / 5
-    var faces=[[cover,pg(0)],[pg(1),pg(2)],[pg(3),pg(4)]], L=[];
+    var faces=[[cover,pg(0,'L')],[pg(1,'R'),pg(2,'L')],[pg(3,'R'),pg(4,'L')]], L=[];
     faces.forEach(function(f,i){ var el=document.createElement('div'); el.className='ab-lf'; book.appendChild(el); var c=window.souple.leaf(el,f[0],f[1],'left',10); c.set(0,0); L.push({el:el,c:c,t:false}); });
     function z(){ L.forEach(function(l,i){ l.el.style.zIndex=l.t?10+i:10+(L.length-i); }); }
     var cur=-1;
