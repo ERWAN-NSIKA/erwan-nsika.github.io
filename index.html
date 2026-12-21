@@ -3804,16 +3804,22 @@ const box=document.querySelector('.sf-3d'); if(box){
     const rd=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true}); rd.setPixelRatio(Math.min(devicePixelRatio,2)); rd.toneMapping=THREE.ACESFilmicToneMapping; rd.outputColorSpace=THREE.SRGBColorSpace;
     const sc=new THREE.Scene(), pm=new THREE.PMREMGenerator(rd); sc.environment=pm.fromScene(new RoomEnvironment(),.04).texture;
     const cam=new THREE.PerspectiveCamera(26,1,.1,100);
-    const key=new THREE.DirectionalLight(0xffffff,1.6); key.position.set(3,6,5); sc.add(key); sc.add(new THREE.AmbientLight(0xffffff,.35));
+    rd.shadowMap.enabled=true; rd.shadowMap.type=THREE.PCFSoftShadowMap;
+    const key=new THREE.DirectionalLight(0xfff4e6,2.1); key.position.set(-4,7,5); key.castShadow=true; key.shadow.mapSize.set(2048,2048); key.shadow.radius=6; key.shadow.bias=-.0008; Object.assign(key.shadow.camera,{left:-4,right:4,top:6,bottom:-6,near:1,far:25}); sc.add(key);
+    const rim=new THREE.DirectionalLight(0xffe0ea,1.1); rim.position.set(5,3,-4); sc.add(rim); sc.add(new THREE.AmbientLight(0xffffff,.22));
     const g=new THREE.Group(); sc.add(g); const tl=new THREE.TextureLoader();
     const tex=(u)=>{ const t=tl.load(u); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; return t; };
     // profil de la bouteille 75 cl : corps, épaule, long col
     // profil relevé sur la photo officielle de la 75 cl (hauteur ≈ 7,75 × le rayon)
     const P=[[0,0],[.8,.05],[.93,.15],[.98,.3],[1,.45],[.97,.62],[.956,.9],[.956,4.05],[.987,4.2],[.987,4.33],[.95,4.5],[.87,4.65],[.74,4.8],[.6,4.9],[.5,5],[.475,5.2],[.49,5.6],[.48,6.1],[.46,6.3],[.43,6.47],[.39,6.62],[.355,6.8],[.33,7],[.318,7.15],[.34,7.18],[.34,7.24],[0,7.24]].map(p=>new THREE.Vector2(p[0],p[1]));
-    const glass=new THREE.Mesh(new THREE.LatheGeometry(P,96),new THREE.MeshPhysicalMaterial({color:0xffffff,metalness:0,roughness:.04,transmission:1,thickness:.25,ior:1.5,transparent:true,opacity:.1,envMapIntensity:1.4,clearcoat:1,depthWrite:false}));
+    const glass=new THREE.Mesh(new THREE.LatheGeometry(P,96),new THREE.MeshPhysicalMaterial({color:0xf7c9d8,metalness:0,roughness:.06,transparent:true,opacity:.2,envMapIntensity:1.8,clearcoat:1,clearcoatRoughness:.05,specularIntensity:1,depthWrite:false}));
     g.add(glass);
     const L=[[0,.06],[.9,.06],[.93,.3],[.91,.62],[.9,.9],[.9,4.05],[.93,4.3],[.82,4.65],[.56,4.9],[.44,5.1],[.45,5.6],[.44,6.1],[.42,6.3],[0,6.3]].map(p=>new THREE.Vector2(p[0],p[1]));
-    g.add(new THREE.Mesh(new THREE.LatheGeometry(L,64),new THREE.MeshStandardMaterial({color:0xef8fb0,roughness:.12,metalness:0,transparent:true,opacity:.96,emissive:0x5a1a2c,emissiveIntensity:.25})));
+    const liq=new THREE.Mesh(new THREE.LatheGeometry(L,96),new THREE.MeshPhysicalMaterial({color:0xeb7fa6,roughness:.16,metalness:0,sheen:.5,sheenColor:new THREE.Color(0xffd0dc),emissive:0x4a1424,emissiveIntensity:.12})); liq.castShadow=true; liq.receiveShadow=true; g.add(liq);
+    glass.castShadow=true;
+    // verre en relief « BOTANICALLY » sur l'épaule, comme la vraie bouteille
+    { const c=document.createElement('canvas'); c.width=2048; c.height=128; const x=c.getContext('2d'); x.font='900 92px Georgia, serif'; x.textAlign='center'; x.textBaseline='middle'; x.fillStyle='rgba(255,255,255,.85)'; x.fillText('B O T A N I C A L L Y',1024,70); x.fillStyle='rgba(150,50,80,.22)'; x.fillText('B O T A N I C A L L Y',1027,73);
+      const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; const em=new THREE.Mesh(new THREE.CylinderGeometry(.991,.991,.26,96,1,true,-1.05,2.1),new THREE.MeshPhysicalMaterial({map:t,transparent:true,roughness:.1,clearcoat:1,opacity:.75})); em.position.y=4.21; g.add(em); }
     const lab=(u,r,th,h,y,start)=>{ const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,128,1,true,start,th),new THREE.MeshPhysicalMaterial({map:tex(u),transparent:true,alphaTest:.04,roughness:.3,clearcoat:.6,clearcoatRoughness:.15,side:THREE.FrontSide})); m.position.y=y; g.add(m); return m; };
     const F='img/recents/fenti/rose-';
     lab(F+'face-ink.webp',.959,2.6,2.6*.959*789/1000,2.5,-1.3);
@@ -3822,12 +3828,16 @@ const box=document.querySelector('.sf-3d'); if(box){
     { const im=new Image(); im.onload=()=>{ const c=document.createElement('canvas'); c.width=im.height; c.height=im.width; const x=c.getContext('2d'); x.translate(c.width,0); x.rotate(Math.PI/2); x.drawImage(im,0,0);
         const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=8; const r=.493, h=2*Math.PI*r*im.width/im.height;
         const m=new THREE.Mesh(new THREE.CylinderGeometry(r,r,h,96,1,true,-Math.PI,2*Math.PI),new THREE.MeshPhysicalMaterial({map:t,roughness:.42,clearcoat:.35,clearcoatRoughness:.3,transparent:true,side:THREE.FrontSide,alphaTest:.5})); m.position.y=5.82; g.add(m); }; im.src=F+'collerette-ink.webp'; }
-    const cap=new THREE.Mesh(new THREE.CylinderGeometry(.36,.36,.55,64),new THREE.MeshStandardMaterial({color:0x1d2d63,metalness:.6,roughness:.35})); cap.position.y=7.47; g.add(cap);
-    const top=new THREE.Mesh(new THREE.CircleGeometry(.36,64),new THREE.MeshStandardMaterial({map:tex(F+'capsule.webp'),transparent:true,roughness:.4,metalness:.2})); top.rotation.x=-Math.PI/2; top.position.y=7.746; g.add(top);
+    // capsule à vis cannelée, avec sa bague d'inviolabilité, comme sur la vraie
+    const cg=new THREE.CylinderGeometry(.36,.36,.46,120,1); { const pa=cg.attributes.position; for(let i=0;i<pa.count;i++){ const x=pa.getX(i), z=pa.getZ(i), r=Math.hypot(x,z); if(r>.3){ const a=Math.atan2(z,x), k=1+.022*Math.max(0,Math.cos(a*60)); pa.setX(i,x*k); pa.setZ(i,z*k); } } cg.computeVertexNormals(); }
+    const capM=new THREE.MeshStandardMaterial({color:0x1d2d63,metalness:.75,roughness:.28}); const cap=new THREE.Mesh(cg,capM); cap.position.y=7.52; cap.castShadow=true; g.add(cap);
+    const band=new THREE.Mesh(new THREE.CylinderGeometry(.352,.352,.1,96,1),capM); band.position.y=7.24; g.add(band);
+    const top=new THREE.Mesh(new THREE.CircleGeometry(.36,64),new THREE.MeshStandardMaterial({map:tex(F+'capsule.webp'),transparent:true,roughness:.4,metalness:.2})); top.rotation.x=-Math.PI/2; top.position.y=7.751; g.add(top);
     g.position.y=-3.87;
     // ombre douce au sol
     const sh=document.createElement('canvas'); sh.width=sh.height=128; const sx=sh.getContext('2d'), gr=sx.createRadialGradient(64,64,0,64,64,64); gr.addColorStop(0,'rgba(40,25,10,.45)'); gr.addColorStop(1,'rgba(40,25,10,0)'); sx.fillStyle=gr; sx.fillRect(0,0,128,128);
     const shm=new THREE.Mesh(new THREE.PlaneGeometry(3.4,1.2),new THREE.MeshBasicMaterial({map:new THREE.CanvasTexture(sh),transparent:true,depthWrite:false})); shm.rotation.x=-Math.PI/2; shm.position.y=-3.88; sc.add(shm);
+    const gnd=new THREE.Mesh(new THREE.PlaneGeometry(14,14),new THREE.ShadowMaterial({opacity:.28})); gnd.rotation.x=-Math.PI/2; gnd.position.y=-3.875; gnd.receiveShadow=true; sc.add(gnd);
     function size(){ const w=box.clientWidth,h=box.clientHeight; rd.setSize(w,h,false); cam.aspect=w/h; const fit=10.6/(2*Math.tan(THREE.MathUtils.degToRad(cam.fov/2))); cam.position.set(0,.2,Math.max(fit,fit*.62/cam.aspect*1.6)); cam.lookAt(0,0,0); cam.updateProjectionMatrix(); }
     size(); addEventListener('resize',size);
     let rot=.35, vel=0, drag=null, idle=0, last=performance.now(), vis=true;
